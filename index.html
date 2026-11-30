@@ -1504,19 +1504,32 @@
   var MAP = byId("map");
   var CANVAS = byId("actors");
   var CX = CANVAS.getContext("2d");
+  CX.imageSmoothingEnabled = true;
+  CX.imageSmoothingQuality = "high";
   var VIEW = { w: 0, h: 0, dpr: 1, ok: false };
   var REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var particles = [];
 
-  var SPECIES = {
-    bear:    { fur: "#C48D60", furL: "#E3B389", furD: "#95653C", belly: "#EFD0AC", ear: "round", muzzle: "#F6E5CC", prop: "clipboard" },
-    fox:     { fur: "#E28A4C", furL: "#F5B37D", furD: "#B65F1E", belly: "#FCEBDA", ear: "pointF", muzzle: "#FFF8F0", glasses: true },
-    shiba:   { fur: "#E4B377", furL: "#F6D6A9", furD: "#BF8A4A", belly: "#FCEBD6", ear: "point", muzzle: "#FFF9F1", tail: "curl", prop: "dumbbell" },
-    penguin: { fur: "#4F5E75", furL: "#72819B", furD: "#36424F", belly: "#F7F5F0", ear: "none", beak: "#F0A03C", prop: "box" },
-    rabbit:  { fur: "#F0E7D9", furL: "#FFFDF7", furD: "#D8C7B1", belly: "#FFFEFA", ear: "long", muzzle: "#FFFFFF", tail: "puff", prop: "cup" },
-    cat:     { fur: "#AFB6C0", furL: "#CDD3DB", furD: "#868E9A", belly: "#F7F3EA", ear: "point", muzzle: "#FFFCF5", tail: "long", prop: "board", whisker: true },
-    koala:   { fur: "#B5B2AC", furL: "#D6D3CC", furD: "#8B8882", belly: "#F2EFE9", ear: "koala", muzzle: "#F9F6F0", tail: "none", prop: "clapper", bigNose: true }
+  /* ---- 3D 클레이·펠트 피규어 스프라이트 (투명 WebP) ---- */
+  var SPRITE = {
+    bear:    { src: "./sprites/bear.webp",    aspect: 0.808, h: 46 },
+    fox:     { src: "./sprites/fox.webp",     aspect: 0.880, h: 46 },
+    shiba:   { src: "./sprites/shiba.webp",   aspect: 0.714, h: 46 },
+    penguin: { src: "./sprites/penguin.webp", aspect: 0.726, h: 46 },
+    rabbit:  { src: "./sprites/rabbit.webp",  aspect: 0.613, h: 52 },
+    cat:     { src: "./sprites/cat.webp",     aspect: 0.763, h: 46 },
+    koala:   { src: "./sprites/koala.webp",   aspect: 0.944, h: 44 }
   };
+
+  var SPRITE_IMG = {};
+  Object.keys(SPRITE).forEach(function(k){
+    var im = new Image();
+    im.decoding = "async";
+    im.onload = function(){ if (!rafId) renderOnce(); };
+    im.onerror = function(){ /* 스프라이트가 없으면 그림자만 남아요 */ };
+    im.src = SPRITE[k].src;
+    SPRITE_IMG[k] = im;
+  });
 
   var CAST = [
     { kind: "bear", room: "jiphwi", name: "곰 실장", home: { x: 46, y: 32 }, cozy: { x: 40, y: 76 },
@@ -1555,9 +1568,9 @@
 
   function applyScale(){
     var base = VIEW.w ? VIEW.w / 460 : 1;
-    var s = Math.max(0.7, Math.min(1.25, base));
+    var s = Math.max(0.62, Math.min(1.15, base));
     CAST.forEach(function(a){
-      a.scale = a.kind === "rabbit" ? s * 0.94 : (a.kind === "penguin" ? s * 1.02 : s);
+      a.scale = s;
     });
   }
 
@@ -1581,11 +1594,6 @@
     CX.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2);
     if (fill) { CX.fillStyle = fill; CX.fill(); }
   }
-  function ink(w, col){
-    CX.lineWidth = w || 0.7;
-    CX.strokeStyle = col || "rgba(58,38,20,.28)";
-    CX.stroke();
-  }
   function roundRect(x, y, w, h, r){
     var rr = Math.min(r, w / 2, h / 2);
     CX.beginPath();
@@ -1597,276 +1605,43 @@
     CX.closePath();
   }
 
-  function drawEars(sp){
-    var i;
-    if (sp.ear === "round") {
-      for (i = -1; i <= 1; i += 2) {
-        ell(i * 7.4, -7.4, 4.3, 4.1, sp.furD);
-        ell(i * 7.4, -7.6, 2.3, 2.1, "#B98A62");
-      }
-    } else if (sp.ear === "point" || sp.ear === "pointF") {
-      var tall = sp.ear === "pointF";
-      for (i = -1; i <= 1; i += 2) {
-        CX.beginPath();
-        CX.moveTo(i * 8.4, -4.6);
-        CX.lineTo(i * 4.2, -13.4);
-        CX.lineTo(i * 1.4, -4.2);
-        CX.closePath();
-        CX.fillStyle = sp.furD; CX.fill(); ink(0.7);
-        if (tall) {
-          CX.beginPath();
-          CX.moveTo(i * 7.2, -5.2);
-          CX.lineTo(i * 4.6, -11.2);
-          CX.lineTo(i * 3.0, -5.0);
-          CX.closePath();
-          CX.fillStyle = "rgba(255,240,225,.55)"; CX.fill();
-        }
-      }
-    } else if (sp.ear === "koala") {
-      for (i = -1; i <= 1; i += 2) {
-        ell(i * 8.4, -5.4, 5.6, 5.4, sp.furD);
-        ink(0.7, "rgba(58,38,20,.2)");
-        ell(i * 8.4, -5.4, 3.3, 3.1, "#EDE9E1");
-      }
-    } else if (sp.ear === "long") {
-      for (i = -1; i <= 1; i += 2) {
-        CX.save();
-        CX.translate(i * 4.6, -9.6);
-        CX.rotate(i * 0.17);
-        ell(0, 0, 3.4, 10.4, sp.fur);
-        ink(0.75);
-        ell(0, 0.4, 1.7, 7.6, "#F7C9C9");
-        CX.restore();
-      }
-    }
-  }
-
-  function drawFace(a, sp){
-    // muzzle
-    ell(0, 4.0, 5.1, 3.7, sp.muzzle);
-    // eyes
-    for (var i = -1; i <= 1; i += 2) {
-      var ex = i * 3.9, ey = -0.9;
-      if (a.blinking > 0) {
-        CX.beginPath();
-        CX.moveTo(ex - 1.9, ey); CX.lineTo(ex + 1.9, ey);
-        CX.lineWidth = 1; CX.strokeStyle = "#3B2A1B"; CX.stroke();
-      } else {
-        ell(ex, ey, 1.75, 1.95, "#3B2A1B");
-        ell(ex - 0.5, ey - 0.7, 0.62, 0.62, "rgba(255,255,255,.92)");
-      }
-    }
-    // nose
-    if (sp.bigNose) {
-      ell(0, 3.0, 2.8, 2.3, "#5E5651");
-      ell(-0.8, 2.2, 0.6, 0.45, "rgba(255,255,255,.35)");
-    } else {
-      ell(0, 3.1, 1.3, 1.0, "#6E4A2C");
-    }
-    // smile
-    CX.lineWidth = 0.62; CX.strokeStyle = "rgba(70,48,28,.55)";
-    CX.beginPath(); CX.arc(-1.4, 4.9, 1.5, 0.16 * Math.PI, 0.84 * Math.PI); CX.stroke();
-    CX.beginPath(); CX.arc(1.4, 4.9, 1.5, 0.16 * Math.PI, 0.84 * Math.PI); CX.stroke();
-    // blush
-    ell(-6.9, 2.5, 2.0, 1.25, "rgba(232,140,120,.30)");
-    ell(6.9, 2.5, 2.0, 1.25, "rgba(232,140,120,.30)");
-    // whiskers
-    if (sp.whisker) {
-      CX.lineWidth = 0.5; CX.strokeStyle = "rgba(90,70,55,.45)";
-      for (var w = -1; w <= 1; w += 2) {
-        CX.beginPath(); CX.moveTo(w * 5.4, 2.6); CX.lineTo(w * 10.4, 1.4); CX.stroke();
-        CX.beginPath(); CX.moveTo(w * 5.4, 4.0); CX.lineTo(w * 10.6, 4.4); CX.stroke();
-      }
-    }
-    // glasses
-    if (sp.glasses) {
-      CX.lineWidth = 0.8; CX.strokeStyle = "rgba(58,44,30,.62)";
-      CX.beginPath(); CX.arc(-3.9, -0.9, 3.3, 0, Math.PI * 2); CX.stroke();
-      CX.beginPath(); CX.arc(3.9, -0.9, 3.3, 0, Math.PI * 2); CX.stroke();
-      CX.beginPath(); CX.moveTo(-0.7, -0.9); CX.lineTo(0.7, -0.9); CX.stroke();
-      CX.beginPath(); CX.moveTo(-7.1, -1.1); CX.lineTo(-9.4, -1.8); CX.stroke();
-      CX.beginPath(); CX.moveTo(7.1, -1.1); CX.lineTo(9.4, -1.8); CX.stroke();
-    }
-    // penguin beak
-    if (sp.beak) {
-      CX.beginPath();
-      CX.moveTo(-1.9, 2.4); CX.lineTo(1.9, 2.4); CX.lineTo(0, 5.6);
-      CX.closePath();
-      CX.fillStyle = sp.beak; CX.fill(); ink(0.5, "rgba(120,70,20,.35)");
-    }
-  }
-
-  function drawProp(sp, t, a, mode){
-    if (sp.prop === "clipboard") {
-      CX.save();
-      CX.translate(8.2, -12.4); CX.rotate(-0.16);
-      roundRect(-3.2, -4.4, 6.6, 8.8, 1.2);
-      CX.fillStyle = "#FFFBF0"; CX.fill(); ink(0.6, "rgba(90,60,30,.35)");
-      CX.beginPath(); CX.moveTo(-2, -1.6); CX.lineTo(2, -1.6); CX.strokeStyle = "rgba(120,95,70,.5)"; CX.lineWidth = 0.5; CX.stroke();
-      CX.beginPath(); CX.moveTo(-2, 0.6); CX.lineTo(1.2, 0.6); CX.stroke();
-      CX.beginPath(); CX.moveTo(-2, 2.6); CX.lineTo(0.6, 2.6); CX.stroke();
-      CX.restore();
-    } else if (sp.prop === "dumbbell") {
-      CX.save();
-      CX.translate(9.4, -3.2);
-      CX.fillStyle = "#7F8792";
-      CX.fillRect(-4.2, -0.9, 8.4, 1.8);
-      ell(-4.6, 0, 1.9, 2.6, "#5C646E");
-      ell(4.6, 0, 1.9, 2.6, "#5C646E");
-      CX.restore();
-    } else if (sp.prop === "box") {
-      CX.save();
-      CX.translate(7.6, -8.4);
-      roundRect(-3.6, -3.6, 7.2, 7.2, 1);
-      CX.fillStyle = "#D9B183"; CX.fill(); ink(0.6, "rgba(110,70,35,.4)");
-      CX.beginPath(); CX.moveTo(0, -3.6); CX.lineTo(0, 3.6);
-      CX.strokeStyle = "rgba(255,250,240,.85)"; CX.lineWidth = 1; CX.stroke();
-      CX.restore();
-    } else if (sp.prop === "cup") {
-      CX.save();
-      CX.translate(8, -9.4);
-      roundRect(-2.8, -2.8, 5.6, 6.2, 1.4);
-      CX.fillStyle = "#FFFDF6"; CX.fill(); ink(0.6, "rgba(110,80,50,.4)");
-      CX.beginPath(); CX.arc(2.9, 0, 1.7, -1.2, 1.2); CX.lineWidth = 0.9;
-      CX.strokeStyle = "rgba(110,80,50,.45)"; CX.stroke();
-      CX.beginPath(); CX.moveTo(-0.8, -4.2);
-      CX.bezierCurveTo(0.8, -5.4, -1.4, -6.2, 0.2, -7.4);
-      CX.lineWidth = 0.6; CX.strokeStyle = "rgba(160,140,120,.55)"; CX.stroke();
-      CX.restore();
-    } else if (sp.prop === "board") {
-      // whistle on a cord
-      CX.save();
-      ell(0, -10.2, 1.5, 1.2, "#E9C25B");
-      ink(0.45, "rgba(120,90,20,.4)");
-      CX.beginPath(); CX.moveTo(-3.4, -18.4); CX.lineTo(-0.4, -11.2);
-      CX.lineWidth = 0.5; CX.strokeStyle = "rgba(150,120,90,.7)"; CX.stroke();
-      CX.beginPath(); CX.moveTo(3.4, -18.4); CX.lineTo(0.4, -11.2); CX.stroke();
-      CX.restore();
-      // clipboard in hand
-      CX.save();
-      CX.translate(8.4, -12.2); CX.rotate(-0.14);
-      roundRect(-3.2, -4.4, 6.6, 8.8, 1.2);
-      CX.fillStyle = "#FFFBF0"; CX.fill(); ink(0.6, "rgba(90,60,30,.35)");
-      CX.beginPath(); CX.moveTo(-2, -1.4); CX.lineTo(2, -1.4); CX.strokeStyle = "rgba(120,95,70,.5)"; CX.lineWidth = 0.5; CX.stroke();
-      CX.beginPath(); CX.moveTo(-2, 0.8); CX.lineTo(0.8, 0.8); CX.stroke();
-      CX.restore();
-    } else if (sp.prop === "clapper") {
-      CX.save();
-      CX.translate(8.4, -11.8); CX.rotate(-0.16);
-      roundRect(-3.6, -1.2, 7.2, 5.6, 1);
-      CX.fillStyle = "#3E3A48"; CX.fill(); ink(0.5, "rgba(30,28,35,.45)");
-      // play triangle
-      CX.beginPath();
-      CX.moveTo(-1.0, 0.5); CX.lineTo(1.6, 1.6); CX.lineTo(-1.0, 2.7);
-      CX.closePath();
-      CX.fillStyle = "#F2C879"; CX.fill();
-      // clap stripe
-      roundRect(-3.6, -3.4, 7.2, 2.1, 0.5);
-      CX.fillStyle = "#F6F2E7"; CX.fill();
-      CX.save();
-      CX.beginPath(); CX.rect(-3.6, -3.4, 7.2, 2.1); CX.clip();
-      CX.strokeStyle = "#4A4552"; CX.lineWidth = 1.1;
-      for (var k = -4; k < 5; k += 2.1) {
-        CX.beginPath(); CX.moveTo(-3.6 + k, -3.4); CX.lineTo(-1.2 + k, -1.3); CX.stroke();
-      }
-      CX.restore();
-      CX.restore();
-    }
-  }
-
   function drawActor(a, t, mode){
-    var sp = SPECIES[a.kind];
+    var sp = SPRITE[a.kind];
+    var img = SPRITE_IMG[a.kind];
     var s = a.scale || 1;
     var walking = a.moving;
     var stride = a.walk * 9;
-    var bob = walking ? Math.abs(Math.sin(stride)) * 1.8 : Math.sin(t * 1.4 + a.ph) * 0.45;
-    var breathe = 1 + Math.sin(t * 1.5 + a.ph) * 0.016;
+
+    // 걷고 있으면 통통 튀는 bob, 서 있으면 잔잔한 숨쉬기
+    var bob = walking ? Math.abs(Math.sin(stride)) * 1.9 : Math.sin(t * 1.4 + a.ph) * 0.5;
+    var breathe = 1 + Math.sin(t * 1.5 + a.ph) * 0.017;
+
     var x = a.x / 100 * VIEW.w, y = a.y / 100 * VIEW.h;
     a.px = x; a.py = y; a.ps = s;
 
-    // ground shadow
-    ell(x, y + 0.6, 14.5 * s, 4.2 * s, "rgba(56,38,20,.20)");
+    var hh = sp.h * s * breathe;
+    var ww = hh * sp.aspect;
+    a.hh = hh; a.ww = ww;
+
+    // 발밑의 부드러운 타원 그림자
+    ell(x, y + 0.8, ww * 0.44, Math.max(3.2, ww * 0.135), "rgba(56,38,20,.20)");
+
+    if (!img || !img.complete || !img.naturalWidth) return;
+
+    var hop = (mode === "playing" && !walking) ? Math.abs(Math.sin(t * 4 + a.ph)) * 2.1 : 0;
+    var tilt = walking ? Math.sin(stride) * 0.05 : Math.sin(t * 1.1 + a.ph) * 0.013;
+    if (mode === "resting" && !walking) tilt += Math.sin(t * 0.7 + a.ph) * 0.02;
 
     CX.save();
-    CX.translate(x, y - bob);
-    CX.scale(a.face * s, s * breathe);
-
-    var hop = (mode === "playing" && !walking) ? Math.abs(Math.sin(t * 4 + a.ph)) * 1.7 : 0;
-    CX.translate(0, -hop);
-
-    var swing = walking ? Math.sin(stride) : Math.sin(t * 2 + a.ph) * 0.25;
-
-    // legs
-    ell(-4.4, -3.4 + swing * 0.9, 3.1, 3.5, sp.furD);
-    ell(4.4, -3.4 - swing * 0.9, 3.1, 3.5, sp.furD);
-
-    // tail
-    if (sp.tail === "curl") {
-      CX.save();
-      CX.translate(-9.6, -16.5);
-      CX.beginPath(); CX.arc(-1.4, -1.6, 4.0, 0.5, 4.4);
-      CX.lineWidth = 3.4; CX.strokeStyle = sp.fur; CX.lineCap = "round"; CX.stroke();
-      CX.lineWidth = 3.4; CX.strokeStyle = "rgba(58,38,20,.10)"; CX.stroke();
-      CX.restore();
-    } else if (sp.tail === "long") {
-      CX.save();
-      CX.translate(-10.2, -14.5);
-      CX.beginPath();
-      CX.moveTo(0, 0);
-      CX.bezierCurveTo(-4.4, -2.4, -5.6, 2.4, -2.6, 5.6 + Math.sin(t * 2 + a.ph) * 0.8);
-      CX.lineWidth = 2.6; CX.strokeStyle = sp.fur; CX.lineCap = "round"; CX.stroke();
-      CX.lineWidth = 2.6; CX.strokeStyle = "rgba(58,38,20,.12)"; CX.stroke();
-      CX.restore();
-    } else if (sp.tail === "puff") {
-      ell(-10.4, -13.8, 3.4, 3.2, "#FFFDF8");
-      ink(0.6, "rgba(58,38,20,.16)");
-    }
-
-    // body
-    CX.beginPath();
-    CX.ellipse(0, -15.6, 10.4, 11.6, 0, 0, Math.PI * 2);
-    var bg = CX.createRadialGradient(-4.6, -23, 1.6, 0, -14, 15.5);
-    bg.addColorStop(0, sp.furL); bg.addColorStop(0.58, sp.fur); bg.addColorStop(1, sp.furD);
-    CX.fillStyle = bg; CX.fill(); ink(0.8, "rgba(58,38,20,.26)");
-
-    // belly
-    CX.beginPath();
-    CX.ellipse(0.4, -12.6, 6.8, 7.2, 0, 0, Math.PI * 2);
-    CX.fillStyle = sp.belly; CX.fill();
-
-    // arms (typing / stretching)
-    var swingArm = (mode === "working" && !walking)
-      ? Math.sin(t * 6 + a.ph) * 1.4
-      : swing * 1.6;
-    for (var side = -1; side <= 1; side += 2) {
-      CX.save();
-      CX.translate(side * 9.6, -17.4);
-      CX.rotate(side * (0.22 + swingArm * 0.05));
-      ell(0, 2.6, 2.9, 5.2, sp.furD);
-      ink(0.6, "rgba(58,38,20,.2)");
-      CX.restore();
-    }
-
-    // head
-    CX.save();
-    CX.translate(0, -32.6 + Math.sin(t * 1.5 + a.ph) * 0.35);
-    drawEars(sp);
-    CX.beginPath();
-    CX.arc(0, 0, 10.4, 0, Math.PI * 2);
-    var hg = CX.createRadialGradient(-3.8, -4.4, 1.6, 0, 0, 13);
-    hg.addColorStop(0, sp.furL); hg.addColorStop(0.62, sp.fur); hg.addColorStop(1, sp.furD);
-    CX.fillStyle = hg; CX.fill(); ink(0.85, "rgba(58,38,20,.3)");
-    drawFace(a, sp);
-    CX.restore();
-
-    // prop
-    drawProp(sp, t, a, mode);
-
+    CX.translate(x, y - bob - hop);
+    CX.rotate(tilt);
+    CX.scale(a.face, 1);          // 왼쪽으로 걸으면 좌우 반전
+    CX.drawImage(img, -ww / 2, -hh, ww, hh);
     CX.restore();
   }
 
   var GLYPH = {
-    working: ["✏️", "📋", "☑️", "📌", "💻"],
+    working: ["✏️", "📋", "☑️", "📌", "💻", "💪"],
     resting: ["☕", "💤", "🌿", "🍵", "😌"],
     playing: ["🎵", "✨", "🎈", "💛", "🌈"]
   };
@@ -2108,10 +1883,11 @@
       var mx = e.clientX - r.left, my = e.clientY - r.top;
       var hit = null, best = 1e9;
       CAST.forEach(function(a){
-        var s = a.ps || 1;
-        var dx = (mx - a.px) / s, dy = (my - a.py) / s;
-        if (dx > -15 && dx < 15 && dy > -50 && dy < 6) {
-          var dd = dx * dx + dy * dy * 0.35;
+        var halfW = (a.ww || 32) * 0.5 + 3;
+        var hgt = (a.hh || 44) + 3;
+        var dx = mx - a.px, dy = my - a.py;
+        if (Math.abs(dx) <= halfW && dy > -hgt && dy < 6) {
+          var dd = (dx / halfW) * (dx / halfW) + (dy / hgt) * (dy / hgt) * 0.6;
           if (dd < best) { best = dd; hit = a; }
         }
       });
