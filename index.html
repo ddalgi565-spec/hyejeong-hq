@@ -486,6 +486,42 @@
     font-size:12.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;
   }
   .m-add:active{background:#FBF4E9}
+  /* 텍스트 붙여넣기로 회원 추가 */
+  .m-imp{margin-top:8px}
+  .m-imp-toggle{
+    width:100%;height:38px;display:flex;align-items:center;justify-content:space-between;gap:6px;
+    padding:0 12px;border-radius:12px;border:1px solid #E7D8C3;background:#FBF6ED;
+    color:var(--brown);font-size:11.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;
+  }
+  .m-imp-toggle:active{background:#F3E7D6}
+  .m-imp-toggle .chev{font-size:9px;color:#A28C77;transition:transform .18s ease}
+  .m-imp-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .m-imp-body{
+    margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,#FFFDF9 0%,#FFFBF3 100%);
+  }
+  .m-imp-body[hidden]{display:none}
+  .m-imp-lead{margin:0 0 7px;font-size:10.5px;line-height:1.5;color:#8A7360;letter-spacing:-.2px;word-break:keep-all}
+  .m-imp-body textarea{
+    display:block;width:100%;min-height:104px;border-radius:11px;border:1px solid var(--line);
+    background:var(--soft);padding:9px 10px;resize:vertical;
+    font-size:12px;line-height:1.6;color:#4A3A2B;font-family:inherit;
+  }
+  .m-imp-body textarea::placeholder{color:#B7A38D}
+  .m-imp-body textarea:focus{outline:2px solid rgba(123,80,40,.18);border-color:#D9C3A6}
+  .m-imp-actions{display:flex;gap:7px;margin-top:8px}
+  .m-imp-add{
+    flex:1;height:38px;border-radius:11px;border:0;background:var(--brown);color:#FFF8EC;
+    font-size:12px;font-weight:800;letter-spacing:-.3px;cursor:pointer;
+  }
+  .m-imp-add:active{transform:scale(.985);filter:brightness(.96)}
+  .m-imp-cancel{
+    flex:0 0 auto;height:38px;padding:0 14px;border-radius:11px;
+    border:1px solid #E7D8C3;background:#FFFDF9;color:#8A7360;
+    font-size:12px;font-weight:800;letter-spacing:-.3px;cursor:pointer;
+  }
+  .m-imp-cancel:active{background:#FBF4E9}
+  .m-imp-foot{margin:7px 0 0;font-size:9.5px;font-weight:800;color:#B7A38D;letter-spacing:-.1px}
 
   /* ---------- app links ---------- */
   .vid{border:1px solid var(--line);border-radius:16px;padding:13px;background:linear-gradient(180deg,#FFFDF9,#FFFBF4)}
@@ -1293,6 +1329,204 @@
     return Math.max(lo, Math.min(hi, v));
   }
 
+  /* ================= 붙여넣기 가져오기 (텍스트로 자동 추가) ================= */
+  var IMPORT_KEYS = [
+    { f: "name",       re: /^(이름|성명|성함|회원|회원명|회원이름|name|member|membername)$/ },
+    { f: "schedule",   re: /^(일정|수업|수업일정|스케줄|시간|schedule|session|when)$/ },
+    { f: "weightNow",  re: /^(체중|현재체중|몸무게|현재몸무게|현체중|weight|weightnow|now|currentweight)$/ },
+    { f: "weightGoal", re: /^(목표체중|목표|목표몸무게|goal|goalweight|weightgoal|target|targetweight)$/ },
+    { f: "ratio",      re: /^(비율|운동비율|운동구성|구성|ratio|split)$/ },
+    { f: "round",      re: /^(회차|진행|진행상황|진행회차|pt|pt회차|round|rounds|sessioncount)$/ },
+    { f: "memo",       re: /^(메모|노트|참고|참고사항|특이사항|주의|주의사항|memo|note|notes|remark|remarks)$/ },
+    { f: "emoji",      re: /^(이모지|아바타|emoji|avatar)$/ }
+  ];
+
+  function normLabel(s){
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(/[\s\u00a0]+/g, "")
+      .replace(/[*`'"\[\](){}<>#•·\-_~:：.]+/g, "");
+  }
+  function importFieldOf(label){
+    var k = normLabel(label);
+    if (!k) return null;
+    for (var i = 0; i < IMPORT_KEYS.length; i++) {
+      if (IMPORT_KEYS[i].re.test(k)) return IMPORT_KEYS[i].f;
+    }
+    return null;
+  }
+  function cleanImportLine(line){
+    return String(line == null ? "" : line)
+      .replace(/^\s*(?:[-*•·▪◦>]+|#{1,6}|\d+[.)])\s*/, "")
+      .replace(/\*\*/g, "")
+      .replace(/[`]/g, "")
+      .replace(/（/g, "(").replace(/）/g, ")")
+      .replace(/：/g, ":")
+      .trim();
+  }
+  /* "라벨: 값" 한 줄을 뜯는다. 값 안에 콜론이 있어도(예: 19:00) 라벨이 맞는 자리를 고른다. */
+  function splitImportKV(line){
+    var s = cleanImportLine(line);
+    if (!s) return null;
+    var idx = -1;
+    while ((idx = s.indexOf(":", idx + 1)) !== -1) {
+      var f = importFieldOf(s.slice(0, idx));
+      if (f) return { f: f, v: s.slice(idx + 1).trim() };
+    }
+    return null;
+  }
+  function toImportNum(v){
+    var m = String(v == null ? "" : v).match(/\d+(?:[.,]\d+)?/);
+    if (!m) return null;
+    var n = Number(m[0].replace(",", "."));
+    return isFinite(n) ? n : null;
+  }
+  function parseImportRatio(v){
+    if (v && typeof v === "object") {
+      return {
+        strength: toImportNum(v.strength != null ? v.strength : v.근력),
+        cardio: toImportNum(v.cardio != null ? v.cardio : v.유산소),
+        posture: toImportNum(v.posture != null ? v.posture : v.교정)
+      };
+    }
+    var s = String(v == null ? "" : v);
+    if (!s.trim()) return { strength: null, cardio: null, posture: null };
+    function afterNum(re){
+      var m = s.match(re);
+      return m ? toImportNum(m[1]) : null;
+    }
+    var st = afterNum(/(?:근력|strength)[^\d]{0,8}(\d+(?:[.,]\d+)?)/i);
+    var ca = afterNum(/(?:유산소|cardio|스피닝)[^\d]{0,8}(\d+(?:[.,]\d+)?)/i);
+    var po = afterNum(/(?:교정|체형|이완|posture|correct)[^\d]{0,8}(\d+(?:[.,]\d+)?)/i);
+    if (st === null && ca === null && po === null) {
+      var nums = (s.match(/\d+(?:[.,]\d+)?/g) || []).map(function(x){ return toImportNum(x); });
+      if (nums.length > 0) st = nums[0];
+      if (nums.length > 1) ca = nums[1];
+      if (nums.length > 2) po = nums[2];
+    }
+    return { strength: st, cardio: ca, posture: po };
+  }
+  /* "3/20", "3 / 20회", "3회" */
+  function parseImportRound(v){
+    var s = String(v == null ? "" : v);
+    var m = s.match(/(\d+)\s*[\/|]\s*(\d+)/);
+    if (m) return { done: toImportNum(m[1]), total: toImportNum(m[2]) };
+    return { done: toImportNum(s), total: null };
+  }
+  function makeImportedMember(src){
+    var name = String(src && src.name != null ? src.name : "").replace(/\s+/g, " ").trim();
+    if (!name) return null;
+    var r = (src && src.ratio) || {};
+    function num(v, d){
+      var n = (typeof v === "number") ? v : toImportNum(v);
+      return (n === null || !isFinite(n)) ? d : n;
+    }
+    return normMember({
+      emoji: src.emoji ? String(src.emoji).trim().slice(0, 4) : "💪",
+      name: name.slice(0, 20),
+      schedule: String(src.schedule == null ? "" : src.schedule).replace(/\s+/g, " ").trim().slice(0, 70),
+      weightNow: num(src.weightNow, null),
+      weightGoal: num(src.weightGoal, null),
+      ratio: {
+        strength: num(r.strength, 50),
+        cardio: num(r.cardio, 30),
+        posture: num(r.posture, 20)
+      },
+      done: num(src.done, 0),
+      total: num(src.total, 20),
+      memo: String(src.memo == null ? "" : src.memo).trim().slice(0, 300)
+    });
+  }
+  function memberFromImportObject(o){
+    if (!o || typeof o !== "object") return null;
+    function pick(){
+      for (var i = 0; i < arguments.length; i++) {
+        var k = arguments[i];
+        if (Object.prototype.hasOwnProperty.call(o, k) && o[k] !== null && o[k] !== undefined && String(o[k]).trim() !== "") return o[k];
+      }
+      return null;
+    }
+    var name = pick("name", "이름", "member", "회원", "회원명");
+    if (name === null) return null;
+    var roundRaw = pick("round", "회차", "pt", "progress");
+    var doneRaw = pick("done", "완료", "완료회차", "completed");
+    var totalRaw = pick("total", "전체", "총회차", "totalrounds");
+    var parsedRound = (roundRaw && typeof roundRaw === "object")
+      ? { done: toImportNum(roundRaw.done != null ? roundRaw.done : roundRaw.완료), total: toImportNum(roundRaw.total != null ? roundRaw.total : roundRaw.총) }
+      : parseImportRound(roundRaw);
+    return makeImportedMember({
+      emoji: pick("emoji", "이모지", "avatar"),
+      name: name,
+      schedule: pick("schedule", "일정", "수업", "session", "time"),
+      weightNow: pick("weightNow", "체중", "현재체중", "weight", "몸무게"),
+      weightGoal: pick("weightGoal", "목표체중", "목표", "goal", "target"),
+      ratio: parseImportRatio(pick("ratio", "비율", "운동비율")),
+      done: doneRaw !== null ? toImportNum(doneRaw) : parsedRound.done,
+      total: totalRaw !== null ? toImportNum(totalRaw) : parsedRound.total,
+      memo: pick("memo", "메모", "note", "notes", "참고", "특이사항")
+    });
+  }
+  function memberFromImportFields(f){
+    var round = parseImportRound(f.round);
+    return makeImportedMember({
+      emoji: f.emoji,
+      name: f.name,
+      schedule: f.schedule,
+      weightNow: f.weightNow,
+      weightGoal: f.weightGoal,
+      ratio: parseImportRatio(f.ratio),
+      done: round.done,
+      total: round.total,
+      memo: f.memo
+    });
+  }
+  function parseImportText(text){
+    var raw = String(text == null ? "" : text).trim();
+    if (!raw) return { members: [], error: "붙여넣은 내용이 비어 있어요." };
+
+    var jsonish = raw.replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+    if (/^[\[{]/.test(jsonish)) {
+      var data = null;
+      try { data = JSON.parse(jsonish); } catch (e) { data = null; }
+      if (data && typeof data === "object") {
+        var arr = Array.isArray(data) ? data : [data];
+        var fromJson = arr.map(memberFromImportObject).filter(function(x){ return !!x; });
+        if (fromJson.length) return { members: fromJson };
+        return { members: [], error: "JSON에서 이름을 찾지 못했어요. 이름을 넣어 주세요." };
+      }
+    }
+
+    var lines = raw.split(/\r?\n/);
+    var blocks = [];
+    var cur = null;
+    var lastField = null;
+    for (var i = 0; i < lines.length; i++) {
+      var kv = splitImportKV(lines[i]);
+      if (!kv) {
+        var cont = cleanImportLine(lines[i]);
+        if (cont && cur && lastField === "memo") {
+          cur.memo = (cur.memo ? cur.memo + "\n" : "") + cont;
+        }
+        continue;
+      }
+      if (kv.f === "name" && cur && cur.name) { blocks.push(cur); cur = null; }
+      if (!cur) { cur = {}; lastField = null; }
+      if (cur[kv.f] === undefined) cur[kv.f] = kv.v;
+      else if (kv.f === "memo") cur.memo = cur.memo + "\n" + kv.v;
+      lastField = kv.f;
+    }
+    if (cur) blocks.push(cur);
+
+    var members = blocks
+      .filter(function(b){ return b.name; })
+      .map(memberFromImportFields)
+      .filter(function(m){ return !!m; });
+
+    if (!members.length) {
+      return { members: [], error: "이름: 줄을 찾지 못했어요. ‘이름: ○○○’처럼 한 줄 넣어 주세요." };
+    }
+    return { members: members };
+  }
+
   if (!Array.isArray(state.members)) {
     state.members = MEMBER_SEED.map(normMember);
   } else {
@@ -1411,6 +1645,21 @@
         '<div class="card-head"><h3>👥 PT 회원별 관리</h3><span class="count" id="memberCount">' + state.members.length + '명</span></div>' +
         '<div id="member-list">' + cards + '</div>' +
         '<button class="m-add" type="button" data-act="add-member">+ 새 회원 추가</button>' +
+        '<div class="m-imp">' +
+          '<button class="m-imp-toggle" type="button" data-act="toggle-import" aria-expanded="false" aria-controls="member-import">' +
+            '<span>📥 텍스트로 자동 추가</span><span class="chev" aria-hidden="true">▼</span>' +
+          '</button>' +
+          '<div class="m-imp-body" id="member-import" hidden>' +
+            '<p class="m-imp-lead">대화 내용이나 메모를 그대로 붙여넣으면 이름·일정·체중·비율·회차·메모를 알아서 나눠 담아요. 이 브라우저에만 저장돼요.</p>' +
+            '<textarea id="member-import-text" rows="6" aria-label="회원 정보 텍스트" ' +
+              'placeholder="이름: 새 회원&#10;일정: 화·목 저녁 7시&#10;체중: 60&#10;목표체중: 55&#10;비율: 근력 55 / 유산소 20 / 교정 25&#10;회차: 0/20&#10;메모: 어깨와 호흡 위주로"></textarea>' +
+            '<div class="m-imp-actions">' +
+              '<button class="m-imp-add" type="button" data-act="import-member">바로 추가</button>' +
+              '<button class="m-imp-cancel" type="button" data-act="toggle-import">닫기</button>' +
+            '</div>' +
+            '<p class="m-imp-foot">JSON도 돼요 · 여러 명은 이름 줄마다 나눠 붙여넣기</p>' +
+          '</div>' +
+        '</div>' +
         '<p class="launch-note" style="text-align:left;margin-top:10px">이름·체중·비율·회차를 눌러서 바로 고칠 수 있어요. 입력하는 즉시 이 브라우저에 저장돼요.</p>' +
       '</div>' +
       (apps ? '<div class="card"><div class="card-head"><h3>📱 함께 쓰기 좋은 PT 앱</h3></div>' + apps + '</div>' : '');
@@ -1725,6 +1974,46 @@
     }
   }
 
+  /* ---------- 붙여넣기 상자 동작 ---------- */
+  function setImportOpen(open){
+    var box = byId("member-import");
+    var toggle = document.querySelector("#pt-card .m-imp-toggle");
+    if (!box) return;
+    box.hidden = !open;
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      var ta = byId("member-import-text");
+      setTimeout(function(){ if (ta) { try { ta.focus(); } catch (e) {} } }, 60);
+    }
+  }
+
+  function runImport(){
+    var ta = byId("member-import-text");
+    if (!ta) return;
+    var res;
+    try { res = parseImportText(ta.value); }
+    catch (e) { res = { members: [], error: "텍스트를 읽지 못했어요. 형식을 확인해 주세요." }; }
+
+    if (!res.members.length) {
+      toast(res.error || "이름: 줄을 찾지 못했어요.");
+      return;
+    }
+
+    res.members.forEach(function(m){ state.members.push(m); });
+    save();
+    renderMembers();
+    ta.value = "";
+    setImportOpen(false);
+
+    var last = state.members[state.members.length - 1];
+    var card = last ? document.querySelector('.member[data-mid="' + last.id + '"]') : null;
+    if (card && card.scrollIntoView) card.scrollIntoView({ block: "center", behavior: "smooth" });
+
+    toast(res.members.length > 1
+      ? "회원 카드 " + res.members.length + "장을 추가했어요!"
+      : "회원 카드를 추가했어요!");
+  }
+
   (function bindMembers(){
     var list = byId("member-list");
     if (!list) return;
@@ -1787,6 +2076,29 @@
           if (inp) { inp.focus(); inp.select(); }
         }
         toast("새 회원 카드를 추가했어요");
+      });
+    }
+
+    // 📥 텍스트로 자동 추가 상자 (여는 버튼·닫기·바로 추가)
+    var ptCard = byId("pt-card");
+    if (ptCard) {
+      ptCard.addEventListener("click", function(e){
+        var act = e.target.closest ? e.target.closest("[data-act]") : null;
+        if (!act) return;
+        var a = act.getAttribute("data-act");
+        if (a === "toggle-import") {
+          var box = byId("member-import");
+          setImportOpen(!!(box && box.hidden));
+          return;
+        }
+        if (a === "import-member") runImport();
+      });
+      ptCard.addEventListener("keydown", function(e){
+        if ((e.ctrlKey || e.metaKey) && (e.key === "Enter" || e.keyCode === 13) &&
+            e.target && e.target.id === "member-import-text") {
+          if (e.preventDefault) e.preventDefault();
+          runImport();
+        }
       });
     }
   })();
