@@ -1598,6 +1598,10 @@
       if (b === a) continue;
       var dx = b.x - x, dy = (b.y - y) * Y_METRIC;
       var d = Math.sqrt(dx * dx + dy * dy);
+      if (b.wp && b.wp.length === 0){                       // 지금 서 있는 자리
+        var tx = b.tx - x, ty = (b.ty - y) * Y_METRIC;
+        d = Math.min(d, Math.sqrt(tx * tx + ty * ty));      // 가려는 자리
+      }
       if (d < best) best = d;
     }
     return best;
@@ -1979,7 +1983,7 @@
         var dd = Math.sqrt(mx * mx + my * my);
         if (dd >= MIN_SEP || dd < 0.0001) continue;
         var nx = mx / dd, ny = my / dd;
-        var push = Math.min(0.05, (MIN_SEP - dd) * dt * 2.2);
+        var push = Math.min(0.09, (MIN_SEP - dd) * dt * 3.2);
         A.x = clampNum(A.x - nx * push, 4, 96);
         A.y = clampNum(A.y - (ny * push) / Y_METRIC, 12, 93);
         B.x = clampNum(B.x + nx * push, 4, 96);
@@ -2020,6 +2024,24 @@
     a.wp = path.map(function(i){ return { x: NAV[i].x, y: NAV[i].y }; });
   }
 
+  /* 앞에 다른 캐릭터가 있으면 살짝 속도를 줄여서 서로 통과하지 않게 해요 (교착 없음) */
+  function crowdFactor(a, dirx, diry){
+    var f = 1;
+    for (var i = 0; i < CAST.length; i++){
+      var b = CAST[i];
+      if (b === a) continue;
+      var dx = b.x - a.x, dy = (b.y - a.y) * Y_METRIC;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d > MIN_SEP * 1.5 || d < 0.001) continue;
+      var dot = (dx * dirx + dy * diry) / d;
+      if (dot < 0.35) continue;                        // 옆·뒤에 있는 캐릭터는 신경 쓰지 않아요
+      var strength = (1 - d / (MIN_SEP * 1.5)) * dot;   // 가까울수록·정면일수록 더 양보
+      var give = b.slot > a.slot ? 0.85 : 0.5;
+      f = Math.min(f, 1 - strength * give);
+    }
+    return Math.max(0.25, f);
+  }
+
   function stepActors(dt, t){
     var mode = activeMode();
     var playing = mode === "playing";
@@ -2049,6 +2071,7 @@
       var dvx = 0, dvy = 0;
       if (dm > 0.45){
         var sp = finalLeg ? maxSpeed * clampNum(dm / 2.4, 0.14, 1) : maxSpeed;
+        sp *= crowdFactor(a, dmx / dm, dmy / dm);
         dvx = dmx / dm * sp;
         dvy = (dmy / dm * sp) / Y_METRIC;
       }
