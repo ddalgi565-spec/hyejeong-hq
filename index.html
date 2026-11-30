@@ -657,6 +657,7 @@
     background:linear-gradient(180deg,var(--brown-hi),var(--brown));
     border-color:var(--brown);color:#FFF7EC;
   }
+  .lock-link.danger{color:#B4573C}
   .lock-note{margin:6px 0 0;font-size:10.5px;color:#B09A82;line-height:1.55}
   :focus-visible{outline:2px solid var(--brown);outline-offset:2px}
 </style>
@@ -924,6 +925,12 @@
     if (hasPin) {
       links.push({ label: "🔒 지금 잠그기", style: "solid primary", onClick: function(){ lockUnlocked = false; openEntry(); } });
       links.push({ label: "PIN 바꾸기", style: "solid", onClick: function(){ openSetup({ change: true, cancelTo: openManage }); } });
+      links.push({ label: "잠금 없애기", style: "danger", onClick: function(){
+        if (window.confirm("잠금을 없애면 앱을 열 때 PIN을 묻지 않아요. 저장된 할 일·메모는 그대로 남아요.")) {
+          writeLock({ mode: "none", at: Date.now() });
+          closeLock("잠금을 없앴어요");
+        }
+      } });
     } else {
       links.push({ label: "🔒 PIN 잠금 설정하기", style: "solid primary", onClick: function(){ openSetup({ cancelTo: function(){ closeLock(); } }); } });
     }
