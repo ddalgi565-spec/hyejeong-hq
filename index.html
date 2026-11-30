@@ -225,14 +225,14 @@
   .pin::after{content:"";position:absolute;inset:-8px -4px;border-radius:999px}
   .pin:active{background:#FFF;box-shadow:0 3px 10px -4px rgba(76,48,22,.6)}
   .pin:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
-  @media (max-width:360px){.pin{font-size:9.8px;padding:4px 7px}}
+  @media (max-width:380px){.pin{font-size:9.4px;padding:4px 7px;letter-spacing:-.45px}}
   .maphint{
     margin:10px 2px 12px;text-align:center;font-size:11px;color:#A28C77;letter-spacing:-.2px;
   }
 
   /* motion */
   .mood{
-    position:absolute;left:9px;top:9px;z-index:4;pointer-events:none;
+    position:absolute;right:9px;bottom:9px;z-index:4;pointer-events:none;
     display:inline-flex;align-items:center;gap:3px;
     padding:4px 9px;border-radius:999px;
     background:rgba(255,253,249,.86);
@@ -635,13 +635,13 @@
         <div class="shine" aria-hidden="true"></div>
         <canvas class="actors" id="actors" aria-hidden="true"></canvas>
         <div class="mood" id="moodPill" aria-hidden="true">❄️ 겨울 시즌 · 🌙 밤 조명</div>
-        <button class="pin" type="button" data-target="jiphwi" style="--l:46%;--t:13%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
-        <button class="pin" type="button" data-target="claude" style="--l:79%;--t:18%;--d:.6s" aria-label="클로드 방으로 들어가기">🤖 클로드</button>
-        <button class="pin" type="button" data-target="health" style="--l:21%;--t:30%;--d:1.2s" aria-label="건강·운동 방으로 들어가기">💪 건강·운동</button>
-        <button class="pin" type="button" data-target="shopping" style="--l:70%;--t:55%;--d:1.8s" aria-label="쇼핑·살림 방으로 들어가기">🛍️ 쇼핑·살림</button>
-        <button class="pin" type="button" data-target="lounge" style="--l:32%;--t:57%;--d:2.4s" aria-label="라운지로 들어가기">☕ 라운지</button>
-        <button class="pin" type="button" data-target="members" style="--l:50%;--t:43%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
-        <button class="pin" type="button" data-target="conor" style="--l:22%;--t:20%;--d:3.6s" aria-label="Conor Harris 방으로 들어가기">🎬 Conor Harris</button>
+        <button class="pin" type="button" data-target="jiphwi" style="--l:44%;--t:14%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
+        <button class="pin" type="button" data-target="claude" style="--l:85%;--t:16%;--d:.6s" aria-label="클로드 방으로 들어가기">🤖 클로드</button>
+        <button class="pin" type="button" data-target="health" style="--l:14%;--t:51%;--d:1.2s" aria-label="건강·운동 방으로 들어가기">💪 건강·운동</button>
+        <button class="pin" type="button" data-target="shopping" style="--l:84%;--t:51%;--d:1.8s" aria-label="쇼핑·살림 방으로 들어가기">🛍️ 쇼핑·살림</button>
+        <button class="pin" type="button" data-target="lounge" style="--l:14%;--t:62%;--d:2.4s" aria-label="라운지로 들어가기">☕ 라운지</button>
+        <button class="pin" type="button" data-target="members" style="--l:62%;--t:47%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
+        <button class="pin" type="button" data-target="conor" style="--l:14%;--t:14%;--d:3.6s" aria-label="Conor Harris 방으로 들어가기">🎬 Conor Harris</button>
       </div>
       <p class="maphint">🖐️ 방 배지를 누르면 그 방으로 · 캐릭터를 누르면 근황을 알려줘요</p>
 
@@ -1522,7 +1522,7 @@
   /* ============ 3D 아이소메트릭 깊이 ============ */
   var DEPTH_TOP = 0.18, DEPTH_BOTTOM = 0.85;   // 화면 맨 뒤(창가) ~ 맨 앞(라운지)
   var Y_METRIC = 1.47;                          // 세로 이동은 가로의 0.68배 — 아이소메트릭 바닥
-  var MIN_SEP = 8.2;                            // 캐릭터끼리 지키는 최소 간격
+  var MIN_SEP = 11.6;                            // 캐릭터끼리 지키는 최소 간격
 
   function clampNum(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
 
@@ -1678,36 +1678,500 @@
   });
 
   var CAST = [
-    { kind: "bear", room: "jiphwi", name: "곰 실장", home: { x: 46, y: 37 }, cozy: { x: 45, y: 86 },
+    { kind: "bear", room: "jiphwi", name: "곰 실장",
       say: { working: "오늘 일정 정리 중", resting: "소파에서 눈 붙이는 중", playing: "같이 놀자! 신난다" } },
-    { kind: "fox", room: "claude", name: "여우 연구원", home: { x: 77, y: 48 }, cozy: { x: 57, y: 57 },
-      say: { working: "코드 고치는 중", resting: "러그에 파묻혀 쉬는 중", playing: "새 아이디어 떠올랐어!" } },
-    { kind: "shiba", room: "health", name: "시바 코치", home: { x: 24, y: 44 }, cozy: { x: 29, y: 46 },
-      say: { working: "스트레칭 자세 잡는 중", resting: "매트 옆에 누워 숨 고르기", playing: "공 던져줘!" } },
-    { kind: "penguin", room: "shopping", name: "펭귄 살림", home: { x: 56, y: 72 }, cozy: { x: 58, y: 69 },
-      say: { working: "박스 체크리스트 확인 중", resting: "바닥에 기대어 한숨", playing: "상자 미끄럼틀!" } },
-    { kind: "rabbit", room: "lounge", name: "토끼", home: { x: 43, y: 86 }, cozy: { x: 51, y: 86 },
-      say: { working: "따뜻한 차 우리는 중", resting: "소파에서 꾸벅꾸벅", playing: "음악 틀고 흔들흔들" } },
-    { kind: "cat", room: "members", name: "고양이 트레이너", home: { x: 47, y: 52 }, cozy: { x: 37, y: 48 },
-      say: { working: "회원님 루틴 짜는 중", resting: "러그에서 스트레칭", playing: "호각 불며 달리기" } },
-    { kind: "koala", room: "conor", name: "코알라", home: { x: 31, y: 32 }, cozy: { x: 34, y: 38 },
-      say: { working: "대본 번역하는 중", resting: "창가에서 노곤노곤", playing: "영상 같이 보자!" } }
+    { kind: "fox", room: "claude", name: "여우 연구원",
+      say: { working: "노트북으로 작업 중", resting: "노란 빈백에 파묻혀 쉬는 중", playing: "새 아이디어 떠올랐어!" } },
+    { kind: "shiba", room: "health", name: "시바 코치",
+      say: { working: "매트에서 스트레칭 중", resting: "매트에 누워 숨 고르기", playing: "공 던져줘!" } },
+    { kind: "penguin", room: "shopping", name: "펭귄 살림",
+      say: { working: "택배 박스 체크 중", resting: "스툴에 앉아 잠깐 한숨", playing: "상자 미끄럼틀!" } },
+    { kind: "rabbit", room: "lounge", name: "토끼",
+      say: { working: "소파에서 따뜻한 차 한 잔", resting: "소파에서 꾸벅꾸벅", playing: "음악 틀고 흔들흔들" } },
+    { kind: "cat", room: "members", name: "고양이 트레이너",
+      say: { working: "회원님 루틴 짜는 중", resting: "초록 빈백에서 스트레칭", playing: "호각 불며 달리기" } },
+    { kind: "koala", room: "conor", name: "코알라",
+      say: { working: "영상 대본 받아 적는 중", resting: "의자에 기대어 노곤노곤", playing: "영상 같이 보자!" } }
   ];
 
-  /* 돌아다니는 자리는 위 NAV 복도 노드를 그대로 써요 */
+  /* ============ 좌석: 방마다 제자리 ============ */
+  /* x,y = 발끝 기준 %, pose: desk(책상 뒤) · stool(의자) · sofa · bag(빈백) · bag2 · mat · chair */
+  var SEAT = {
+    working: {
+      bear:    { x: 49.4, y: 28.2, face: 1,  pose: "desk"  },
+      fox:     { x: 76.1, y: 35.4, face: -1, pose: "stool" },
+      shiba:   { x: 22.4, y: 44.8, face: 1,  pose: "mat"   },
+      penguin: { x: 68.4, y: 70.4, face: 1,  pose: "desk"  },
+      rabbit:  { x: 31.2, y: 66.6, face: 1,  pose: "sofa"  },
+      cat:     { x: 48.2, y: 55.0, face: 1,  pose: "desk"  },
+      koala:   { x: 27.4, y: 33.6, face: 1,  pose: "desk"  }
+    },
+    resting: {
+      rabbit:  { x: 26.2, y: 68.4, face: 1,  pose: "sofa"  },
+      bear:    { x: 35.0, y: 66.2, face: -1, pose: "sofa"  },
+      cat:     { x: 48.1, y: 68.4, face: 1,  pose: "bag"   },
+      fox:     { x: 33.5, y: 86.4, face: 1,  pose: "bag2"  },
+      shiba:   { x: 21.2, y: 45.8, face: 1,  pose: "mat"   },
+      penguin: { x: 76.1, y: 35.8, face: -1, pose: "stool" },
+      koala:   { x: 49.4, y: 27.2, face: 1,  pose: "chair" }
+    }
+  };
 
+  /* 앉은 자세마다 좌석 앞면 색 (다리를 덮는 낮은 쿠션) */
+  var SEAT_LOOK = {
+    desk:  null,
+    stool: null,
+    sofa:  null,
+    bag:   null,
+    bag2:  null,
+    mat:   { w: 0.58, h: 0.060, c1: "#7E8E6C", c2: "#4F5D45" },
+    chair: null
+  };
+  var SEAT_TUCK = { desk: 1, stool: 1, sofa: 1, bag: 1, bag2: 1, chair: 1, mat: 0.35, stand: 0 };
+
+  function seatFor(a, mode){
+    var set = SEAT[mode] || SEAT.resting;
+    return set[a.kind] || { x: 50, y: 50, face: 1, pose: "stand" };
+  }
+  function byKind(kind){
+    for (var i = 0; i < CAST.length; i++) if (CAST[i].kind === kind) return CAST[i];
+    return null;
+  }
+
+  /* ============ 사진에서 그대로 오려 쓰는 가구 가림막 ============ */
+  var IMG_W = 1402, IMG_H = 1122;
+  var BGIMG = byId("scene");
+
+  /* r: 사진에서 잘라올 영역 %, p: 실제로 가리는 다각형 % */
+  var CROP = {
+    /* 지휘실 책상 전체 — 책상 뒤에 앉은 곰 실장의 아랫도리를 책상이 덮어요 */
+    bearDesk: {
+      r: [35.5, 21.0, 56.5, 34.0],
+      p: [[36.4, 25.2], [42.9, 21.7], [53.5, 26.7], [55.2, 27.0],
+          [55.2, 32.8], [48.6, 32.5], [38.0, 31.1], [36.4, 27.0]]
+    },
+    /* 택배 작업대 — 펭귄 살림의 아랫도리를 작업대가 덮어요 */
+    penTable: {
+      r: [60.5, 62.5, 80.5, 75.5],
+      p: [[61.6, 65.1], [66.0, 64.0], [70.3, 63.3], [75.0, 65.2], [79.2, 67.7],
+          [79.6, 71.4], [75.6, 74.0], [69.0, 73.2], [64.0, 72.2], [61.6, 70.2]]
+    },
+    /* 클로드 책상 앞면 — 스툴에 앉은 여우의 다리를 책상 모서리가 덮어요 */
+    foxDesk: {
+      r: [68.5, 30.0, 86.0, 39.5],
+      p: [[69.3, 30.9], [75.0, 33.2], [81.3, 35.8], [85.0, 35.6],
+          [85.2, 39.2], [81.3, 38.8], [75.0, 36.9], [69.3, 34.4]]
+    },
+    /* 초록 빈백 — 고양이가 파묻히도록 앞쪽을 덮어요 */
+    bagGreen: {
+      r: [43.2, 61.0, 53.5, 72.0],
+      p: [[44.6, 66.2], [46.6, 65.4], [48.1, 65.2], [50.0, 65.6], [52.0, 66.4],
+          [52.2, 68.4], [50.8, 70.0], [48.4, 70.8], [46.0, 70.0], [44.6, 68.0]]
+    },
+    /* 노란 빈백 — 여우가 파묻히도록 */
+    bagYellow: {
+      r: [27.6, 78.5, 39.5, 91.5],
+      p: [[29.0, 84.2], [31.5, 83.4], [33.5, 83.2], [36.0, 83.8], [38.0, 84.6],
+          [38.2, 87.2], [36.4, 89.4], [33.5, 90.2], [30.6, 89.4], [29.0, 87.0]]
+    },
+    /* 소파 앞쪽 — 소파에 앉은 캐릭터의 다리를 가려요 */
+    sofaFront: {
+      r: [21.0, 61.0, 41.0, 79.0],
+      p: [[22.4, 67.9], [27.0, 66.3], [31.5, 64.7], [36.0, 63.3], [39.4, 62.4],
+          [39.6, 70.6], [36.0, 71.6], [31.0, 73.8], [26.0, 76.2], [22.4, 77.8]]
+    }
+  };
+
+  function drawCropBox(c){
+    if (!BGIMG || !BGIMG.complete || !BGIMG.naturalWidth || !VIEW.ok) return;
+    var r = c.r;
+    var sx = r[0] / 100 * IMG_W, sy = r[1] / 100 * IMG_H;
+    var sw = (r[2] - r[0]) / 100 * IMG_W, sh = (r[3] - r[1]) / 100 * IMG_H;
+    CX.save();
+    CX.beginPath();
+    for (var i = 0; i < c.p.length; i++){
+      var px = c.p[i][0] / 100 * VIEW.w, py = c.p[i][1] / 100 * VIEW.h;
+      if (i) CX.lineTo(px, py); else CX.moveTo(px, py);
+    }
+    CX.closePath();
+    CX.clip();
+    CX.drawImage(BGIMG, sx, sy, sw, sh,
+      r[0] / 100 * VIEW.w, r[1] / 100 * VIEW.h,
+      (r[2] - r[0]) / 100 * VIEW.w, (r[3] - r[1]) / 100 * VIEW.h);
+    CX.restore();
+  }
+
+  /* ============ 작은 나무 가구(3D 아이소) 그리기 ============ */
+  function isoFace(pts, fill){
+    CX.beginPath();
+    for (var i = 0; i < pts.length; i++){
+      if (i) CX.lineTo(pts[i][0], pts[i][1]); else CX.moveTo(pts[i][0], pts[i][1]);
+    }
+    CX.closePath();
+    CX.fillStyle = fill;
+    CX.fill();
+  }
+  function isoTop(cx, cy, w, d, h){
+    var hw = w / 2, hd = d / 2;
+    return {
+      A: [cx, cy - h - hd], B: [cx + hw, cy - h], C: [cx, cy - h + hd], D: [cx - hw, cy - h],
+      hw: hw, hd: hd, h: h
+    };
+  }
+  function isoBox(cx, cy, w, d, h, top, right, left){
+    var t = isoTop(cx, cy, w, d, h);
+    var A = t.A, B = t.B, C = t.C, D = t.D;
+    isoFace([B, C, [C[0], C[1] + h], [B[0], B[1] + h]], right);
+    isoFace([D, C, [C[0], C[1] + h], [D[0], D[1] + h]], left);
+    isoFace([A, B, C, D], top);
+    CX.strokeStyle = "rgba(255,236,205,.40)";
+    CX.lineWidth = Math.max(0.6, 0.9);
+    CX.beginPath();
+    CX.moveTo(D[0], D[1]); CX.lineTo(A[0], A[1]); CX.lineTo(B[0], B[1]);
+    CX.stroke();
+    CX.strokeStyle = "rgba(76,44,16,.22)";
+    CX.beginPath();
+    CX.moveTo(B[0], B[1]); CX.lineTo(C[0], C[1]); CX.lineTo(D[0], D[1]);
+    CX.stroke();
+    return t;
+  }
+
+  /* ---------- 작은 나무 테이블 (상판 + 다리) ---------- */
+  var WOOD = { top: "#C08A52", right: "#9C6C3A", left: "#7C4F28", leg: "#8A5A2E", dark: "#6E4622" };
+
+  function isoTable(cx, cy, w, d, legH, topH){
+    var hw = w / 2, hd = d / 2;
+    var topY = cy - legH;                       // 상판 윗면
+    var botY = cy - legH + topH;                // 상판 아랫면
+    // 다리
+    var legs = [[cx - hw * 0.82, cy - hd * 0.5], [cx + hw * 0.82, cy - hd * 0.5],
+                [cx - hw * 0.82, cy + hd * 0.42], [cx + hw * 0.82, cy + hd * 0.42]];
+    for (var i = 0; i < legs.length; i++){
+      var lx = legs[i][0], ly = legs[i][1];
+      var lw = Math.max(1.6, w * 0.062);
+      roundRect(lx - lw / 2, botY - 1, lw, Math.max(2, ly - botY + 1), lw * 0.35);
+      CX.fillStyle = i % 2 ? WOOD.leg : WOOD.dark;
+      CX.fill();
+    }
+    // 상판
+    var slab = isoBox(cx, cy - legH + topH, w, d, topH, WOOD.top, WOOD.right, WOOD.left);
+    // 나뭇결
+    CX.save();
+    CX.strokeStyle = "rgba(120,78,38,.22)";
+    CX.lineWidth = 0.35;
+    for (var g = 1; g <= 2; g++){
+      var k = g / 3;
+      CX.beginPath();
+      CX.moveTo(slab.D[0] + (slab.A[0] - slab.D[0]) * k, slab.D[1] + (slab.A[1] - slab.D[1]) * k);
+      CX.lineTo(slab.C[0] + (slab.B[0] - slab.C[0]) * k, slab.C[1] + (slab.B[1] - slab.C[1]) * k);
+      CX.stroke();
+    }
+    CX.restore();
+    return slab;
+  }
+
+  /* ---------- 고양이 트레이너 코너 (🏋️ 회원관리) ---------- */
+  function drawCatCorner(t, stage){
+    var u = VIEW.w / 460;
+    if (stage === "back"){
+      // 운동 매트
+      ell(0.480 * VIEW.w, 0.573 * VIEW.h, 30 * u, 9.5 * u, "rgba(92,116,84,.30)");
+      ell(0.480 * VIEW.w, 0.573 * VIEW.h, 26.5 * u, 7.8 * u, "rgba(118,146,106,.30)");
+      // 옆에 놓인 작은 덤벨과 물병
+      var dx = 0.418 * VIEW.w, dy = 0.567 * VIEW.h;
+      CX.save();
+      CX.strokeStyle = "#54545C"; CX.lineWidth = 1.5 * u; CX.lineCap = "round";
+      CX.beginPath(); CX.moveTo(dx - 3.4 * u, dy); CX.lineTo(dx + 3.4 * u, dy); CX.stroke();
+      CX.fillStyle = "#3C3C44";
+      roundRect(dx - 5.6 * u, dy - 2.2 * u, 2.4 * u, 4.4 * u, 0.8 * u); CX.fill();
+      roundRect(dx + 3.2 * u, dy - 2.2 * u, 2.4 * u, 4.4 * u, 0.8 * u); CX.fill();
+      CX.restore();
+      // 뒤쪽 운동 기록 보드
+      var bx = 0.4295 * VIEW.w, by = 0.5415 * VIEW.h;
+      CX.save();
+      CX.translate(bx, by);
+      CX.rotate(-0.06);
+      CX.strokeStyle = "#8A5A2E"; CX.lineWidth = 1.3 * u; CX.lineCap = "round";
+      CX.beginPath();
+      CX.moveTo(-6.2 * u, 0); CX.lineTo(-5.2 * u, 7.4 * u);
+      CX.moveTo(6.2 * u, 0); CX.lineTo(5.2 * u, 7.4 * u);
+      CX.stroke();
+      roundRect(-10 * u, -13.4 * u, 20 * u, 14 * u, 1.8 * u);
+      CX.fillStyle = "#FBF3E0"; CX.fill();
+      CX.strokeStyle = "#A5784A"; CX.lineWidth = 1.0 * u; CX.stroke();
+      var bars = [0.45, 0.72, 1.0];
+      for (var i = 0; i < 3; i++){
+        var bh = 6.6 * u * bars[i];
+        roundRect((-6.6 + i * 5.0) * u, 0.2 * u - bh, 2.8 * u, bh, 0.8 * u);
+        CX.fillStyle = i === 2 ? "#E4863F" : (i === 1 ? "#C9A85C" : "#8FAE7A");
+        CX.fill();
+      }
+      CX.fillStyle = "#8A5A2E";
+      CX.font = '800 ' + (3.6 * u) + 'px "Pretendard","Apple SD Gothic Neo",system-ui,sans-serif';
+      CX.textAlign = "center";
+      CX.fillText("PT", 0, -10.2 * u);
+      CX.restore();
+    } else {
+      var cx = 0.482 * VIEW.w, cy = 0.5775 * VIEW.h;
+      var slab = isoTable(cx, cy, 46 * u, 17 * u, 10 * u, 2.6 * u);
+      // 상판 위: 케틀벨
+      var kx = cx - 11 * u, ky = slab.A[1] + 2.2 * u;
+      CX.save();
+      CX.strokeStyle = "#4A4A50"; CX.lineWidth = 1.7 * u; CX.lineCap = "round";
+      CX.beginPath(); CX.arc(kx, ky - 3.4 * u, 2.6 * u, Math.PI * 0.18, Math.PI * 0.82, true); CX.stroke();
+      var kg = CX.createRadialGradient(kx - 1.2 * u, ky - 1.0 * u, 0.3 * u, kx, ky, 3.8 * u);
+      kg.addColorStop(0, "#82828C");
+      kg.addColorStop(1, "#33333A");
+      CX.fillStyle = kg;
+      CX.beginPath(); CX.arc(kx, ky, 3.5 * u, 0, Math.PI * 2); CX.fill();
+      CX.restore();
+      // 상판 위: 운동 기록 클립보드
+      var px2 = cx + 9 * u, py2 = slab.A[1] + 2.6 * u;
+      CX.save();
+      CX.translate(px2, py2);
+      CX.rotate(0.14);
+      roundRect(-5.2 * u, -3.6 * u, 10.4 * u, 7.4 * u, 1 * u);
+      CX.fillStyle = "#F8EEDA"; CX.fill();
+      CX.strokeStyle = "rgba(120,80,40,.35)"; CX.lineWidth = 0.6 * u; CX.stroke();
+      CX.strokeStyle = "rgba(140,105,70,.5)"; CX.lineWidth = 0.5 * u;
+      for (var L = 0; L < 3; L++){
+        CX.beginPath();
+        CX.moveTo(-3.6 * u, (-1.8 + L * 1.8) * u);
+        CX.lineTo((L === 2 ? 0.8 : 3.4) * u, (-1.8 + L * 1.8) * u);
+        CX.stroke();
+      }
+      CX.fillStyle = "#C97B4A";
+      CX.beginPath(); CX.arc(0, -4.2 * u, 1.2 * u, 0, Math.PI * 2); CX.fill();
+      CX.restore();
+    }
+  }
+
+  /* ---------- 코알라 영상 공부방 (🎬 Conor Harris) ---------- */
+  function drawKoalaCorner(t, stage){
+    var u = VIEW.w / 460;
+    if (stage === "back"){
+      // 창가 러그
+      ell(0.280 * VIEW.w, 0.352 * VIEW.h, 26 * u, 8 * u, "rgba(150,120,86,.16)");
+      // 앉는 나무 스툴
+      var sx = 0.274 * VIEW.w, sy = 0.3405 * VIEW.h;
+      CX.save();
+      CX.strokeStyle = WOOD.dark; CX.lineWidth = 1.6 * u; CX.lineCap = "round";
+      CX.beginPath();
+      CX.moveTo(sx - 5.4 * u, sy + 0.8 * u); CX.lineTo(sx - 6.6 * u, sy + 6.6 * u);
+      CX.moveTo(sx + 5.4 * u, sy + 0.8 * u); CX.lineTo(sx + 6.6 * u, sy + 6.6 * u);
+      CX.moveTo(sx, sy + 1.2 * u); CX.lineTo(sx, sy + 7.0 * u);
+      CX.stroke();
+      ell(sx, sy - 0.4 * u, 8.6 * u, 3.6 * u, WOOD.left);
+      ell(sx, sy - 1.2 * u, 8.0 * u, 3.2 * u, WOOD.top);
+      CX.restore();
+    } else {
+      var cx = 0.2885 * VIEW.w, cy = 0.3695 * VIEW.h;
+      var slab = isoTable(cx, cy, 48 * u, 18 * u, 9.5 * u, 2.4 * u);
+      // 태블릿 (따뜻하게 빛나는 화면)
+      var tx = cx - 3 * u, ty = slab.A[1] + 1.2 * u;
+      CX.save();
+      CX.translate(tx, ty);
+      CX.rotate(-0.08);
+      var gl = CX.createRadialGradient(0, 0, 1 * u, 0, 0, 16 * u);
+      gl.addColorStop(0, "rgba(255,206,132," + (0.26 + 0.06 * Math.sin(t * 2.4)).toFixed(3) + ")");
+      gl.addColorStop(1, "rgba(255,190,110,0)");
+      CX.fillStyle = gl;
+      CX.beginPath(); CX.arc(0, 0, 16 * u, 0, Math.PI * 2); CX.fill();
+      roundRect(-7.4 * u, -5.4 * u, 14.8 * u, 9.8 * u, 1.2 * u);
+      CX.fillStyle = "#3A3A42"; CX.fill();
+      roundRect(-6.5 * u, -4.5 * u, 13 * u, 8 * u, 0.9 * u);
+      var sg = CX.createLinearGradient(-6 * u, -4 * u, 6 * u, 4 * u);
+      sg.addColorStop(0, "#FFD89A");
+      sg.addColorStop(1, "#F0A45C");
+      CX.globalAlpha = 0.86 + 0.10 * Math.sin(t * 3.1);
+      CX.fillStyle = sg; CX.fill();
+      CX.globalAlpha = 1;
+      CX.fillStyle = "rgba(120,60,20,.55)";
+      CX.beginPath();
+      CX.moveTo(-1.4 * u, -1.6 * u); CX.lineTo(2.4 * u, 0); CX.lineTo(-1.4 * u, 1.6 * u);
+      CX.closePath(); CX.fill();
+      CX.restore();
+
+      // 노트와 연필
+      CX.save();
+      CX.translate(cx + 12 * u, slab.A[1] + 2.6 * u);
+      CX.rotate(0.18);
+      roundRect(-4.4 * u, -3.2 * u, 8.8 * u, 6.4 * u, 0.9 * u);
+      CX.fillStyle = "#FBF4E4"; CX.fill();
+      CX.strokeStyle = "rgba(120,80,40,.30)"; CX.lineWidth = 0.55 * u; CX.stroke();
+      CX.strokeStyle = "rgba(140,105,70,.5)"; CX.lineWidth = 0.5 * u;
+      for (var L = 0; L < 3; L++){
+        CX.beginPath();
+        CX.moveTo(-3 * u, (-1.6 + L * 1.6) * u);
+        CX.lineTo(2.8 * u, (-1.6 + L * 1.6) * u);
+        CX.stroke();
+      }
+      CX.restore();
+      // 미니 카메라 (삼각대) — 바닥에
+      var kx = cx - 19 * u, ky = cy + 1.4 * u;
+      CX.save();
+      CX.strokeStyle = "#6E5233"; CX.lineWidth = 1.1 * u; CX.lineCap = "round";
+      CX.beginPath();
+      CX.moveTo(kx, ky - 5 * u); CX.lineTo(kx - 3 * u, ky + 1.4 * u);
+      CX.moveTo(kx, ky - 5 * u); CX.lineTo(kx + 3 * u, ky + 1.4 * u);
+      CX.moveTo(kx, ky - 5 * u); CX.lineTo(kx, ky + 1.6 * u);
+      CX.stroke();
+      roundRect(kx - 3.6 * u, ky - 9 * u, 7.2 * u, 4.4 * u, 1 * u);
+      CX.fillStyle = "#4A4A52"; CX.fill();
+      CX.fillStyle = "#2B2B31";
+      CX.beginPath(); CX.arc(kx + 2 * u, ky - 6.8 * u, 1.4 * u, 0, Math.PI * 2); CX.fill();
+      CX.fillStyle = "rgba(255,90,70," + (0.45 + 0.55 * Math.abs(Math.sin(t * 2.2))).toFixed(2) + ")";
+      CX.beginPath(); CX.arc(kx - 2 * u, ky - 8.2 * u, 0.8 * u, 0, Math.PI * 2); CX.fill();
+      CX.restore();
+    }
+  }
+
+  /* ============ 깊이 순서에 끼워 그리는 소품 ============ */
+  var PROPS = [
+    { y: 29.2, draw: function(t){ drawKoalaCorner(t, "back"); } },
+    { y: 34.2, draw: function(t){ drawKoalaCorner(t, "front"); } },
+    { y: 31.2, draw: function(){ drawCropBox(CROP.bearDesk); } },
+    { y: 53.4, draw: function(t){ drawCatCorner(t, "back"); } },
+    { y: 58.0, draw: function(t){ drawCatCorner(t, "front"); } },
+    { y: 70.0, draw: function(){ drawCropBox(CROP.sofaFront); } },
+    { y: 70.6, draw: function(){ drawCropBox(CROP.bagGreen); } },
+    { y: 90.0, draw: function(){ drawCropBox(CROP.bagYellow); } },
+    { y: 37.2, draw: function(){ drawCropBox(CROP.foxDesk); } },
+    { y: 70.2, draw: function(){ drawCropBox(CROP.penTable); } }
+  ];
+
+  /* 화면 불빛 — 캐릭터보다 먼저 깔아요 */
+  function drawScreenGlow(t){
+    if (!VIEW.ok) return;
+    var scr = [
+      { p: [[42.4, 22.6], [46.6, 23.2], [46.6, 26.2], [42.4, 25.6]], s: 0.9, ph: 0 },
+      { p: [[75.8, 27.8], [78.9, 28.7], [78.7, 30.6], [75.7, 29.7]], s: 0.75, ph: 1.7 }
+    ];
+    CX.save();
+    CX.globalCompositeOperation = "lighter";
+    for (var i = 0; i < scr.length; i++){
+      var q = scr[i], cx = 0, cy = 0;
+      CX.beginPath();
+      for (var k = 0; k < q.p.length; k++){
+        var px = q.p[k][0] / 100 * VIEW.w, py = q.p[k][1] / 100 * VIEW.h;
+        cx += px / q.p.length; cy += py / q.p.length;
+        if (k) CX.lineTo(px, py); else CX.moveTo(px, py);
+      }
+      CX.closePath();
+      var pulse = 0.55 + 0.45 * Math.abs(Math.sin(t * 1.7 + q.ph));
+      CX.fillStyle = "rgba(255,226,168," + (0.10 + 0.07 * pulse).toFixed(3) + ")";
+      CX.fill();
+      var rr = VIEW.w * 0.075 * q.s;
+      var rg = CX.createRadialGradient(cx, cy, 0, cx, cy, rr);
+      rg.addColorStop(0, "rgba(255,208,140," + (0.16 * q.s * (0.7 + 0.3 * pulse)).toFixed(3) + ")");
+      rg.addColorStop(1, "rgba(255,190,110,0)");
+      CX.fillStyle = rg;
+      CX.beginPath(); CX.arc(cx, cy, rr, 0, Math.PI * 2); CX.fill();
+    }
+    CX.restore();
+  }
+
+  /* 앉은 캐릭터 앞을 덮는 낮은 쿠션 — 진짜로 앉은 것처럼 보여요 */
+  function drawSeatWedge(a, x, y, ww, hh){
+    var look = SEAT_LOOK[a.pose];
+    if (!look || a.seated < 0.06) return;
+    var k = a.seated;
+    var w2 = ww * look.w * (0.7 + 0.3 * k);
+    var h2 = hh * look.h;
+    CX.save();
+    CX.globalAlpha = Math.min(1, k * 1.15);
+    var g = CX.createLinearGradient(0, y - h2 * 2.2, 0, y + h2 * 0.6);
+    g.addColorStop(0, look.c1);
+    g.addColorStop(1, look.c2);
+    CX.fillStyle = g;
+    CX.beginPath();
+    CX.ellipse(x, y - h2 * 0.55, w2, h2 * 1.25, 0, 0, Math.PI * 2);
+    CX.fill();
+    CX.globalAlpha = Math.min(1, k) * 0.55;
+    CX.strokeStyle = "rgba(255,255,255,.42)";
+    CX.lineWidth = Math.max(0.5, w2 * 0.035);
+    CX.beginPath();
+    CX.ellipse(x, y - h2 * 0.95, w2 * 0.86, h2 * 0.62, 0, Math.PI, Math.PI * 2);
+    CX.stroke();
+    CX.restore();
+  }
+
+  /* 종이 서류 — 심부름 갈 때 손에 들고 가요 */
+  function drawPaper(a, x, y, ww, hh, t){
+    var sx = a.face;
+    var px = x + sx * ww * 0.30;
+    var py = y - hh * 0.42;
+    CX.save();
+    CX.translate(px, py);
+    CX.rotate(sx * 0.18 + Math.sin(t * 6.5) * 0.05);
+    var w = ww * 0.30, h = hh * 0.24;
+    roundRect(-w / 2, -h / 2, w, h, w * 0.14);
+    CX.fillStyle = "#FDF6E6"; CX.fill();
+    CX.strokeStyle = "rgba(120,80,40,.45)"; CX.lineWidth = Math.max(0.4, w * 0.05); CX.stroke();
+    CX.strokeStyle = "rgba(140,110,80,.55)"; CX.lineWidth = Math.max(0.35, w * 0.035);
+    for (var L = 0; L < 3; L++){
+      CX.beginPath();
+      CX.moveTo(-w * 0.28, -h * 0.20 + L * h * 0.22);
+      CX.lineTo(w * (L === 2 ? 0.06 : 0.28), -h * 0.20 + L * h * 0.22);
+      CX.stroke();
+    }
+    CX.restore();
+  }
+
+  /* 쉴 때 손에 든 따뜻한 머그 */
+  function drawMug(a, x, y, ww, hh, t){
+    var sx = a.face;
+    var mx = x + sx * ww * 0.34, my = y - hh * 0.16;
+    var w = ww * 0.26, h = hh * 0.20;
+    CX.save();
+    CX.translate(mx, my);
+    // 컵
+    roundRect(-w / 2, -h, w, h, w * 0.22);
+    var g = CX.createLinearGradient(0, -h, 0, 0);
+    g.addColorStop(0, "#FFFDF6");
+    g.addColorStop(1, "#E8D9C0");
+    CX.fillStyle = g; CX.fill();
+    CX.strokeStyle = "rgba(140,105,70,.45)"; CX.lineWidth = Math.max(0.4, w * 0.06); CX.stroke();
+    // 손잡이
+    CX.beginPath();
+    CX.arc(sx * w * 0.5, -h * 0.52, h * 0.26, -Math.PI * 0.5, Math.PI * 0.5);
+    CX.strokeStyle = "rgba(140,105,70,.45)"; CX.lineWidth = Math.max(0.5, w * 0.07); CX.stroke();
+    // 따뜻한 차
+    CX.beginPath();
+    CX.ellipse(0, -h * 0.94, w * 0.40, h * 0.10, 0, 0, Math.PI * 2);
+    CX.fillStyle = "#B5793C"; CX.fill();
+    // 김 모락모락
+    CX.strokeStyle = "rgba(255,255,255,.62)";
+    CX.lineWidth = Math.max(0.5, w * 0.07);
+    CX.lineCap = "round";
+    for (var s2 = 0; s2 < 2; s2++){
+      CX.beginPath();
+      var ox = (s2 ? 0.16 : -0.14) * w;
+      CX.moveTo(ox, -h * 1.02);
+      CX.bezierCurveTo(ox - w * 0.16, -h * 1.45, ox + w * 0.20, -h * 1.65,
+        ox - w * 0.05 + Math.sin(t * 2.2 + s2) * w * 0.12, -h * 2.05);
+      CX.stroke();
+    }
+    CX.restore();
+  }
+
+  /* 처음엔 지금 모드의 제자리에서 시작해요 */
   CAST.forEach(function(a, idx){
     a.slot = idx;
-    a.x = a.home.x; a.y = a.home.y;
-    a.tx = a.home.x; a.ty = a.home.y;
+    var st0 = seatFor(a, activeMode());
+    a.x = st0.x; a.y = st0.y;
+    a.tx = st0.x; a.ty = st0.y;
     a.px = 0; a.py = 0; a.ps = 1; a.depth = 1;
     a.vx = 0; a.vy = 0; a.wp = [];
-    a.face = -1; a.faceLock = 0; a.ph = Math.random() * 6.28;
+    a.face = st0.face; a.faceLock = 0; a.ph = Math.random() * 6.28;
     a.stride = Math.random() * 3; a.moveAmt = 0; a.moving = false;
     a.wait = 1 + Math.random() * 3;
     a.blink = 1.5 + Math.random() * 4; a.blinking = 0;
     a.pTimer = Math.random() * 2;
     a.bubble = null;
+    a.pose = st0.pose;
+    a.seated = SEAT_TUCK[st0.pose] || 0;
+    a.errand = null;
   });
 
   function applyScale(){
@@ -1787,17 +2251,20 @@
     var s = (a.scale || 1) * depth;
     var walk = a.moveAmt;
     var idle = 1 - walk;
+    var seated = a.seated || 0;
 
-    // 걸을 때만 아주 잔잔하게 통통 + 기울기 — 멈추면 부드럽게 0으로
-    var bob = walk * Math.abs(Math.sin(a.stride)) * 2.5;
+    // 걸을 때만 잔잔하게 통통 + 기울기 — 앉으면 멈춰요
+    var bob = walk * Math.abs(Math.sin(a.stride)) * 2.5 * (1 - seated * 0.9);
     var tilt = walk * Math.sin(a.stride) * 0.035;
     var sy = 1, sx = 1, hop = 0;
 
     var role = ROLE_MOTION[a.kind];
-    if (mode === "working" && idle > 0.02 && role){
+    if (mode !== "playing" && idle > 0.02 && role){
       var rm = role(a, t);
-      hop += rm.hop * idle; tilt += rm.tilt * idle;
-      sy += (rm.sy - 1) * idle; sx += (rm.sx - 1) * idle;
+      hop += rm.hop * idle * (1 - seated * 0.86);
+      tilt += rm.tilt * idle;
+      sy += (rm.sy - 1) * idle;
+      sx += (rm.sx - 1) * idle;
     }
     if (mode === "playing" && idle > 0.02) hop += Math.abs(Math.sin(t * 4 + a.ph)) * 2.1 * idle;
     if (mode === "resting" && idle > 0.02) tilt += Math.sin(t * 0.7 + a.ph) * 0.02 * idle;
@@ -1807,29 +2274,38 @@
     var x = a.x / 100 * VIEW.w, y = a.y / 100 * VIEW.h;
     a.px = x; a.py = y; a.ps = s; a.depth = depth;
 
-    var hh = sp.h * s;
+    var hh = sp.h * s * (1 - seated * 0.17);
     var ww = hh * sp.aspect;
     a.hh = hh * breathe; a.ww = ww * breathe;
 
-    // 바닥에 붙은 그림자 — 위로 뜨면 조금 작아지고 옅게
+    // 바닥에 붙은 그림자 — 뜨면 조금 작아지고 옅게
     var lift = Math.min(14, bob + hop);
     var shrink = 1 - lift / 46;
-    ell(x, y + 0.9, ww * 0.45 * shrink, Math.max(2.6, ww * 0.14 * shrink),
-        "rgba(56,38,20," + (0.20 - Math.min(0.07, lift / 55)).toFixed(3) + ")");
+    ell(x, y + 0.9, ww * 0.45 * shrink, Math.max(2.4, ww * 0.14 * shrink),
+        "rgba(56,38,20," + Math.max(0.06, 0.20 - Math.min(0.07, lift / 55) - seated * 0.05).toFixed(3) + ")");
 
     if (!img || !img.complete || !img.naturalWidth) return;
 
     CX.save();
     CX.translate(x, y - bob - hop);
     CX.rotate(tilt);
-    CX.scale(a.face * sx * breathe, sy * breathe);   // 왼쪽으로 걸으면 좌우 반전
+    CX.scale(a.face * sx * breathe, sy * breathe);
     CX.drawImage(img, -ww / 2, -hh, ww, hh);
     CX.restore();
+
+    if (seated > 0.06) drawSeatWedge(a, x, y - bob - hop, ww, hh);
+
+    if (mode === "working" && a.errand && a.errand.phase !== "handoff"){
+      drawPaper(a, x, y - bob - hop, ww, hh, t);
+    }
+    if (mode === "resting" && seated > 0.45){
+      drawMug(a, x, y - bob - hop, ww, hh, t);
+    }
   }
 
   var GLYPH = {
     working: ["✏️", "📋", "☑️", "📌", "💻", "💪"],
-    resting: ["☕", "💤", "🌿", "🍵", "😌"],
+    resting: ["☕", "🍵", "💤", "z", "🌿"],
     playing: ["🎵", "✨", "🎈", "💛", "🌈"]
   };
   /* 캐릭터마다 맡은 일에 어울리는 표정·도구 */
@@ -1916,7 +2392,7 @@
     var bh = lines.length * lh + pad * 1.5;
 
     // 옆으로 붙여서 방 배지와 겹치지 않게 해요
-    var ax = a.px, ay = a.py - 28 * a.ps;
+    var ax = a.px, ay = a.py - 28 * a.ps + (a.bubble.yOff || 0);
     var gap = 13;
     var side = ax < VIEW.w * 0.5 ? 1 : -1;
     var bx = side > 0 ? ax + gap : ax - gap - bw;
@@ -1995,36 +2471,48 @@
     }
   }
 
-  /* 다음 목표: 복도 노드 중에서, 다른 캐릭터와 겹치지 않는 곳 */
-  function pickTarget(a, mode){
-    var p;
-    if (mode === "playing"){
-      var best = null, bestScore = -1;
-      for (var k = 0; k < 10; k++){
-        var n = NAV[Math.floor(Math.random() * NAV.length)];
-        var cand = { x: n.x + (Math.random() - 0.5) * 1.6, y: n.y + (Math.random() - 0.5) * 1.2 };
-        var sc = minGapTo(a, cand.x, cand.y);
-        if (sc > bestScore){ bestScore = sc; best = cand; }
-        if (bestScore > MIN_SEP * 1.25) break;
-      }
-      p = best;
-    } else {
-      var base = mode === "working" ? a.home : a.cozy;
-      var off = SLOT_OFF[a.slot % SLOT_OFF.length];
-      var amp = mode === "working" ? 1.1 : 1.6;
-      p = {
-        x: base.x + off.x + (Math.random() - 0.5) * amp,
-        y: base.y + off.y + (Math.random() - 0.5) * amp * 0.7
-      };
+  /* ============ 이동: 복도 노드를 따라 부드럽게 ============ */
+  function stepMove(a, tx, ty, maxSpeed, dt, t){
+    var guard = 0;
+    while (a.wp.length && guard++ < 5){
+      var w = a.wp[0];
+      var wx = w.x - a.x, wy = (w.y - a.y) * Y_METRIC;
+      if (Math.sqrt(wx * wx + wy * wy) > 1.25) break;
+      a.wp.shift();
     }
-    a.tx = clampNum(p.x, 7, 93);
-    a.ty = clampNum(p.y, 15, 90);
-    // 바닥 복도를 따라가는 경로를 미리 계산해 둬요
-    var path = navPath(nearestNav(a.x, a.y), nearestNav(a.tx, a.ty));
-    a.wp = path.map(function(i){ return { x: NAV[i].x, y: NAV[i].y }; });
+    var gx = a.wp.length ? a.wp[0].x : tx;
+    var gy = a.wp.length ? a.wp[0].y : ty;
+    var dmx = gx - a.x, dmy = (gy - a.y) * Y_METRIC;
+    var dm = Math.sqrt(dmx * dmx + dmy * dmy);
+
+    var dvx = 0, dvy = 0;
+    if (dm > 0.3){
+      var sp = maxSpeed * clampNum(dm / 2.2, 0.16, 1);
+      sp *= crowdFactor(a, dmx / dm, dmy / dm);
+      dvx = dmx / dm * sp;
+      dvy = (dmy / dm * sp) / Y_METRIC;
+    }
+    var acc = Math.min(1, dt * 7);
+    a.vx += (dvx - a.vx) * acc;
+    a.vy += (dvy - a.vy) * acc;
+    a.x += a.vx * dt;
+    a.y += a.vy * dt;
+
+    var spd = Math.sqrt(a.vx * a.vx + (a.vy * Y_METRIC) * (a.vy * Y_METRIC));
+    a.moving = spd > 0.45;
+    a.moveAmt += (Math.min(1, spd / Math.max(0.8, maxSpeed * 0.55)) - a.moveAmt) * Math.min(1, dt * 6);
+    a.stride += dt * (4.4 + 7.6 * Math.min(1, spd / maxSpeed));
+
+    if (dm > 1.2 && Math.abs(dmx) > 1.0 && t >= a.faceLock){
+      var want = dmx > 0 ? 1 : -1;
+      if (want !== a.face){ a.face = want; a.faceLock = t + 0.45; }
+    }
+
+    var fx = tx - a.x, fy = (ty - a.y) * Y_METRIC;
+    return Math.sqrt(fx * fx + fy * fy);
   }
 
-  /* 앞에 다른 캐릭터가 있으면 살짝 속도를 줄여서 서로 통과하지 않게 해요 (교착 없음) */
+  /* 앞에 다른 캐릭터가 있으면 살짝 속도를 줄여요 (교착 없음) */
   function crowdFactor(a, dirx, diry){
     var f = 1;
     for (var i = 0; i < CAST.length; i++){
@@ -2032,75 +2520,210 @@
       if (b === a) continue;
       var dx = b.x - a.x, dy = (b.y - a.y) * Y_METRIC;
       var d = Math.sqrt(dx * dx + dy * dy);
-      if (d > MIN_SEP * 1.5 || d < 0.001) continue;
+      if (d > MIN_SEP * 1.45 || d < 0.001) continue;
       var dot = (dx * dirx + dy * diry) / d;
-      if (dot < 0.35) continue;                        // 옆·뒤에 있는 캐릭터는 신경 쓰지 않아요
-      var strength = (1 - d / (MIN_SEP * 1.5)) * dot;   // 가까울수록·정면일수록 더 양보
+      if (dot < 0.35) continue;
+      var strength = (1 - d / (MIN_SEP * 1.45)) * dot;
       var give = b.slot > a.slot ? 0.85 : 0.5;
       f = Math.min(f, 1 - strength * give);
     }
     return Math.max(0.25, f);
   }
 
+  /* ============ 목표 자리 정하기 ============ */
+  var HANGOUT = [
+    { x: 33, y: 38 }, { x: 42, y: 37 }, { x: 51, y: 36 }, { x: 59, y: 41 },
+    { x: 29, y: 49 }, { x: 39, y: 48 }, { x: 49, y: 47 }, { x: 57, y: 55 },
+    { x: 35, y: 59 }, { x: 45, y: 60 }, { x: 43, y: 72 }, { x: 52, y: 74 }
+  ];
+  var PAIR_OF = { bear: "rabbit", rabbit: "bear", fox: "cat", cat: "fox",
+                  penguin: "shiba", shiba: "penguin", koala: "" };
+  var pairSpot = {};
+
+  function spotForPair(key, t){
+    var s = pairSpot[key];
+    if (s && t <= s.until) return s;
+    var best = null, bestScore = -1;
+    for (var k = 0; k < 7; k++){
+      var n = HANGOUT[Math.floor(Math.random() * HANGOUT.length)];
+      var sc = 999;
+      for (var other in pairSpot){
+        if (other === key) continue;
+        var o = pairSpot[other];
+        var dx = o.x - n.x, dy = (o.y - n.y) * Y_METRIC;
+        sc = Math.min(sc, Math.sqrt(dx * dx + dy * dy));
+      }
+      if (sc > bestScore){ bestScore = sc; best = n; }
+      if (bestScore > 16) break;
+    }
+    s = pairSpot[key] = { x: best.x, y: best.y, until: t + 5.5 + Math.random() * 4 };
+    return s;
+  }
+
+  function pickTarget(a, mode, t){
+    t = t || (performance.now() / 1000);
+    var p;
+    if (mode === "playing"){
+      var mate = PAIR_OF[a.kind];
+      var s2;
+      var side;
+      if (mate){
+        var key = a.kind < mate ? a.kind + "|" + mate : mate + "|" + a.kind;
+        s2 = spotForPair(key, t);
+        side = (a.kind < mate) ? -1 : 1;
+      } else {
+        s2 = spotForPair("solo|" + a.kind, t);
+        side = a.slot % 2 ? 1 : -1;
+      }
+      p = { x: s2.x + side * 5.2, y: s2.y + side * 2.1 };
+    } else {
+      var st = seatFor(a, mode);
+      p = { x: st.x, y: st.y };
+    }
+    a.tx = clampNum(p.x, 8, 92);
+    a.ty = clampNum(p.y, 16, 90);
+    a.wp = navPath(nearestNav(a.x, a.y), nearestNav(a.tx, a.ty))
+      .map(function(i){ return { x: NAV[i].x, y: NAV[i].y }; });
+  }
+
+  /* ============ 일할 때: 서류 심부름(협업) ============ */
+  var ERRAND_ROUTES = [
+    ["fox", "bear"], ["cat", "shiba"], ["koala", "cat"], ["penguin", "bear"],
+    ["rabbit", "fox"], ["bear", "koala"], ["shiba", "penguin"]
+  ];
+  var errandClock = { next: 4.5 };
+  var chatterClock = { next: 5 };
+
+  function sparkle(x, y, n){
+    for (var i = 0; i < (n || 3); i++){
+      particles.push({
+        x: x + (Math.random() - 0.5) * 3.2,
+        y: y - Math.random() * 3.2,
+        vx: (Math.random() - 0.5) * 5,
+        vy: -3.6 - Math.random() * 3,
+        life: 0, max: 0.85 + Math.random() * 0.5,
+        g: Math.random() < 0.5 ? "✨" : "💛",
+        size: 8.5 + Math.random() * 3
+      });
+    }
+  }
+
+  function startErrand(){
+    var pool = [];
+    for (var i = 0; i < ERRAND_ROUTES.length; i++){
+      var g0 = byKind(ERRAND_ROUTES[i][0]);
+      if (g0 && !g0.errand) pool.push(ERRAND_ROUTES[i]);
+    }
+    if (!pool.length) return;
+    var route = pool[Math.floor(Math.random() * pool.length)];
+    var giver = byKind(route[0]);
+    var recv = byKind(route[1]);
+    if (!giver || !recv) return;
+    var gs = seatFor(giver, "working");
+    var rs = seatFor(recv, "working");
+    var side = gs.x < rs.x ? -1 : 1;
+    giver.errand = { to: route[1], phase: "go", timer: 0,
+                     x: rs.x + side * 8.6, y: rs.y + 1.8 };
+    giver.pose = "stand";
+    giver.tx = giver.errand.x; giver.ty = giver.errand.y;
+    giver.wp = navPath(nearestNav(giver.x, giver.y), nearestNav(giver.tx, giver.ty))
+      .map(function(i){ return { x: NAV[i].x, y: NAV[i].y }; });
+  }
+
+  function stepErrand(a, dt, t){
+    var e = a.errand;
+    var d = stepMove(a, e.x, e.y, 6.4, dt, t);
+    if (e.phase === "go"){
+      if (d < 1.6){
+        e.phase = "handoff";
+        e.timer = 0;
+        a.vx = a.vy = 0;
+        a.bubble = { text: ["자료 전달 📄"], until: t + 2.6, yOff: 7 };
+        var r = byKind(e.to);
+        if (r) r.bubble = { text: ["확인했어요! ✅"], until: t + 2.6, yOff: -15 };
+        sparkle(a.x, a.y - 5, 4);
+      }
+    } else if (e.phase === "handoff"){
+      e.timer += dt;
+      if (e.timer > 2.3){
+        e.phase = "back";
+        var own = seatFor(a, "working");
+        e.x = own.x; e.y = own.y;
+        a.tx = own.x; a.ty = own.y;
+        a.wp = navPath(nearestNav(a.x, a.y), nearestNav(own.x, own.y))
+          .map(function(i){ return { x: NAV[i].x, y: NAV[i].y }; });
+      }
+    } else if (d < 1.5){
+      a.errand = null;
+      a.pose = seatFor(a, "working").pose;
+      errandClock.next = 7 + Math.random() * 3;
+    }
+  }
+
+  /* 제자리에 앉아 일하거나 쉬어요 */
+  function stepAtSeat(a, dt, t, mode){
+    var st = seatFor(a, mode);
+    a.pose = st.pose;
+    var d = stepMove(a, st.x, st.y, mode === "working" ? 6.2 : 5.2, dt, t);
+    if (d < 1.7){
+      a.face = st.face;
+      a.vx *= 0.42; a.vy *= 0.42;
+    }
+  }
+
+  /* 노는 중: 짝꿍과 함께 바닥을 돌아다녀요 */
+  function stepFree(a, dt, t, mode){
+    a.pose = "stand";
+    var d = stepMove(a, a.tx, a.ty, 7.0, dt, t);
+    a.wait -= dt;
+    if (a.wait <= 0 || d < 1.2){
+      pickTarget(a, mode, t);
+      a.wait = 3.2 + Math.random() * 3.2;
+    }
+  }
+
   function stepActors(dt, t){
     var mode = activeMode();
     var playing = mode === "playing";
-    var maxSpeed = playing ? 7.0 : (mode === "working" ? 5.0 : 4.4);
 
-    relaxTargets(dt);
+    if (playing) relaxTargets(dt);
+
+    // 심부름 타이머 (일할 때만)
+    errandClock.next -= dt;
+    if (errandClock.next <= 0){
+      var busy = false;
+      for (var b = 0; b < CAST.length; b++) if (CAST[b].errand) busy = true;
+      if (!busy && mode === "working") startErrand();
+      errandClock.next = 7 + Math.random() * 3.5;
+    }
+    // 노는 중엔 가끔 수다
+    chatterClock.next -= dt;
+    if (chatterClock.next <= 0){
+      chatterClock.next = 7.5 + Math.random() * 5;
+      if (playing){
+        var free = CAST.filter(function(x){ return !x.bubble; });
+        if (free.length){
+          var talker = free[Math.floor(Math.random() * free.length)];
+          talker.bubble = { text: [talker.say.playing], until: t + 3.4 };
+        }
+      }
+    }
 
     for (var i = 0; i < CAST.length; i++){
       var a = CAST[i];
-
-      // 다음 복도 노드에 닿으면 넘어가요
-      var guard = 0;
-      while (a.wp.length && guard++ < 4){
-        var w = a.wp[0];
-        var wx = w.x - a.x, wy = (w.y - a.y) * Y_METRIC;
-        if (Math.sqrt(wx * wx + wy * wy) > 1.05) break;
-        a.wp.shift();
-      }
-      var finalLeg = a.wp.length === 0;
-      var gx = finalLeg ? a.tx : a.wp[0].x;
-      var gy = finalLeg ? a.ty : a.wp[0].y;
-
-      var dmx = gx - a.x, dmy = (gy - a.y) * Y_METRIC;
-      var dm = Math.sqrt(dmx * dmx + dmy * dmy);
-
-      // 도착할 때는 부드럽게 감속해요 (아이소메트릭: 세로는 0.68배)
-      var dvx = 0, dvy = 0;
-      if (dm > 0.45){
-        var sp = finalLeg ? maxSpeed * clampNum(dm / 2.4, 0.14, 1) : maxSpeed;
-        sp *= crowdFactor(a, dmx / dm, dmy / dm);
-        dvx = dmx / dm * sp;
-        dvy = (dmy / dm * sp) / Y_METRIC;
+      if (playing){
+        stepFree(a, dt, t, mode);
+      } else if (a.errand){
+        stepErrand(a, dt, t);
+      } else {
+        stepAtSeat(a, dt, t, mode);
       }
 
-      // 속도를 목표 속도로 부드럽게 끌어당겨요 — 급출발·급정지 없음
-      var acc = Math.min(1, dt * 7);
-      a.vx += (dvx - a.vx) * acc;
-      a.vy += (dvy - a.vy) * acc;
-      a.x += a.vx * dt;
-      a.y += a.vy * dt;
-
-      var spd = Math.sqrt(a.vx * a.vx + (a.vy * Y_METRIC) * (a.vy * Y_METRIC));
-      a.moving = spd > 0.45;
-      a.moveAmt += (Math.min(1, spd / Math.max(0.8, maxSpeed * 0.6)) - a.moveAmt) * Math.min(1, dt * 6);
-      a.stride += dt * (4.4 + 7.6 * Math.min(1, spd / maxSpeed));
-
-      // 좌우 반전은 '가려는 방향'에서만 · 데드존 + 쿨다운 (겹칠 때 깜빡이지 않게)
-      if (dm > 1.2 && Math.abs(dmx) > 1.1 && t >= a.faceLock){
-        var want = dmx > 0 ? 1 : -1;
-        if (want !== a.face){ a.face = want; a.faceLock = t + 0.45; }
-      }
-
-      a.wait -= dt;
-      if (a.wait <= 0){
-        pickTarget(a, mode);
-        a.wait = playing ? (3.0 + Math.random() * 3.0)
-          : mode === "working" ? (5.0 + Math.random() * 6.0)
-          : (6.0 + Math.random() * 7.0);
-      }
+      // 앉은 정도 — 자리에 있고 거의 안 움직일 때만 앉아요
+      var poseNow = a.errand ? "stand" : (playing ? "stand" : a.pose);
+      var tuck = SEAT_TUCK[poseNow] || 0;
+      var want = (a.moveAmt < 0.34) ? tuck : 0;
+      a.seated += (want - a.seated) * Math.min(1, dt * 4.5);
 
       a.blink -= dt;
       if (a.blink <= 0){ a.blinking = 0.13; a.blink = 2.2 + Math.random() * 3.8; }
@@ -2109,20 +2732,20 @@
       a.pTimer -= dt;
       if (a.pTimer <= 0){
         spawnParticle(a, mode);
-        a.pTimer = playing ? (0.6 + Math.random() * 0.9)
-          : mode === "resting" ? (1.1 + Math.random() * 1.5)
-          : (1.7 + Math.random() * 2.1);
+        a.pTimer = playing ? (0.7 + Math.random() * 1.0)
+          : mode === "resting" ? (1.2 + Math.random() * 1.6)
+          : (1.8 + Math.random() * 2.2);
       }
 
       if (a.bubble && t > a.bubble.until) a.bubble = null;
     }
 
-    separateActors(dt);
+    if (playing) separateActors(dt);
 
     for (var j = 0; j < CAST.length; j++){
       var c = CAST[j];
-      c.x = clampNum(c.x, 4, 96);
-      c.y = clampNum(c.y, 12, 93);
+      c.x = clampNum(c.x, 5, 95);
+      c.y = clampNum(c.y, 15, 91);
     }
     stepParticles(dt);
   }
@@ -2312,17 +2935,25 @@
 
     drawWindowSky(t, th.band);
     drawSeasonProps(t, th.season);
+    drawScreenGlow(t);
 
-    // y가 작은(뒤쪽) 캐릭터부터 그려서, 앞쪽 캐릭터가 자연스럽게 가려요
-    var order = CAST.slice().sort(function(a, b){
-      return (a.y - b.y) || (a.slot - b.slot);
+    // 발끝 y 순서로 캐릭터와 가구를 함께 그려요 (뒤 → 앞)
+    var items = [];
+    for (var i = 0; i < CAST.length; i++) items.push({ y: CAST[i].y, k: 0, a: CAST[i] });
+    for (var p = 0; p < PROPS.length; p++) items.push({ y: PROPS[p].y, k: 1, p: PROPS[p] });
+    items.sort(function(A, B){
+      if (Math.abs(A.y - B.y) < 0.001) return A.k - B.k;
+      return A.y - B.y;
     });
-    for (var i = 0; i < order.length; i++) drawActor(order[i], t, mode);
+    for (var n = 0; n < items.length; n++){
+      if (items[n].k === 0) drawActor(items[n].a, t, mode);
+      else items[n].p.draw(t, mode);
+    }
 
     drawAmbience(th);
     drawMotes(t, th.season);
     drawParticles();
-    for (var j = 0; j < order.length; j++) drawBubble(order[j], t);
+    for (var m = 0; m < CAST.length; m++) drawBubble(CAST[m], t);
   }
 
   var rafId = 0, lastT = 0;
