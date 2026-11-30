@@ -578,16 +578,117 @@
     background:#FDF3E8;border:1px solid #F2DFC9;color:#8A5B33;
     font-size:11.5px;line-height:1.55;
   }
+
+  /* ---------- 비서실 잠금 (PIN) ---------- */
+  .brand-right{display:flex;align-items:center;gap:6px}
+  .lockbtn{
+    appearance:none;-webkit-appearance:none;
+    width:28px;height:28px;display:grid;place-items:center;
+    border:1px solid var(--line);border-radius:999px;
+    background:#FFFDF9;color:#7B5028;font-size:13px;line-height:1;cursor:pointer;
+    padding:0;box-shadow:0 4px 10px -8px rgba(90,60,30,.6);
+    transition:transform .12s ease, background .18s ease;
+  }
+  .lockbtn:active{transform:scale(.94)}
+  .lockbtn[data-on="1"]{background:#FBF0DE;border-color:#E7D3B2}
+
+  .lock{
+    position:fixed;inset:0;z-index:200;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px));
+    background:
+      radial-gradient(120% 60% at 50% -10%, #FDF8EF 0%, rgba(253,248,239,0) 62%),
+      radial-gradient(90% 60% at 110% 110%, #F0E4D2 0%, rgba(240,228,210,0) 58%),
+      #F5EEE3;
+    overflow-y:auto;
+  }
+  .lock[hidden]{display:none}
+  .lock-card{
+    width:100%;max-width:340px;margin:auto;
+    background:linear-gradient(170deg,#FFFDF9 0%,#FFFBF3 60%,#FBF3E6 100%);
+    border:1px solid #E7DAC6;border-radius:26px;
+    padding:24px 20px 18px;
+    box-shadow:0 24px 60px -34px rgba(90,60,30,.7), inset 0 1px 0 #fff;
+    text-align:center;
+    animation:lockIn .26s ease both;
+  }
+  @keyframes lockIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+  .lock-em{
+    width:54px;height:54px;margin:0 auto 12px;border-radius:50%;
+    display:grid;place-items:center;font-size:25px;
+    background:radial-gradient(circle at 35% 30%, #FFF6E6, #F3E1C4);
+    border:1px solid #EBD9BC;box-shadow:0 8px 18px -12px rgba(123,80,40,.7);
+  }
+  .lock-card h2{margin:0 0 6px;font-size:16.5px;font-weight:800;letter-spacing:-.5px;color:var(--brown-dark)}
+  .lock-sub{margin:0 0 14px;font-size:12.5px;line-height:1.6;color:#8B7663;letter-spacing:-.2px}
+  .lock-sub b{color:#8A5B33}
+  .lock-in{
+    width:100%;height:52px;text-align:center;
+    font-size:23px;font-weight:800;letter-spacing:.5em;text-indent:.5em;
+    color:var(--brown-dark);
+    background:#FFFDF8;border:1px solid #E4D6C2;border-radius:16px;
+    outline:none;transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  .lock-in::placeholder{color:#D9CAB4;letter-spacing:.45em;text-indent:.45em}
+  .lock-in:focus{border-color:#C99B66;box-shadow:0 0 0 4px rgba(201,155,102,.16)}
+  .lock-err{margin:8px 0 0;min-height:16px;font-size:11.5px;font-weight:700;color:#C0553A;letter-spacing:-.2px}
+  .lock-btn{
+    width:100%;height:46px;margin-top:8px;
+    border:none;border-radius:14px;cursor:pointer;
+    background:linear-gradient(180deg,var(--brown-hi),var(--brown));
+    color:#FFF7EC;font-size:14px;font-weight:800;letter-spacing:-.3px;
+    box-shadow:0 10px 22px -14px rgba(123,80,40,.9), inset 0 1px 0 rgba(255,255,255,.18);
+    transition:transform .12s ease, opacity .18s ease;
+  }
+  .lock-btn:active{transform:scale(.985)}
+  .lock-btn[disabled]{opacity:.45}
+  .lock-links{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .lock-link{
+    appearance:none;-webkit-appearance:none;background:none;border:none;cursor:pointer;
+    font-size:11.8px;font-weight:700;color:#9A8267;padding:7px 4px;letter-spacing:-.2px;
+    border-radius:11px;
+  }
+  .lock-link:hover{color:var(--brown)}
+  .lock-link.solid{
+    background:#FFF6E8;border:1px solid #E7D6BE;color:#7B5028;
+    font-size:12.5px;padding:11px 6px;
+  }
+  .lock-link.solid.primary{
+    background:linear-gradient(180deg,var(--brown-hi),var(--brown));
+    border-color:var(--brown);color:#FFF7EC;
+  }
+  .lock-note{margin:6px 0 0;font-size:10.5px;color:#B09A82;line-height:1.55}
   :focus-visible{outline:2px solid var(--brown);outline-offset:2px}
 </style>
 </head>
 <body class="motion-on">
 
+<!-- ============ 비서실 잠금 (PIN) ============ -->
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <div class="lock-em" id="lockEm" aria-hidden="true">🔒</div>
+    <h2 id="lockTitle">비서실 잠금 설정</h2>
+    <p class="lock-sub" id="lockSub">사용할 <b>4자리 PIN</b> 번호를 정해 주세요.</p>
+    <div id="lockForm">
+      <input class="lock-in" id="lockInput" type="tel" inputmode="numeric" maxlength="4"
+             autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="••••" aria-label="4자리 PIN 번호">
+      <p class="lock-err" id="lockErr" role="alert"></p>
+      <button class="lock-btn" id="lockGo" type="button">다음</button>
+    </div>
+    <div class="lock-links" id="lockLinks"></div>
+    <p class="lock-note" id="lockNote">PIN은 이 기기 브라우저에만 암호화(해시)해서 저장되고, 어디에도 전되지 않아요.</p>
+  </div>
+</div>
+
 <div class="app">
   <header class="topbar">
     <div class="brand">
       <b><span class="crown">👑</span>혜정의 비서실 본부</b>
-      <span class="today" id="today">—</span>
+      <div class="brand-right">
+        <span class="today" id="today">—</span>
+        <button class="lockbtn" id="lockBtn" type="button" aria-label="비서실 잠금 관리" title="비서실 잠금">🔒</button>
+      </div>
     </div>
     <nav class="tabs" id="tabs" role="tablist" aria-label="방 선택">
       <button class="tab active" type="button" data-target="map" role="tab" aria-selected="true" aria-controls="view-map"><span class="em">🗺️</span>전체 지도</button>
@@ -673,6 +774,274 @@
 (function(){
   "use strict";
 
+  /* ================= 비서실 잠금 (PIN) ================= */
+  var LOCK_KEY = "hyejeongHQ.lock.v1";
+  var lockEl = document.getElementById("lock");
+  var lockTitle = document.getElementById("lockTitle");
+  var lockSub = document.getElementById("lockSub");
+  var lockForm = document.getElementById("lockForm");
+  var lockInput = document.getElementById("lockInput");
+  var lockErr = document.getElementById("lockErr");
+  var lockGo = document.getElementById("lockGo");
+  var lockLinks = document.getElementById("lockLinks");
+  var lockNote = document.getElementById("lockNote");
+  var lockPanel = null;      // "setup" | "entry" | "manage"
+  var lockStep = 1;
+  var lockFirstPin = "";
+  var lockUnlocked = false;
+  var lockTimer = null;
+  var lockHiddenAt = 0;
+
+  function readLock(){
+    try {
+      var raw = localStorage.getItem(LOCK_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || (o.mode !== "pin" && o.mode !== "none")) return null;
+      if (o.mode === "pin" && (!o.hash || !o.salt)) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function writeLock(obj){
+    try { localStorage.setItem(LOCK_KEY, JSON.stringify(obj)); } catch (e) { /* 사생활 모드 */ }
+  }
+  function newSalt(){
+    try {
+      var a = new Uint8Array(8);
+      window.crypto.getRandomValues(a);
+      var s = "";
+      for (var i = 0; i < a.length; i++) s += ("0" + a[i].toString(16)).slice(-2);
+      return s;
+    } catch (e) {
+      return Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+  }
+  function fallbackHash(s){
+    var h1 = 0x811c9dc5, h2 = 0x1000193;
+    for (var i = 0; i < s.length; i++){
+      h1 = (h1 ^ s.charCodeAt(i)) >>> 0; h1 = (h1 * 16777619) >>> 0;
+      h2 = (h2 + s.charCodeAt(i) * (i + 7)) >>> 0;
+    }
+    return "f" + h1.toString(16) + h2.toString(16);
+  }
+  function hashPin(pin, salt, cb){
+    var input = salt + ":" + pin;
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest && window.TextEncoder){
+      try {
+        window.crypto.subtle.digest("SHA-256", new window.TextEncoder().encode(input))
+          .then(function(buf){
+            var b = new Uint8Array(buf), hx = "";
+            for (var i = 0; i < b.length; i++) hx += ("0" + b[i].toString(16)).slice(-2);
+            cb(hx);
+          })
+          .catch(function(){ cb(fallbackHash(input)); });
+        return;
+      } catch (e) { /* 아래 순수 JS 해시로 */ }
+    }
+    cb(fallbackHash(input));
+  }
+
+  function lockOpen(){ return !lockEl.hidden && lockPanel !== null; }
+
+  function setLinks(items){
+    lockLinks.innerHTML = "";
+    items.forEach(function(it){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lock-link" + (it.style ? " " + it.style : "");
+      b.textContent = it.label;
+      b.addEventListener("click", it.onClick);
+      lockLinks.appendChild(b);
+    });
+  }
+  function focusPin(){
+    try { lockInput.focus({ preventScroll: true }); } catch (e) { try { lockInput.focus(); } catch (e2) {} }
+  }
+
+  function openEntry(){
+    lockPanel = "entry";
+    lockStep = 1;
+    lockFirstPin = "";
+    lockForm.style.display = "";
+    lockInput.style.display = "";
+    lockGo.style.display = "";
+    lockGo.disabled = false;
+    lockGo.textContent = "열기";
+    lockInput.value = "";
+    lockErr.textContent = "";
+    lockTitle.textContent = "비서실 잠금";
+    lockSub.innerHTML = "<b>4자리 PIN</b>을 입력하면 열려요.";
+    lockNote.style.display = "";
+    lockNote.textContent = "이 기기에서만 쓰는 비서실 잠금이에요.";
+    setLinks([{
+      label: "PIN이 기억나지 않아요",
+      onClick: function(){
+        if (window.confirm("잊으신 PIN 대신 새 PIN을 정할 수 있어요. 저장된 할 일·메모·회원 카드는 그대로 남아요.")) {
+          openSetup({ reset: true, cancelTo: function(){ openEntry(); } });
+        }
+      }
+    }]);
+    lockEl.hidden = false;
+    focusPin();
+  }
+
+  function openSetup(opts){
+    opts = opts || {};
+    lockPanel = "setup";
+    lockStep = 1;
+    lockFirstPin = "";
+    lockForm.style.display = "";
+    lockInput.style.display = "";
+    lockGo.style.display = "";
+    lockGo.disabled = false;
+    lockGo.textContent = "다음";
+    lockInput.value = "";
+    lockErr.textContent = "";
+    lockTitle.textContent = opts.change ? "PIN 바꾸기" : (opts.reset ? "PIN 다시 정하기" : "비서실 잠금 설정");
+    lockSub.innerHTML = (opts.change || opts.reset ? "새로 사용할 " : "사용할 ") + "<b>4자리 PIN</b> 번호를 정해 주세요.";
+    lockNote.style.display = "";
+    lockNote.textContent = "PIN은 이 기기 브라우저에만 암호화(해시)해서 저장되고, 어디에도 전송되지 않아요.";
+    var links = [];
+    if (opts.skip) links.push({ label: "잠금 없이 바로 열기", onClick: skipLock });
+    if (opts.cancelTo) links.push({ label: "취소", onClick: opts.cancelTo });
+    setLinks(links);
+    lockEl.hidden = false;
+    focusPin();
+  }
+
+  function openManage(){
+    var rec = readLock();
+    var hasPin = !!(rec && rec.mode === "pin");
+    lockPanel = "manage";
+    lockForm.style.display = "none";
+    lockTitle.textContent = hasPin ? "비서실 잠금" : "비서실 잠금 설정";
+    lockSub.innerHTML = hasPin
+      ? "지금 바로 잠그거나, PIN을 바꿀 수 있어요."
+      : "<b>4자리 PIN</b>을 정하면, 앱을 열 때마다 잠금 화면이 먼저 나와요.";
+    lockNote.style.display = "";
+    lockNote.textContent = hasPin ? "PIN은 이 기기 브라우저에만 암호화(해시)해서 저장돼요." : "";
+    var links = [];
+    if (hasPin) {
+      links.push({ label: "🔒 지금 잠그기", style: "solid primary", onClick: function(){ lockUnlocked = false; openEntry(); } });
+      links.push({ label: "PIN 바꾸기", style: "solid", onClick: function(){ openSetup({ change: true, cancelTo: openManage }); } });
+    } else {
+      links.push({ label: "🔒 PIN 잠금 설정하기", style: "solid primary", onClick: function(){ openSetup({ cancelTo: function(){ closeLock(); } }); } });
+    }
+    links.push({ label: "닫기", onClick: function(){ closeLock(); } });
+    setLinks(links);
+    lockEl.hidden = false;
+  }
+
+  function closeLock(msg){
+    lockUnlocked = true;
+    lockPanel = null;
+    lockStep = 1;
+    lockFirstPin = "";
+    clearTimeout(lockTimer);
+    lockInput.value = "";
+    lockErr.textContent = "";
+    lockEl.hidden = true;
+    if (msg) toast(msg);
+    var now = readLock();
+    if (lockBtn) {
+      if (now && now.mode === "pin") lockBtn.setAttribute("data-on", "1");
+      else lockBtn.removeAttribute("data-on");
+    }
+    route();
+  }
+
+  function skipLock(){
+    writeLock({ mode: "none", at: Date.now() });
+    closeLock("잠금 없이 열게요");
+  }
+
+  function submitLock(){
+    clearTimeout(lockTimer);
+    var val = (lockInput.value || "").replace(/\D/g, "");
+    if (val.length !== 4) {
+      lockErr.textContent = "4자리 숫자를 입력해 주세요.";
+      focusPin();
+      return;
+    }
+    if (lockPanel === "setup") {
+      if (lockStep === 1) {
+        lockFirstPin = val;
+        lockStep = 2;
+        lockInput.value = "";
+        lockErr.textContent = "";
+        lockSub.innerHTML = "확인을 위해 <b>한 번 더</b> 입력해 주세요.";
+        lockGo.textContent = "잠금 설정하기";
+        focusPin();
+        return;
+      }
+      if (val !== lockFirstPin) {
+        lockStep = 1;
+        lockFirstPin = "";
+        lockInput.value = "";
+        lockErr.textContent = "두 번 입력한 PIN이 달라요. 처음부터 다시 해 주세요.";
+        lockSub.innerHTML = "사용할 <b>4자리 PIN</b> 번호를 정해 주세요.";
+        lockGo.textContent = "다음";
+        focusPin();
+        return;
+      }
+      var salt = newSalt();
+      lockGo.disabled = true;
+      hashPin(val, salt, function(h){
+        writeLock({ mode: "pin", hash: h, salt: salt, at: Date.now() });
+        lockGo.disabled = false;
+        closeLock("잠금을 설정했어요 🔒");
+      });
+      return;
+    }
+    if (lockPanel === "entry") {
+      var rec = readLock();
+      if (!rec || rec.mode !== "pin") { closeLock(); return; }
+      lockGo.disabled = true;
+      hashPin(val, rec.salt, function(h){
+        lockGo.disabled = false;
+        if (h === rec.hash) {
+          closeLock("어서 오세요 👑");
+        } else {
+          lockInput.value = "";
+          lockErr.textContent = "PIN이 맞지 않아요. 다시 입력해 주세요.";
+          focusPin();
+        }
+      });
+    }
+  }
+
+  if (lockInput) {
+    lockInput.addEventListener("input", function(){
+      var v = (lockInput.value || "").replace(/\D/g, "").slice(0, 4);
+      if (lockInput.value !== v) lockInput.value = v;
+      if (lockErr.textContent) lockErr.textContent = "";
+      if (v.length === 4) {
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(submitLock, 170);
+      }
+    });
+    lockInput.addEventListener("keydown", function(e){
+      if (e.key === "Enter") { e.preventDefault(); submitLock(); }
+    });
+  }
+  if (lockGo) lockGo.addEventListener("click", submitLock);
+
+  var lockBtn = document.getElementById("lockBtn");
+  if (lockBtn) lockBtn.addEventListener("click", function(){
+    if (lockOpen()) return;
+    openManage();
+  });
+
+  // 처음 실행: PIN이 없으면 설정 카드, 있으면 잠금 해지 화면
+  (function initLock(){
+    var rec = readLock();
+    if (!rec) { openSetup({ skip: true }); return; }
+    if (rec.mode === "pin") { openEntry(); return; }
+    lockEl.hidden = true; // "잠금 없이 바로 열기"를 골랐던 기기
+    if (lockBtn) lockBtn.removeAttribute("data-on");
+  })();
+  if (lockBtn && lockPanel === null) lockBtn.setAttribute("data-on", "1");
+
   /* ================= data ================= */
   var ROOMS = [
     {
@@ -687,8 +1056,8 @@
         { title: "내일 미리 챙길 것", prev: "내일 일정 중 미리 준비해야 할 걸 체크리스트로 만들어줘.", text: "내일 일정 중 미리 준비해야 할 걸 체크리스트로 만들어줘. 준비물과 걸리는 시간도 같이 적어줘." }
       ],
       tasks: [
-        "12/1 오전 7시 안경닦이 챙기기",
-        "12/4 오전 10시 회의 준비"
+        "오늘의 주요 일정 정리",
+        "내일 챙길 준비물 미리 메모"
       ]
     },
     {
@@ -744,9 +1113,9 @@
         { title: "이번 달 살림 우선순위", prev: "장바구니 목록을 급한 순서로 정리해줘.", text: "이번 달 살림 장바구니를 급한 순서로 정리해줘. 예산은 (금액), 꼭 필요한 것과 나중에 살 것을 나눠서.\n\n(여기에 목록)" }
       ],
       tasks: [
-        "펠로우즈 발받침대 사진 찍어 피클에게 보내기 (+250원)",
-        "바디랩 검은콩두유 다른 사진 1장 찍기 (+350원)",
-        "신일 칫솔 살균기 후기 쓸지 정하기"
+        "오늘 리뷰 미션 하나 골라 두기 (+250원)",
+        "리뷰 사진 1장 찍어 두기 (+350원)",
+        "이번 주 살림 장바구니 정리하기"
       ],
       note: "리뷰 사진은 피클에게 보내면 등록까지 대신 챙겨 드려요. 같은 사진은 두 번 쓸 수 없어요."
     },
@@ -780,7 +1149,7 @@
         { title: "PT 상담·재등록 문자 다듬기", prev: "회원님께 보낼 재등록 안내 문자를 정중하게 다듬어줘.", text: "아래 재등록 안내 문자를 정중하고 따뜻하게 다듬어줘. 3문장 이내, 부담 주지 않는 톤으로.\n\n(여기에 문자 내용)" }
       ],
       tasks: [
-        "12/1 오전 8시 혜민 회원님 수업 캔슬 확인",
+        "오늘 수업 캔슬·결시 확인",
         "오늘 수업 회원 체형·루틴 체크",
         "신규/재등록 회원 상담 메모"
       ],
@@ -875,18 +1244,18 @@
   /* ================= PT members ================= */
   var MEMBER_SEED = [
     {
-      emoji: "🐣", name: "혜민", schedule: "12/1 오전 8시 캔슬 · 12/8 결시",
-      weightNow: 56.2, weightGoal: 53,
+      emoji: "🐣", name: "회원 A", schedule: "예: 화·목 오후 7시",
+      weightNow: 58, weightGoal: 55,
       ratio: { strength: 60, cardio: 25, posture: 15 },
-      done: 8, total: 20,
-      memo: "흉추 들림 + 라운드숄더. 어깨 후면·호흡 위주로. 무거운 데드리프트는 8주차부터."
+      done: 0, total: 20,
+      memo: "예: 상체 집중 루틴 · 어깨 후면과 호흡 위주로."
     },
     {
-      emoji: "🌿", name: "지은", schedule: "12/2 오후 7시 정기 수업",
+      emoji: "🌿", name: "회원 B", schedule: "예: 수·금 오전 10시",
       weightNow: 62, weightGoal: 57,
       ratio: { strength: 50, cardio: 35, posture: 15 },
-      done: 3, total: 24,
-      memo: "하체 근력 위주. 무릎 통증 있어 스쿼트 깊이 조절, 사이드 런지 위주."
+      done: 0, total: 24,
+      memo: "예: 하체 근력 위주 · 무릎이 아프면 깊이 조절."
     }
   ];
 
@@ -3038,8 +3407,20 @@
   });
 
   document.addEventListener("visibilitychange", function(){
-    if (document.hidden) stopActors();
-    else if (currentTarget() === "map") startActors();
+    if (document.hidden) { stopActors(); lockHiddenAt = Date.now(); }
+    else {
+      // 잠금이 걸려 있으면 잠금 화면이 먼저, 아니면 지도에서 다시 시작
+      if (currentTarget() === "map" && !lockOpen()) startActors();
+      if (lockHiddenAt && lockUnlocked && !lockOpen()) {
+        var rec = readLock();
+        if (rec && rec.mode === "pin" && Date.now() - lockHiddenAt > 10 * 60 * 1000) {
+          lockUnlocked = false;
+          stopActors();
+          openEntry();
+        }
+      }
+      lockHiddenAt = 0;
+    }
   });
 
   /* ================= routing ================= */
@@ -3067,7 +3448,7 @@
 
     if (target === "map") {
       sizeMap();
-      startActors();
+      if (!lockOpen()) startActors();
       renderSummary();
     } else {
       stopActors();
@@ -3112,7 +3493,7 @@
   paintModes();
   renderSummary();
   route();
-  if (state.motion) startActors(); else renderOnce();
+  if (state.motion && !lockOpen()) startActors(); else renderOnce();
 
   /* 시간대·계절 뱃지는 1분마다 갱신 */
   paintMood();
