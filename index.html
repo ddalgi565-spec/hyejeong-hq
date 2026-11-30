@@ -1522,7 +1522,7 @@
   /* ============ 3D 아이소메트릭 깊이 ============ */
   var DEPTH_TOP = 0.18, DEPTH_BOTTOM = 0.85;   // 화면 맨 뒤(창가) ~ 맨 앞(라운지)
   var Y_METRIC = 1.47;                          // 세로 이동은 가로의 0.68배 — 아이소메트릭 바닥
-  var MIN_SEP = 7.4;                            // 캐릭터끼리 지키는 최소 간격
+  var MIN_SEP = 8.2;                            // 캐릭터끼리 지키는 최소 간격
 
   function clampNum(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
 
@@ -1983,7 +1983,7 @@
         var dd = Math.sqrt(mx * mx + my * my);
         if (dd >= MIN_SEP || dd < 0.0001) continue;
         var nx = mx / dd, ny = my / dd;
-        var push = Math.min(0.09, (MIN_SEP - dd) * dt * 3.2);
+        var push = Math.min(0.12, (MIN_SEP - dd) * dt * 3.2);
         A.x = clampNum(A.x - nx * push, 4, 96);
         A.y = clampNum(A.y - (ny * push) / Y_METRIC, 12, 93);
         B.x = clampNum(B.x + nx * push, 4, 96);
@@ -2281,7 +2281,7 @@
 
   /* 계절마다 떠다니는 작은 것들 */
   var MOTE_STYLE = {
-    winter: { ch: "❄", size: 7, vy: 1.5, alpha: 0.6, sway: 1.8 },
+    winter: { ch: "❄", size: 7.5, vy: 1.5, alpha: 0.72, sway: 1.8 },
     spring: { ch: "🌸", size: 8, vy: 1.0, alpha: 0.7, sway: 3.0 },
     summer: { ch: "🍃", size: 7, vy: -0.5, alpha: 0.45, sway: 2.2 },
     fall: { ch: "🍂", size: 8, vy: 1.2, alpha: 0.65, sway: 3.4 }
