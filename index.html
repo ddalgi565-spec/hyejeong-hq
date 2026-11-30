@@ -231,13 +231,23 @@
   }
 
   /* motion */
+  .mood{
+    position:absolute;left:9px;top:9px;z-index:4;pointer-events:none;
+    display:inline-flex;align-items:center;gap:3px;
+    padding:4px 9px;border-radius:999px;
+    background:rgba(255,253,249,.86);
+    border:1px solid rgba(123,80,40,.16);
+    color:#6E5741;font-size:9.6px;font-weight:800;letter-spacing:-.3px;line-height:1;
+    box-shadow:0 6px 14px -8px rgba(76,48,22,.6);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
   body.motion-on .pin{animation:bob 4.6s ease-in-out infinite;animation-delay:var(--d,0s)}
   @keyframes bob{
     0%,100%{transform:translate(-50%,-50%)}
     50%{transform:translate(-50%,calc(-50% - 4px))}
   }
-  body.motion-on .scene{animation:breathe 12s ease-in-out infinite}
   @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+  /* 배경 확대 애니메이션은 캐릭터가 바닥에서 떠 보여서 뺐어요 */
   body.motion-on .shine{animation:sweep 9s ease-in-out infinite}
   @keyframes sweep{0%,62%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
   @media (prefers-reduced-motion:reduce){
@@ -624,6 +634,7 @@
         <img class="scene" id="scene" src="./house-bg.webp" width="1402" height="1122" alt="나무 바닥이 넓은 3D 미니어처 비서실 본부 — 책상, 운동 매트, 소파, 택배 작업대">
         <div class="shine" aria-hidden="true"></div>
         <canvas class="actors" id="actors" aria-hidden="true"></canvas>
+        <div class="mood" id="moodPill" aria-hidden="true">❄️ 겨울 시즌 · 🌙 밤 조명</div>
         <button class="pin" type="button" data-target="jiphwi" style="--l:46%;--t:13%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
         <button class="pin" type="button" data-target="claude" style="--l:79%;--t:18%;--d:.6s" aria-label="클로드 방으로 들어가기">🤖 클로드</button>
         <button class="pin" type="button" data-target="health" style="--l:21%;--t:30%;--d:1.2s" aria-label="건강·운동 방으로 들어가기">💪 건강·운동</button>
@@ -1470,10 +1481,8 @@
   function retargetAll(){
     var mode = activeMode();
     CAST.forEach(function(a){
-      var t = mode === "playing"
-        ? { x: a.x + (Math.random() - 0.5) * 6, y: a.y + (Math.random() - 0.5) * 6 }
-        : (mode === "working" ? a.home : a.cozy);
-      a.tx = t.x; a.ty = t.y; a.wait = 3 + Math.random() * 3;
+      pickTarget(a, mode);
+      a.wait = 3 + Math.random() * 3;
     });
   }
 
@@ -1510,6 +1519,139 @@
   var REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var particles = [];
 
+  /* ============ 3D 아이소메트릭 깊이 ============ */
+  var DEPTH_TOP = 0.18, DEPTH_BOTTOM = 0.85;   // 화면 맨 뒤(창가) ~ 맨 앞(라운지)
+  var Y_METRIC = 1.47;                          // 세로 이동은 가로의 0.68배 — 아이소메트릭 바닥
+  var MIN_SEP = 7.4;                            // 캐릭터끼리 지키는 최소 간격
+
+  function clampNum(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
+
+  /* 뒤쪽(y가 작을수록)은 작게, 앞쪽은 크게 — 원근이 살아나요 */
+  function depthScaleFor(yPct){
+    var k = clampNum((yPct / 100 - DEPTH_TOP) / (DEPTH_BOTTOM - DEPTH_TOP), 0, 1);
+    return clampNum(0.78 + k * 0.34, 0.76, 1.14);
+  }
+
+  /* ---- 바닥 복도 그래프: 책상·선반·소파를 피해 걸을 수 있는 자리만 이었어요 ---- */
+  var NAV = [
+    { x: 46, y: 37 },   // 0  지휘실 책상 앞 러그
+    { x: 36, y: 36 },   // 1  중앙 왼쪽
+    { x: 31, y: 32 },   // 2  창가 (코알라)
+    { x: 24, y: 44 },   // 3  운동 매트 (시바)
+    { x: 30, y: 46 },   // 4  매트 오른쪽 끝
+    { x: 37, y: 48 },   // 5  중앙 왼쪽 아래
+    { x: 47, y: 52 },   // 6  중앙 (고양이)
+    { x: 55, y: 47 },   // 7  중앙 오른쪽
+    { x: 63, y: 49 },   // 8  낮은 책장 아래
+    { x: 77, y: 48 },   // 9  클로드 책상 앞 (여우)
+    { x: 57, y: 57 },   // 10 오른쪽 통로
+    { x: 56, y: 72 },   // 11 택배 작업대 왼쪽 (펭귄)
+    { x: 52, y: 79 },   // 12 택배 앞
+    { x: 51, y: 85 },   // 13 아래쪽 바닥
+    { x: 45, y: 85 },   // 14 라운지 러그 (토끼)
+    { x: 35, y: 54 }    // 15 소파 위 통로
+  ];
+  var NAV_LINK = [
+    [0,1],[0,6],[1,2],[1,5],[3,4],[4,5],[4,15],[5,6],[5,15],
+    [6,7],[6,10],[7,8],[8,9],[8,10],[10,11],[10,13],[11,12],[11,13],[12,13],[13,14]
+  ];
+  NAV.forEach(function(n){ n.nb = []; });
+  NAV_LINK.forEach(function(e){
+    NAV[e[0]].nb.push(e[1]);
+    NAV[e[1]].nb.push(e[0]);
+  });
+
+  function nearestNav(x, y){
+    var best = 0, bd = 1e9;
+    for (var i = 0; i < NAV.length; i++){
+      var dx = NAV[i].x - x, dy = (NAV[i].y - y) * Y_METRIC;
+      var d = dx * dx + dy * dy;
+      if (d < bd){ bd = d; best = i; }
+    }
+    return best;
+  }
+
+  function navPath(from, to){
+    if (from === to) return [];
+    var prev = {}, seen = {};
+    seen[from] = 1;
+    var q = [from];
+    while (q.length){
+      var cur = q.shift();
+      if (cur === to) break;
+      var nb = NAV[cur].nb;
+      for (var i = 0; i < nb.length; i++){
+        if (seen[nb[i]]) continue;
+        seen[nb[i]] = 1; prev[nb[i]] = cur; q.push(nb[i]);
+      }
+    }
+    if (!seen[to]) return [];
+    var out = [], c = to;
+    while (c !== from){ out.unshift(c); c = prev[c]; }
+    return out;
+  }
+
+  function minGapTo(a, x, y){
+    var best = 999;
+    for (var i = 0; i < CAST.length; i++){
+      var b = CAST[i];
+      if (b === a) continue;
+      var dx = b.x - x, dy = (b.y - y) * Y_METRIC;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d < best) best = d;
+    }
+    return best;
+  }
+
+  /* ============ 시간대 조명 · 계절 소품 ============ */
+  function kstNow(){
+    var d = new Date();
+    return new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 9 * 3600000);
+  }
+  function hourBandOf(h){
+    if (h >= 6 && h <= 10) return "morning";
+    if (h >= 11 && h <= 16) return "day";
+    if (h >= 17 && h <= 19) return "sunset";
+    return "night";
+  }
+  function seasonOf(m){
+    if (m === 12 || m <= 2) return "winter";
+    if (m <= 5) return "spring";
+    if (m <= 8) return "summer";
+    return "fall";
+  }
+
+  var LIGHT = {
+    morning: { wash: "rgba(255,203,138,0.14)", sky1: "#FFDDA6", sky2: "#FFF6E4", skyA: 0.42, lamp: 0,   sun: "rgba(255,226,160,0.55)" },
+    day:     { wash: "rgba(255,250,236,0.06)", sky1: "#BFE3F7", sky2: "#F4FCFF", skyA: 0.26, lamp: 0,   sun: "rgba(255,255,240,0.30)" },
+    sunset:  { wash: "rgba(255,133,80,0.15)",  sky1: "#FF9463", sky2: "#FFDDB4", skyA: 0.44, lamp: 0.4, sun: "rgba(255,178,110,0.60)" },
+    night:   { wash: "rgba(28,24,48,0.22)",    sky1: "#0D1734", sky2: "#22305A", skyA: 0.88, lamp: 1,   sun: "rgba(190,210,255,0.22)" }
+  };
+  var BAND_LABEL = { morning: "🌅 아침", day: "☀️ 낮", sunset: "🌇 노을", night: "🌙 밤" };
+  var SEASON_LABEL = { winter: "❄️ 겨울", spring: "🌸 봄", summer: "🌴 여름", fall: "🍂 가을" };
+
+  /* 조명이 켜지는 자리 (책상 스탠드·플로어 램프·테이블 램프) */
+  var LAMPS = [
+    { x: 38.2, y: 25.5, r: 30 },   // 지휘실 책상 스탠드
+    { x: 63.8, y: 31.5, r: 30 },   // 클로드 책상 스탠드
+    { x: 64.2, y: 21.5, r: 22 },   // 협탁 스탠드
+    { x: 7.4,  y: 50.0, r: 34 },   // 왼쪽 플로어 램프
+    { x: 43.4, y: 58.2, r: 26 },   // 소파 옆 테이블 램프
+    { x: 64.6, y: 63.0, r: 26 }    // 택배 작업대 램프
+  ];
+
+  /* 큰 창문 (house-bg.webp 안에서 직접 잰 좌표) */
+  var WINDOW_QUAD = [[18.2, 20.0], [35.4, 7.0], [35.4, 20.6], [18.2, 28.6]];
+  var STARS = [
+    [20.4, 17.6, 0.9], [22.6, 15.0, 0.7], [24.8, 13.6, 1.0], [27.2, 11.8, 0.8],
+    [29.4, 10.4, 0.9], [31.6, 9.0, 0.7], [33.4, 8.2, 0.9], [26.0, 16.4, 0.6],
+    [30.8, 14.2, 0.7], [33.8, 13.0, 0.6], [21.6, 20.2, 0.6], [28.2, 15.4, 0.8]
+  ];
+  var MOTES = [];
+  for (var mi = 0; mi < 16; mi++){
+    MOTES.push({ x: 6 + Math.random() * 88, y: Math.random() * 104, s: 0.6 + Math.random() * 0.8, ph: Math.random() * 6.28 });
+  }
+
   /* ---- 3D 클레이·펠트 피규어 스프라이트 (투명 WebP) ---- */
   var SPRITE = {
     bear:    { src: "./sprites/bear.webp",    aspect: 0.808, h: 46 },
@@ -1532,35 +1674,32 @@
   });
 
   var CAST = [
-    { kind: "bear", room: "jiphwi", name: "곰 실장", home: { x: 44, y: 41 }, cozy: { x: 36, y: 82 },
+    { kind: "bear", room: "jiphwi", name: "곰 실장", home: { x: 46, y: 37 }, cozy: { x: 45, y: 86 },
       say: { working: "오늘 일정 정리 중", resting: "소파에서 눈 붙이는 중", playing: "같이 놀자! 신난다" } },
-    { kind: "fox", room: "claude", name: "여우 연구원", home: { x: 78, y: 51 }, cozy: { x: 50, y: 74 },
+    { kind: "fox", room: "claude", name: "여우 연구원", home: { x: 77, y: 48 }, cozy: { x: 57, y: 57 },
       say: { working: "코드 고치는 중", resting: "러그에 파묻혀 쉬는 중", playing: "새 아이디어 떠올랐어!" } },
-    { kind: "shiba", room: "health", name: "시바 코치", home: { x: 22, y: 56 }, cozy: { x: 26, y: 51 },
+    { kind: "shiba", room: "health", name: "시바 코치", home: { x: 24, y: 44 }, cozy: { x: 29, y: 46 },
       say: { working: "스트레칭 자세 잡는 중", resting: "매트 옆에 누워 숨 고르기", playing: "공 던져줘!" } },
-    { kind: "penguin", room: "shopping", name: "펭귄 살림", home: { x: 66, y: 58 }, cozy: { x: 58, y: 78 },
+    { kind: "penguin", room: "shopping", name: "펭귄 살림", home: { x: 56, y: 72 }, cozy: { x: 52, y: 79 },
       say: { working: "박스 체크리스트 확인 중", resting: "바닥에 기대어 한숨", playing: "상자 미끄럼틀!" } },
-    { kind: "rabbit", room: "lounge", name: "토끼", home: { x: 34, y: 80 }, cozy: { x: 31, y: 71 },
+    { kind: "rabbit", room: "lounge", name: "토끼", home: { x: 43, y: 86 }, cozy: { x: 51, y: 86 },
       say: { working: "따뜻한 차 우리는 중", resting: "소파에서 꾸벅꾸벅", playing: "음악 틀고 흔들흔들" } },
-    { kind: "cat", room: "members", name: "고양이 트레이너", home: { x: 52, y: 58 }, cozy: { x: 52, y: 72 },
+    { kind: "cat", room: "members", name: "고양이 트레이너", home: { x: 47, y: 52 }, cozy: { x: 37, y: 48 },
       say: { working: "회원님 루틴 짜는 중", resting: "러그에서 스트레칭", playing: "호각 불며 달리기" } },
-    { kind: "koala", room: "conor", name: "코알라", home: { x: 36, y: 46 }, cozy: { x: 18, y: 56 },
+    { kind: "koala", room: "conor", name: "코알라", home: { x: 31, y: 32 }, cozy: { x: 34, y: 38 },
       say: { working: "대본 번역하는 중", resting: "창가에서 노곤노곤", playing: "영상 같이 보자!" } }
   ];
 
-  /* 모두 '바닥' 좌표 — 가구 위에 서지 않게 배치했어요 */
-  var WANDER = [
-    { x: 44, y: 42 }, { x: 52, y: 46 }, { x: 60, y: 50 }, { x: 66, y: 56 },
-    { x: 28, y: 58 }, { x: 34, y: 80 }, { x: 52, y: 60 }, { x: 36, y: 46 },
-    { x: 58, y: 84 }, { x: 50, y: 66 }, { x: 18, y: 56 }
-  ];
+  /* 돌아다니는 자리는 위 NAV 복도 노드를 그대로 써요 */
 
-  CAST.forEach(function(a){
+  CAST.forEach(function(a, idx){
+    a.slot = idx;
     a.x = a.home.x; a.y = a.home.y;
     a.tx = a.home.x; a.ty = a.home.y;
-    a.px = 0; a.py = 0; a.ps = 1;
-    a.face = -1; a.ph = Math.random() * 6.28;
-    a.walk = Math.random() * 3; a.moving = false;
+    a.px = 0; a.py = 0; a.ps = 1; a.depth = 1;
+    a.vx = 0; a.vy = 0; a.wp = [];
+    a.face = -1; a.faceLock = 0; a.ph = Math.random() * 6.28;
+    a.stride = Math.random() * 3; a.moveAmt = 0; a.moving = false;
     a.wait = 1 + Math.random() * 3;
     a.blink = 1.5 + Math.random() * 4; a.blinking = 0;
     a.pTimer = Math.random() * 2;
@@ -1606,37 +1745,80 @@
     CX.closePath();
   }
 
+  /* 캐릭터마다 맡은 일에 맞는 몸짓 (일할 때) */
+  var ROLE_MOTION = {
+    bear: function(a, t){            // 서류를 끄덕이며 확인
+      var n = Math.max(0, Math.sin(t * 2.1 + a.ph));
+      return { hop: n * 1.2, tilt: Math.sin(t * 1.05 + a.ph) * 0.02, sy: 1, sx: 1 };
+    },
+    fox: function(a, t){             // 빠른 타이핑 리듬
+      var k = Math.abs(Math.sin(t * 7.4 + a.ph));
+      return { hop: k * 1.15, tilt: a.face * 0.03 + Math.sin(t * 7.4 + a.ph) * 0.012, sy: 1 + k * 0.012, sx: 1 - k * 0.008 };
+    },
+    shiba: function(a, t){           // 요가 스트레칭 (스쿼시 & 스트레치)
+      var s = Math.sin(t * 1.2 + a.ph);
+      return { hop: 0, tilt: 0, sy: 1 + s * 0.06, sx: 1 - s * 0.035 };
+    },
+    penguin: function(a, t){         // 상자를 좌우로 살피는 몸짓
+      return { hop: Math.abs(Math.sin(t * 2.5 + a.ph)) * 0.6, tilt: Math.sin(t * 1.55 + a.ph) * 0.08, sy: 1, sx: 1 };
+    },
+    rabbit: function(a, t){          // 차 한 모금, 천천히
+      var s = Math.sin(t * 0.85 + a.ph);
+      return { hop: 0, tilt: s * 0.03, sy: 1 + Math.sin(t * 1.3 + a.ph) * 0.012, sx: 1 };
+    },
+    cat: function(a, t){             // 호각 불며 코칭 (주기적 점프)
+      var ph = (t * 0.5 + a.ph / 6.28) % 1;
+      var hop = ph < 0.22 ? Math.sin(ph / 0.22 * Math.PI) * 3.0 : 0;
+      return { hop: hop, tilt: Math.sin(t * 3.0 + a.ph) * 0.03, sy: 1 + hop * 0.012, sx: 1 };
+    },
+    koala: function(a, t){           // 고개 갸우뚱하며 영상 보기
+      return { hop: Math.sin(t * 1.5 + a.ph) * 0.3, tilt: Math.sin(t * 0.45 + a.ph) * 0.06, sy: 1, sx: 1 };
+    }
+  };
+
   function drawActor(a, t, mode){
     var sp = SPRITE[a.kind];
     var img = SPRITE_IMG[a.kind];
-    var s = a.scale || 1;
-    var walking = a.moving;
-    var stride = a.walk * 9;
+    var depth = depthScaleFor(a.y);
+    var s = (a.scale || 1) * depth;
+    var walk = a.moveAmt;
+    var idle = 1 - walk;
 
-    // 걷고 있으면 통통 튀는 bob, 서 있으면 잔잔한 숨쉬기
-    var bob = walking ? Math.abs(Math.sin(stride)) * 1.9 : Math.sin(t * 1.4 + a.ph) * 0.5;
-    var breathe = 1 + Math.sin(t * 1.5 + a.ph) * 0.017;
+    // 걸을 때만 아주 잔잔하게 통통 + 기울기 — 멈추면 부드럽게 0으로
+    var bob = walk * Math.abs(Math.sin(a.stride)) * 2.5;
+    var tilt = walk * Math.sin(a.stride) * 0.035;
+    var sy = 1, sx = 1, hop = 0;
+
+    var role = ROLE_MOTION[a.kind];
+    if (mode === "working" && idle > 0.02 && role){
+      var rm = role(a, t);
+      hop += rm.hop * idle; tilt += rm.tilt * idle;
+      sy += (rm.sy - 1) * idle; sx += (rm.sx - 1) * idle;
+    }
+    if (mode === "playing" && idle > 0.02) hop += Math.abs(Math.sin(t * 4 + a.ph)) * 2.1 * idle;
+    if (mode === "resting" && idle > 0.02) tilt += Math.sin(t * 0.7 + a.ph) * 0.02 * idle;
+
+    var breathe = 1 + Math.sin(t * 1.5 + a.ph) * 0.015 * idle;
 
     var x = a.x / 100 * VIEW.w, y = a.y / 100 * VIEW.h;
-    a.px = x; a.py = y; a.ps = s;
+    a.px = x; a.py = y; a.ps = s; a.depth = depth;
 
-    var hh = sp.h * s * breathe;
+    var hh = sp.h * s;
     var ww = hh * sp.aspect;
-    a.hh = hh; a.ww = ww;
+    a.hh = hh * breathe; a.ww = ww * breathe;
 
-    // 발밑의 부드러운 타원 그림자
-    ell(x, y + 0.8, ww * 0.44, Math.max(3.2, ww * 0.135), "rgba(56,38,20,.20)");
+    // 바닥에 붙은 그림자 — 위로 뜨면 조금 작아지고 옅게
+    var lift = Math.min(14, bob + hop);
+    var shrink = 1 - lift / 46;
+    ell(x, y + 0.9, ww * 0.45 * shrink, Math.max(2.6, ww * 0.14 * shrink),
+        "rgba(56,38,20," + (0.20 - Math.min(0.07, lift / 55)).toFixed(3) + ")");
 
     if (!img || !img.complete || !img.naturalWidth) return;
-
-    var hop = (mode === "playing" && !walking) ? Math.abs(Math.sin(t * 4 + a.ph)) * 2.1 : 0;
-    var tilt = walking ? Math.sin(stride) * 0.05 : Math.sin(t * 1.1 + a.ph) * 0.013;
-    if (mode === "resting" && !walking) tilt += Math.sin(t * 0.7 + a.ph) * 0.02;
 
     CX.save();
     CX.translate(x, y - bob - hop);
     CX.rotate(tilt);
-    CX.scale(a.face, 1);          // 왼쪽으로 걸으면 좌우 반전
+    CX.scale(a.face * sx * breathe, sy * breathe);   // 왼쪽으로 걸으면 좌우 반전
     CX.drawImage(img, -ww / 2, -hh, ww, hh);
     CX.restore();
   }
@@ -1646,19 +1828,30 @@
     resting: ["☕", "💤", "🌿", "🍵", "😌"],
     playing: ["🎵", "✨", "🎈", "💛", "🌈"]
   };
+  /* 캐릭터마다 맡은 일에 어울리는 표정·도구 */
+  var ROLE_GLYPH = {
+    bear:    ["📋", "✅", "🗂️", "☑️"],
+    fox:     ["💡", "🤖", "🎨", "⌨️"],
+    shiba:   ["💪", "🌿", "🧘", "🔥"],
+    penguin: ["📦", "⭐", "🛒", "🧾"],
+    rabbit:  ["☕", "📝", "🍵", "🫖"],
+    cat:     ["🏋️", "⏱️", "📢", "💥"],
+    koala:   ["🎬", "🎧", "📝", "🎞️"]
+  };
 
   function spawnParticle(a, mode){
     if (!VIEW.ok || particles.length > 44) return;
-    var set = GLYPH[mode] || GLYPH.resting;
+    var set = (mode === "working" && ROLE_GLYPH[a.kind]) ? ROLE_GLYPH[a.kind] : (GLYPH[mode] || GLYPH.resting);
+    var d = depthScaleFor(a.y);
     particles.push({
       x: a.x + (Math.random() - 0.5) * 2.6,
-      y: a.y - 9,
+      y: a.y - (7 + 2 * d),
       vx: (Math.random() - 0.5) * 2.6,
       vy: -7 - Math.random() * 4,
       life: 0,
       max: 1.8 + Math.random() * 1.3,
       g: set[Math.floor(Math.random() * set.length)],
-      size: 9 + Math.random() * 3.5
+      size: (9 + Math.random() * 3.5) * (0.82 + 0.3 * d)
     });
   }
 
@@ -1751,39 +1944,149 @@
     });
   }
 
+  /* 캐릭터마다 목표 자리가 미세하게 달라서, 같은 곳을 두고 겹치지 않아요 */
+  var SLOT_OFF = [
+    { x: 0, y: 0 }, { x: 1.1, y: -0.5 }, { x: -1.0, y: 0.4 }, { x: 0.8, y: 0.8 },
+    { x: -0.8, y: -0.7 }, { x: 1.3, y: 0.5 }, { x: -1.3, y: -0.3 }
+  ];
+
+  /* 목표 자리끼리 서로 밀어내서, 두 캐릭터가 같은 좌표를 향하지 않게 해요 */
+  function relaxTargets(dt){
+    for (var i = 0; i < CAST.length; i++){
+      for (var j = i + 1; j < CAST.length; j++){
+        var A = CAST[i], B = CAST[j];
+        var mx = B.tx - A.tx, my = (B.ty - A.ty) * Y_METRIC;
+        var dd = Math.sqrt(mx * mx + my * my);
+        if (dd >= MIN_SEP) continue;
+        if (dd < 0.0001){ mx = (i < j ? 0.4 : -0.4); my = 0; dd = 0.4; }
+        var nx = mx / dd, ny = my / dd;
+        var need = MIN_SEP - dd;
+        var step = Math.min(need * 0.5, need * dt * 5 + 0.003);
+        A.tx = clampNum(A.tx - nx * step, 6, 94);
+        A.ty = clampNum(A.ty - (ny * step) / Y_METRIC, 14, 91);
+        B.tx = clampNum(B.tx + nx * step, 6, 94);
+        B.ty = clampNum(B.ty + (ny * step) / Y_METRIC, 14, 91);
+      }
+    }
+  }
+
+  /* 실제로 몸이 겹치면 아주 살짝만, 목표도 같이 물러나며 비켜요 */
+  function separateActors(dt){
+    for (var i = 0; i < CAST.length; i++){
+      for (var j = i + 1; j < CAST.length; j++){
+        var A = CAST[i], B = CAST[j];
+        var mx = B.x - A.x, my = (B.y - A.y) * Y_METRIC;
+        var dd = Math.sqrt(mx * mx + my * my);
+        if (dd >= MIN_SEP || dd < 0.0001) continue;
+        var nx = mx / dd, ny = my / dd;
+        var push = Math.min(0.05, (MIN_SEP - dd) * dt * 2.2);
+        A.x = clampNum(A.x - nx * push, 4, 96);
+        A.y = clampNum(A.y - (ny * push) / Y_METRIC, 12, 93);
+        B.x = clampNum(B.x + nx * push, 4, 96);
+        B.y = clampNum(B.y + (ny * push) / Y_METRIC, 12, 93);
+        // 밀려난 만큼 목표도 함께 물러나서, 제자리로 다시 돌진하지 않아요
+        A.tx = clampNum(A.tx - nx * push * 0.7, 6, 94);
+        B.tx = clampNum(B.tx + nx * push * 0.7, 6, 94);
+      }
+    }
+  }
+
+  /* 다음 목표: 복도 노드 중에서, 다른 캐릭터와 겹치지 않는 곳 */
+  function pickTarget(a, mode){
+    var p;
+    if (mode === "playing"){
+      var best = null, bestScore = -1;
+      for (var k = 0; k < 10; k++){
+        var n = NAV[Math.floor(Math.random() * NAV.length)];
+        var cand = { x: n.x + (Math.random() - 0.5) * 1.6, y: n.y + (Math.random() - 0.5) * 1.2 };
+        var sc = minGapTo(a, cand.x, cand.y);
+        if (sc > bestScore){ bestScore = sc; best = cand; }
+        if (bestScore > MIN_SEP * 1.25) break;
+      }
+      p = best;
+    } else {
+      var base = mode === "working" ? a.home : a.cozy;
+      var off = SLOT_OFF[a.slot % SLOT_OFF.length];
+      var amp = mode === "working" ? 1.1 : 1.6;
+      p = {
+        x: base.x + off.x + (Math.random() - 0.5) * amp,
+        y: base.y + off.y + (Math.random() - 0.5) * amp * 0.7
+      };
+    }
+    a.tx = clampNum(p.x, 7, 93);
+    a.ty = clampNum(p.y, 15, 90);
+    // 바닥 복도를 따라가는 경로를 미리 계산해 둬요
+    var path = navPath(nearestNav(a.x, a.y), nearestNav(a.tx, a.ty));
+    a.wp = path.map(function(i){ return { x: NAV[i].x, y: NAV[i].y }; });
+  }
+
   function stepActors(dt, t){
     var mode = activeMode();
-    for (var i = 0; i < CAST.length; i++) {
-      var a = CAST[i];
-      var dx = a.tx - a.x, dy = a.ty - a.y;
-      var d = Math.sqrt(dx * dx + dy * dy);
-      var speed = mode === "playing" ? 9.0 : (mode === "working" ? 6.5 : 6.0);
+    var playing = mode === "playing";
+    var maxSpeed = playing ? 7.0 : (mode === "working" ? 5.0 : 4.4);
 
-      if (d > 0.35) {
-        a.moving = true;
-        var k = Math.min(1, (speed * dt) / d);
-        a.x += dx * k; a.y += dy * k;
-        if (Math.abs(dx) > 0.2) a.face = dx > 0 ? 1 : -1;
-        a.walk += dt * (mode === "playing" ? 1.5 : 1);
-      } else {
-        a.moving = false;
+    relaxTargets(dt);
+
+    for (var i = 0; i < CAST.length; i++){
+      var a = CAST[i];
+
+      // 다음 복도 노드에 닿으면 넘어가요
+      var guard = 0;
+      while (a.wp.length && guard++ < 4){
+        var w = a.wp[0];
+        var wx = w.x - a.x, wy = (w.y - a.y) * Y_METRIC;
+        if (Math.sqrt(wx * wx + wy * wy) > 1.05) break;
+        a.wp.shift();
+      }
+      var finalLeg = a.wp.length === 0;
+      var gx = finalLeg ? a.tx : a.wp[0].x;
+      var gy = finalLeg ? a.ty : a.wp[0].y;
+
+      var dmx = gx - a.x, dmy = (gy - a.y) * Y_METRIC;
+      var dm = Math.sqrt(dmx * dmx + dmy * dmy);
+
+      // 도착할 때는 부드럽게 감속해요 (아이소메트릭: 세로는 0.68배)
+      var dvx = 0, dvy = 0;
+      if (dm > 0.45){
+        var sp = finalLeg ? maxSpeed * clampNum(dm / 2.4, 0.14, 1) : maxSpeed;
+        dvx = dmx / dm * sp;
+        dvy = (dmy / dm * sp) / Y_METRIC;
+      }
+
+      // 속도를 목표 속도로 부드럽게 끌어당겨요 — 급출발·급정지 없음
+      var acc = Math.min(1, dt * 7);
+      a.vx += (dvx - a.vx) * acc;
+      a.vy += (dvy - a.vy) * acc;
+      a.x += a.vx * dt;
+      a.y += a.vy * dt;
+
+      var spd = Math.sqrt(a.vx * a.vx + (a.vy * Y_METRIC) * (a.vy * Y_METRIC));
+      a.moving = spd > 0.45;
+      a.moveAmt += (Math.min(1, spd / Math.max(0.8, maxSpeed * 0.6)) - a.moveAmt) * Math.min(1, dt * 6);
+      a.stride += dt * (4.4 + 7.6 * Math.min(1, spd / maxSpeed));
+
+      // 좌우 반전은 '가려는 방향'에서만 · 데드존 + 쿨다운 (겹칠 때 깜빡이지 않게)
+      if (dm > 1.2 && Math.abs(dmx) > 1.1 && t >= a.faceLock){
+        var want = dmx > 0 ? 1 : -1;
+        if (want !== a.face){ a.face = want; a.faceLock = t + 0.45; }
       }
 
       a.wait -= dt;
-      if (a.wait <= 0) {
-        var tgt = nextTarget(a, mode);
-        a.tx = tgt.x; a.ty = tgt.y;
-        a.wait = mode === "playing" ? (2.0 + Math.random() * 2.4) : (4.0 + Math.random() * 5.0);
+      if (a.wait <= 0){
+        pickTarget(a, mode);
+        a.wait = playing ? (3.0 + Math.random() * 3.0)
+          : mode === "working" ? (5.0 + Math.random() * 6.0)
+          : (6.0 + Math.random() * 7.0);
       }
 
       a.blink -= dt;
-      if (a.blink <= 0) { a.blinking = 0.13; a.blink = 2.2 + Math.random() * 3.8; }
+      if (a.blink <= 0){ a.blinking = 0.13; a.blink = 2.2 + Math.random() * 3.8; }
       if (a.blinking > 0) a.blinking -= dt;
 
       a.pTimer -= dt;
-      if (a.pTimer <= 0) {
+      if (a.pTimer <= 0){
         spawnParticle(a, mode);
-        a.pTimer = mode === "playing" ? (0.6 + Math.random() * 0.9)
+        a.pTimer = playing ? (0.6 + Math.random() * 0.9)
           : mode === "resting" ? (1.1 + Math.random() * 1.5)
           : (1.7 + Math.random() * 2.1);
       }
@@ -1791,44 +2094,210 @@
       if (a.bubble && t > a.bubble.until) a.bubble = null;
     }
 
-    // gentle personal space so nobody stands inside a neighbour
-    for (var i2 = 0; i2 < CAST.length; i2++) {
-      for (var j2 = i2 + 1; j2 < CAST.length; j2++) {
-        var A = CAST[i2], B = CAST[j2];
-        var ddx = B.x - A.x, ddy = (B.y - A.y) * 1.45;
-        var dd = Math.sqrt(ddx * ddx + ddy * ddy);
-        if (dd > 0.001 && dd < 7.6) {
-          var push = (7.6 - dd) * dt * 1.1;
-          A.x -= (ddx / dd) * push;
-          A.y -= (ddy / dd) * push * 0.62;
-          B.x += (ddx / dd) * push;
-          B.y += (ddy / dd) * push * 0.62;
-        }
-      }
-    }
-    for (var i3 = 0; i3 < CAST.length; i3++) {
-      var c3 = CAST[i3];
-      c3.x = Math.max(4, Math.min(96, c3.x));
-      c3.y = Math.max(12, Math.min(93, c3.y));
+    separateActors(dt);
+
+    for (var j = 0; j < CAST.length; j++){
+      var c = CAST[j];
+      c.x = clampNum(c.x, 4, 96);
+      c.y = clampNum(c.y, 12, 93);
     }
     stepParticles(dt);
   }
 
-  function nextTarget(a, mode){
-    if (mode === "playing") {
-      var z = WANDER[Math.floor(Math.random() * WANDER.length)];
-      return { x: z.x + (Math.random() - 0.5) * 2.4, y: z.y + (Math.random() - 0.5) * 1.6 };
+  /* ================= 시간대 조명 · 계절 ================= */
+  function currentTheme(){
+    var d = kstNow();
+    return { band: hourBandOf(d.getHours()), season: seasonOf(d.getMonth() + 1), hh: d.getHours(), mm: d.getMinutes() };
+  }
+
+  function paintMood(){
+    var el = byId("moodPill");
+    if (!el) return;
+    var th = currentTheme();
+    el.textContent = SEASON_LABEL[th.season] + " 시즌 · " + BAND_LABEL[th.band] + " 조명";
+    el.setAttribute("data-band", th.band);
+  }
+
+  /* 창밖 풍경 — 큰 창문 안쪽만 칠해요 */
+  function drawWindowSky(t, band){
+    if (!VIEW.ok) return;
+    var L = LIGHT[band];
+    CX.save();
+    CX.beginPath();
+    for (var i = 0; i < WINDOW_QUAD.length; i++){
+      var px = WINDOW_QUAD[i][0] / 100 * VIEW.w, py = WINDOW_QUAD[i][1] / 100 * VIEW.h;
+      if (i) CX.lineTo(px, py); else CX.moveTo(px, py);
     }
-    var base = mode === "working" ? a.home : a.cozy;
-    return { x: base.x + (Math.random() - 0.5) * 1.8, y: base.y + (Math.random() - 0.5) * 1.2 };
+    CX.closePath();
+    CX.clip();
+
+    var g = CX.createLinearGradient(0, VIEW.h * 0.04, 0, VIEW.h * 0.30);
+    g.addColorStop(0, L.sky1);
+    g.addColorStop(1, L.sky2);
+    CX.globalAlpha = L.skyA;
+    CX.fillStyle = g;
+    CX.fillRect(0, 0, VIEW.w, VIEW.h);
+
+    if (band === "night"){
+      for (var s = 0; s < STARS.length; s++){
+        var st = STARS[s];
+        CX.globalAlpha = 0.9 * (0.45 + 0.55 * Math.abs(Math.sin(t * 1.6 + s * 1.7)));
+        CX.fillStyle = "#FFFFFF";
+        CX.beginPath();
+        CX.arc(st[0] / 100 * VIEW.w, st[1] / 100 * VIEW.h, st[2], 0, Math.PI * 2);
+        CX.fill();
+      }
+      var mx = 0.276 * VIEW.w, my = 0.134 * VIEW.h, mr = VIEW.w * 0.024;
+      CX.globalAlpha = 0.95;
+      CX.fillStyle = "#FFEFC4";
+      CX.beginPath(); CX.arc(mx, my, mr, 0, Math.PI * 2); CX.fill();
+      CX.fillStyle = L.sky1;
+      CX.beginPath(); CX.arc(mx + mr * 0.62, my - mr * 0.3, mr * 0.95, 0, Math.PI * 2); CX.fill();
+    } else {
+      var sx = (band === "sunset" ? 0.322 : band === "morning" ? 0.212 : 0.285) * VIEW.w;
+      var sy = (band === "sunset" ? 0.146 : band === "morning" ? 0.208 : 0.112) * VIEW.h;
+      var rg = CX.createRadialGradient(sx, sy, 0, sx, sy, VIEW.w * 0.11);
+      rg.addColorStop(0, L.sun);
+      rg.addColorStop(1, "rgba(255,240,210,0)");
+      CX.globalAlpha = 1;
+      CX.fillStyle = rg;
+      CX.fillRect(0, 0, VIEW.w, VIEW.h);
+    }
+    CX.restore();
+  }
+
+  /* 계절 소품 — 캐릭터가 다니지 않는 바닥/테이블 위에만 놓았어요 */
+  function drawSeasonProps(t, season){
+    if (!VIEW.ok) return;
+    var s = VIEW.w / 460;
+    CX.save();
+    if (season === "winter"){
+      // 미니 크리스마스트리 (라운지 왼쪽 코너)
+      CX.translate(0.163 * VIEW.w, 0.638 * VIEW.h);
+      CX.scale(s, s);
+      CX.fillStyle = "#8C6239";
+      CX.beginPath(); CX.moveTo(-6, 0); CX.lineTo(6, 0); CX.lineTo(4.4, -7); CX.lineTo(-4.4, -7); CX.closePath(); CX.fill();
+      for (var k = 0; k < 3; k++){
+        var w = 13 - k * 3.6, h = 9, oy = -8 - k * 7;
+        CX.fillStyle = k % 2 ? "#2F6B4F" : "#265840";
+        CX.beginPath(); CX.moveTo(0, oy - h); CX.lineTo(w, oy); CX.lineTo(-w, oy); CX.closePath(); CX.fill();
+      }
+      CX.fillStyle = "#FFD466";
+      CX.beginPath(); CX.arc(0, -37, 2.1, 0, Math.PI * 2); CX.fill();
+      for (var b = 0; b < 4; b++){
+        CX.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(t * 2.2 + b));
+        CX.fillStyle = b % 2 ? "#FFD8A0" : "#FF9E7A";
+        CX.beginPath(); CX.arc(-4.2 + b * 2.8, -11.5 - b * 3.6, 1.3, 0, Math.PI * 2); CX.fill();
+      }
+    } else if (season === "spring"){
+      // 꽃 화분
+      CX.translate(0.163 * VIEW.w, 0.638 * VIEW.h);
+      CX.scale(s, s);
+      CX.fillStyle = "#A9764B";
+      CX.beginPath(); CX.moveTo(-5, 0); CX.lineTo(5, 0); CX.lineTo(3.8, -6.5); CX.lineTo(-3.8, -6.5); CX.closePath(); CX.fill();
+      CX.strokeStyle = "#3E7A55"; CX.lineWidth = 1.2;
+      for (var f = -1; f <= 1; f++){
+        CX.beginPath(); CX.moveTo(0, -6); CX.quadraticCurveTo(f * 3, -12, f * 5, -17); CX.stroke();
+        CX.fillStyle = f === 0 ? "#F7A9C4" : "#FFC9DC";
+        CX.beginPath(); CX.arc(f * 5, -17.5, 2.4, 0, Math.PI * 2); CX.fill();
+      }
+    } else if (season === "summer"){
+      // 커피 테이블 위 아이스 드링크
+      CX.translate(0.402 * VIEW.w, 0.716 * VIEW.h);
+      CX.scale(s, s);
+      CX.fillStyle = "rgba(255,255,255,.85)";
+      CX.beginPath(); CX.moveTo(-3, -9); CX.lineTo(3, -9); CX.lineTo(2.2, 0); CX.lineTo(-2.2, 0); CX.closePath(); CX.fill();
+      CX.fillStyle = "#F3B24E";
+      CX.beginPath(); CX.moveTo(-2.4, -4.6); CX.lineTo(2.4, -4.6); CX.lineTo(2, 0); CX.lineTo(-2, 0); CX.closePath(); CX.fill();
+      CX.strokeStyle = "#7FB3D5"; CX.lineWidth = 1.1;
+      CX.beginPath(); CX.moveTo(1.2, -9); CX.lineTo(2.6, -14); CX.stroke();
+      CX.fillStyle = "#F7D774";
+      CX.beginPath(); CX.arc(-2.6, -9.6, 1.7, 0, Math.PI * 2); CX.fill();
+    } else {
+      // 가을 캔들 (살랑이는 불빛)
+      CX.translate(0.163 * VIEW.w, 0.638 * VIEW.h);
+      CX.scale(s, s);
+      CX.fillStyle = "#C9A27A";
+      CX.beginPath(); CX.moveTo(-5, 0); CX.lineTo(5, 0); CX.lineTo(4.4, -8); CX.lineTo(-4.4, -8); CX.closePath(); CX.fill();
+      var fl = 0.7 + 0.3 * Math.sin(t * 6.2);
+      CX.globalAlpha = fl;
+      CX.fillStyle = "#FFB55C";
+      CX.beginPath(); CX.ellipse(0, -11, 1.8, 4.2 * fl, 0, 0, Math.PI * 2); CX.fill();
+      CX.fillStyle = "#FFE6A8";
+      CX.beginPath(); CX.ellipse(0, -10.4, 0.9, 2.2 * fl, 0, 0, Math.PI * 2); CX.fill();
+    }
+    CX.restore();
+  }
+
+  /* 하루 시간대 색 온도 + 밤에는 램프 불빛 */
+  function drawAmbience(th){
+    if (!VIEW.ok) return;
+    var L = LIGHT[th.band];
+    CX.save();
+    CX.fillStyle = L.wash;
+    CX.fillRect(0, 0, VIEW.w, VIEW.h);
+    CX.restore();
+
+    if (L.lamp > 0){
+      CX.save();
+      CX.globalCompositeOperation = "lighter";
+      for (var i = 0; i < LAMPS.length; i++){
+        var lp = LAMPS[i];
+        var lx = lp.x / 100 * VIEW.w, ly = lp.y / 100 * VIEW.h;
+        var lr = lp.r * (VIEW.w / 460);
+        var rg = CX.createRadialGradient(lx, ly, 0, lx, ly, lr);
+        rg.addColorStop(0, "rgba(255,198,116," + (0.32 * L.lamp).toFixed(3) + ")");
+        rg.addColorStop(0.45, "rgba(255,170,80," + (0.12 * L.lamp).toFixed(3) + ")");
+        rg.addColorStop(1, "rgba(255,150,70,0)");
+        CX.fillStyle = rg;
+        CX.beginPath(); CX.arc(lx, ly, lr, 0, Math.PI * 2); CX.fill();
+      }
+      CX.restore();
+    }
+  }
+
+  /* 계절마다 떠다니는 작은 것들 */
+  var MOTE_STYLE = {
+    winter: { ch: "❄", size: 7, vy: 1.5, alpha: 0.6, sway: 1.8 },
+    spring: { ch: "🌸", size: 8, vy: 1.0, alpha: 0.7, sway: 3.0 },
+    summer: { ch: "🍃", size: 7, vy: -0.5, alpha: 0.45, sway: 2.2 },
+    fall: { ch: "🍂", size: 8, vy: 1.2, alpha: 0.65, sway: 3.4 }
+  };
+
+  function drawMotes(t, season){
+    if (!VIEW.ok) return;
+    var st = MOTE_STYLE[season] || MOTE_STYLE.winter;
+    CX.save();
+    CX.font = st.size + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    CX.textAlign = "center";
+    CX.textBaseline = "middle";
+    for (var i = 0; i < MOTES.length; i++){
+      var m = MOTES[i];
+      var y = ((m.y + t * st.vy * m.s) % 106 + 106) % 106 - 3;
+      var x = m.x + Math.sin(t * 0.55 + m.ph) * st.sway;
+      CX.globalAlpha = st.alpha * (0.5 + 0.5 * Math.abs(Math.sin(t * 1.1 + m.ph)));
+      CX.fillText(st.ch, x / 100 * VIEW.w, y / 100 * VIEW.h);
+    }
+    CX.restore();
   }
 
   function drawFrame(t){
     if (!VIEW.ok) return;
     CX.clearRect(0, 0, VIEW.w, VIEW.h);
     var mode = activeMode();
-    var order = CAST.slice().sort(function(a, b){ return a.y - b.y; });
+    var th = currentTheme();
+
+    drawWindowSky(t, th.band);
+    drawSeasonProps(t, th.season);
+
+    // y가 작은(뒤쪽) 캐릭터부터 그려서, 앞쪽 캐릭터가 자연스럽게 가려요
+    var order = CAST.slice().sort(function(a, b){
+      return (a.y - b.y) || (a.slot - b.slot);
+    });
     for (var i = 0; i < order.length; i++) drawActor(order[i], t, mode);
+
+    drawAmbience(th);
+    drawMotes(t, th.season);
     drawParticles();
     for (var j = 0; j < order.length; j++) drawBubble(order[j], t);
   }
@@ -1981,6 +2450,15 @@
   renderSummary();
   route();
   if (state.motion) startActors(); else renderOnce();
+
+  /* 시간대·계절 뱃지는 1분마다 갱신 */
+  paintMood();
+  setInterval(function(){
+    var el = byId("moodPill");
+    var before = el ? el.textContent : "";
+    paintMood();
+    if (el && el.textContent !== before && !rafId) renderOnce();
+  }, 60000);
 })();
 </script>
 </body>
