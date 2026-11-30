@@ -2565,17 +2565,26 @@
     var p;
     if (mode === "playing"){
       var mate = PAIR_OF[a.kind];
-      var s2;
-      var side;
-      if (mate){
-        var key = a.kind < mate ? a.kind + "|" + mate : mate + "|" + a.kind;
-        s2 = spotForPair(key, t);
-        side = (a.kind < mate) ? -1 : 1;
-      } else {
-        s2 = spotForPair("solo|" + a.kind, t);
-        side = a.slot % 2 ? 1 : -1;
+      var side = a.slot % 2 ? 1 : -1;
+      if (mate) side = (a.kind < mate) ? -1 : 1;
+      // 다른 캐릭터 자리와 가장 멀리 떨어지는 모임 자리를 골라요
+      var bestP = null, bestScore = -1;
+      for (var k = 0; k < 9; k++){
+        var cand = (mate && k === 0)
+          ? spotForPair(a.kind < mate ? a.kind + "|" + mate : mate + "|" + a.kind, t)
+          : (mate ? spotForPair(a.kind < mate ? a.kind + "|" + mate : mate + "|" + a.kind, t)
+                  : HANGOUT[Math.floor(Math.random() * HANGOUT.length)]);
+        var px2 = cand.x + side * 5.4, py2 = cand.y + side * 2.2;
+        var sc = 999;
+        for (var ci = 0; ci < CAST.length; ci++){
+          if (CAST[ci] === a) continue;
+          var dx2 = CAST[ci].tx - px2, dy2 = (CAST[ci].ty - py2) * Y_METRIC;
+          sc = Math.min(sc, Math.sqrt(dx2 * dx2 + dy2 * dy2));
+        }
+        if (sc > bestScore){ bestScore = sc; bestP = { x: px2, y: py2 }; }
+        if (bestScore > MIN_SEP * 1.6) break;
       }
-      p = { x: s2.x + side * 5.2, y: s2.y + side * 2.1 };
+      p = bestP;
     } else {
       var st = seatFor(a, mode);
       p = { x: st.x, y: st.y };
