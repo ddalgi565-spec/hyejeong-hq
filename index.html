@@ -1532,26 +1532,27 @@
   });
 
   var CAST = [
-    { kind: "bear", room: "jiphwi", name: "곰 실장", home: { x: 46, y: 32 }, cozy: { x: 40, y: 76 },
+    { kind: "bear", room: "jiphwi", name: "곰 실장", home: { x: 44, y: 41 }, cozy: { x: 36, y: 82 },
       say: { working: "오늘 일정 정리 중", resting: "소파에서 눈 붙이는 중", playing: "같이 놀자! 신난다" } },
-    { kind: "fox", room: "claude", name: "여우 연구원", home: { x: 79, y: 37 }, cozy: { x: 49, y: 65 },
-      say: { working: "코드 고치는 중", resting: "폼볼에 파묻혀 쉬는 중", playing: "새 아이디어 떠올랐어!" } },
-    { kind: "shiba", room: "health", name: "시바 코치", home: { x: 22, y: 50 }, cozy: { x: 25, y: 47 },
-      say: { working: "스트레칭 자세 잡는 중", resting: "매트에 누워 숨 고르기", playing: "공 던져줘!" } },
-    { kind: "penguin", room: "shopping", name: "펭귄 살림", home: { x: 67, y: 73 }, cozy: { x: 32, y: 84 },
-      say: { working: "박스 체크리스트 확인 중", resting: "쿠션에 기대어 한숨", playing: "상자 미끄럼틀!" } },
-    { kind: "rabbit", room: "lounge", name: "토끼", home: { x: 29, y: 76 }, cozy: { x: 34, y: 76 },
+    { kind: "fox", room: "claude", name: "여우 연구원", home: { x: 78, y: 51 }, cozy: { x: 50, y: 74 },
+      say: { working: "코드 고치는 중", resting: "러그에 파묻혀 쉬는 중", playing: "새 아이디어 떠올랐어!" } },
+    { kind: "shiba", room: "health", name: "시바 코치", home: { x: 22, y: 56 }, cozy: { x: 26, y: 51 },
+      say: { working: "스트레칭 자세 잡는 중", resting: "매트 옆에 누워 숨 고르기", playing: "공 던져줘!" } },
+    { kind: "penguin", room: "shopping", name: "펭귄 살림", home: { x: 66, y: 58 }, cozy: { x: 58, y: 84 },
+      say: { working: "박스 체크리스트 확인 중", resting: "바닥에 기대어 한숨", playing: "상자 미끄럼틀!" } },
+    { kind: "rabbit", room: "lounge", name: "토끼", home: { x: 34, y: 80 }, cozy: { x: 31, y: 71 },
       say: { working: "따뜻한 차 우리는 중", resting: "소파에서 꾸벅꾸벅", playing: "음악 틀고 흔들흔들" } },
-    { kind: "cat", room: "members", name: "고양이 트레이너", home: { x: 48, y: 62 }, cozy: { x: 56, y: 79 },
-      say: { working: "회원님 루틴 짜는 중", resting: "폼볼 위에서 스트레칭", playing: "호각 불며 달리기" } },
-    { kind: "koala", room: "conor", name: "코알라", home: { x: 34, y: 42 }, cozy: { x: 15, y: 36 },
+    { kind: "cat", room: "members", name: "고양이 트레이너", home: { x: 52, y: 58 }, cozy: { x: 57, y: 80 },
+      say: { working: "회원님 루틴 짜는 중", resting: "러그에서 스트레칭", playing: "호각 불며 달리기" } },
+    { kind: "koala", room: "conor", name: "코알라", home: { x: 36, y: 46 }, cozy: { x: 18, y: 56 },
       say: { working: "대본 번역하는 중", resting: "창가에서 노곤노곤", playing: "영상 같이 보자!" } }
   ];
 
+  /* 모두 '바닥' 좌표 — 가구 위에 서지 않게 배치했어요 */
   var WANDER = [
-    { x: 46, y: 31 }, { x: 78, y: 38 }, { x: 23, y: 50 }, { x: 68, y: 72 },
-    { x: 34, y: 73 }, { x: 50, y: 63 }, { x: 58, y: 47 }, { x: 36, y: 44 },
-    { x: 18, y: 42 }, { x: 55, y: 34 }
+    { x: 44, y: 42 }, { x: 52, y: 46 }, { x: 60, y: 50 }, { x: 66, y: 56 },
+    { x: 28, y: 58 }, { x: 34, y: 80 }, { x: 52, y: 60 }, { x: 36, y: 46 },
+    { x: 58, y: 84 }, { x: 50, y: 66 }, { x: 18, y: 56 }
   ];
 
   CAST.forEach(function(a){
@@ -1796,8 +1797,8 @@
         var A = CAST[i2], B = CAST[j2];
         var ddx = B.x - A.x, ddy = (B.y - A.y) * 1.45;
         var dd = Math.sqrt(ddx * ddx + ddy * ddy);
-        if (dd > 0.001 && dd < 6.4) {
-          var push = (6.4 - dd) * dt * 1.1;
+        if (dd > 0.001 && dd < 7.6) {
+          var push = (7.6 - dd) * dt * 1.1;
           A.x -= (ddx / dd) * push;
           A.y -= (ddy / dd) * push * 0.62;
           B.x += (ddx / dd) * push;
