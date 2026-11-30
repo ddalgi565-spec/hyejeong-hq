@@ -789,6 +789,7 @@
   var lockPanel = null;      // "setup" | "entry" | "manage"
   var lockStep = 1;
   var lockFirstPin = "";
+  var lockSubPrefix = "사용할 ";
   var lockUnlocked = false;
   var lockTimer = null;
   var lockHiddenAt = 0;
@@ -899,7 +900,8 @@
     lockInput.value = "";
     lockErr.textContent = "";
     lockTitle.textContent = opts.change ? "PIN 바꾸기" : (opts.reset ? "PIN 다시 정하기" : "비서실 잠금 설정");
-    lockSub.innerHTML = (opts.change || opts.reset ? "새로 사용할 " : "사용할 ") + "<b>4자리 PIN</b> 번호를 정해 주세요.";
+    lockSubPrefix = (opts.change || opts.reset) ? "새로 사용할 " : "사용할 ";
+    lockSub.innerHTML = lockSubPrefix + "<b>4자리 PIN</b> 번호를 정해 주세요.";
     lockNote.style.display = "";
     lockNote.textContent = "PIN은 이 기기 브라우저에만 암호화(해시)해서 저장되고, 어디에도 전송되지 않아요.";
     var links = [];
@@ -986,7 +988,7 @@
         lockFirstPin = "";
         lockInput.value = "";
         lockErr.textContent = "두 번 입력한 PIN이 달라요. 처음부터 다시 해 주세요.";
-        lockSub.innerHTML = "사용할 <b>4자리 PIN</b> 번호를 정해 주세요.";
+        lockSub.innerHTML = lockSubPrefix + "<b>4자리 PIN</b> 번호를 정해 주세요.";
         lockGo.textContent = "다음";
         focusPin();
         return;
