@@ -562,6 +562,23 @@
   .steps li b{color:#3B2E22;font-weight:800}
   .vid-tip{margin:0 0 10px;padding:9px 11px;border-radius:11px;background:#FBF6ED;border:1px dashed #EADCC8;font-size:11px;line-height:1.55;color:#8A7360;word-break:keep-all}
 
+  /* ---------- 종아리 과긴장 추천 목록 ---------- */
+  .calf-lead{margin:0 0 9px;font-size:11.5px;line-height:1.65;color:#7A6552;letter-spacing:-.2px;word-break:keep-all}
+  .calf-lead b{color:#3B2E22;font-weight:800}
+  .calf-auto{display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:7px 11px;border-radius:999px;background:#EEF6EE;border:1px solid #D8E9D8;font-size:10.5px;font-weight:800;color:#3F7A46;letter-spacing:-.2px}
+  .calf-auto .dot{width:7px;height:7px;border-radius:50%;background:#3F7A46;box-shadow:0 0 0 3px rgba(63,122,70,.15);flex:0 0 auto}
+  .calf-item{border:1px solid var(--line);border-radius:16px;padding:13px;background:linear-gradient(180deg,#FFFDF9,#FFFBF4);margin-top:10px}
+  .calf-top{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+  .calf-num{font-size:10px;font-weight:900;color:#3F7A46;background:#EAF4EA;border:1px solid #D8E9D8;border-radius:999px;padding:3px 8px}
+  .calf-tag{font-size:10px;font-weight:800;color:#7B689E;background:#F1EEF8;border:1px solid #E3DDF0;border-radius:999px;padding:3px 8px;letter-spacing:-.2px}
+  .calf-dur{margin-left:auto;font-size:10px;font-weight:800;color:#A28C77}
+  .calf-title{display:block;font-size:13px;font-weight:800;line-height:1.45;color:#33271C;text-decoration:none;letter-spacing:-.3px;margin-bottom:8px;word-break:keep-all}
+  .calf-title:active{color:var(--brown)}
+  .calf-why,.calf-how{margin:0;font-size:11.5px;line-height:1.62;color:#6E5B49;letter-spacing:-.2px;word-break:keep-all}
+  .calf-why b{color:#3F7A46;font-weight:800}
+  .calf-how{margin-top:8px;padding:8px 10px;border-radius:11px;background:#FBF6ED;border:1px dashed #EADCC8;font-size:11px;color:#8A7360}
+  .calf-warn{margin:12px 0 0;font-size:10.5px;line-height:1.6;color:#9A7C55;letter-spacing:-.2px;word-break:keep-all}
+
   .approw{
     display:flex;align-items:center;gap:10px;padding:11px 0;
     border-bottom:1px dashed #EDE3D4;text-decoration:none;
@@ -1238,7 +1255,7 @@
     {
       id: "conor", emoji: "🎬", name: "Conor Harris", sub: "영상 · 번역 대본", tint: "#E9E5F3",
       kind: "STUDIO",
-      desc: "Conor Harris 영상을 모아 보는 방. 번역 대본을 보면서 한 동작씩 따라 해요.",
+      desc: "Conor Harris 영상을 모아 보는 방. 번역 대본과 종아리 과긴장 추천 영상을 보면서 한 동작씩 따라 해요.",
       launches: [],
       links: [
         { label: "▶️ Conor Harris 유튜브 채널", url: "https://www.youtube.com/@ConorHarris" }
@@ -1263,8 +1280,51 @@
           tip: "숨을 내쉴 때 갈비뼈가 ‘닫히는’ 느낌이 핵심이에요. 허리를 젖혀 가슴을 펴는 신전은 하지 마세요."
         }
       ],
+      calfVideos: [
+        {
+          tag: "원인 · 먼저 볼 영상",
+          dur: "2:39",
+          title: "How To Actually Fix Tight Calves (it’s not stretching)",
+          url: "https://www.youtube.com/watch?v=EHCW-3Bxs2c",
+          why: "뻣뻣한 종아리는 ‘짧아서’라기보다, 걸을 때 제 역할(발끝으로 땅을 밀어내기)을 못 하는 종아리인 경우가 많아요. 발이 접히고 뒤꿈치가 돌아가며 발끝으로 나가는 흐름을 다시 만들어 주는 영상이에요.",
+          how: "벽에 손을 대고 한 발을 뒤로 — 허리가 꺾이기 직전까지만 보내요. 엄지발가락 밑과 새끼발가락 밑 두 점에 접은 종이수건을 놓고, 그 두 점으로 계속 바닥을 누른 채 뒤꿈치를 들어올립니다. 발꿈치뼈가 안쪽으로 살짝 돌아가면 잘 한 거예요."
+        },
+        {
+          tag: "원인 · 이완 루틴",
+          dur: "4:37",
+          title: "My Top 3 Positions to Release Tight Calves",
+          url: "https://www.youtube.com/watch?v=PVi1M2GWQ-0",
+          why: "종아리가 안 풀릴 때는 더 위를 봐야 한다는 영상. 골반이 앞으로 쏠리면 무게중심이 발 앞쪽으로 가고, 종아리는 계속 짧은 상태로 굳어 있어요. 갈비뼈가 들려 숨이 앞으로만 가는 것도 이 쏠림을 계속 밀어줍니다.",
+          how: "① 벽에 발을 올리고 정강이 뒤를 폼롤러에 대고 발끝 당기기(종아리를 길게) — 숨 내쉬며 5회 ② 인치웜 크롤 — 손과 발 사이 거리를 유지하고 앞발 뒤꿈치는 바닥에 ③ 발을 블록에 올리고 골반만 살짝 들어 허리를 바닥에 붙이기 — 내쉴 때 옆구리 힘 유지하고 코로 들이마시기."
+        },
+        {
+          tag: "골반 앞쏠림",
+          dur: "2:46",
+          title: "How To Actually Fix Anterior Pelvic Tilt",
+          url: "https://www.youtube.com/watch?v=Mj0fadgJ6M4",
+          why: "골반이 앞으로 기울면 무게중심이 발 앞쪽으로 밀려서 종아리가 하루 종일 몸을 버텨야 해요. 그 골반을 뒤로 되돌리는 근육(햄스트링·내복사근)을 깨우는 방법만 짧게 보여줍니다.",
+          how: "벤치에 발을 90/90으로 올리고 누워 밴드를 45도로 뻗기 → 뒤꿈치로 벤치를 누르며 꼬리뼈만 살짝 들고 허리는 바닥에 붙이기 → 입으로 5~10초 길게 내쉬고, 입 다물고 코로 들이마시기. 8~10회 × 2세트."
+        },
+        {
+          tag: "발목 가동성",
+          dur: "10:16",
+          title: "Underrated Method To Improve Ankle Mobility & Dorsiflexion",
+          url: "https://www.youtube.com/watch?v=JdT37Qo2wxk",
+          why: "발목이 앞으로 접히지 않으면(배측굴곡 제한) 몸이 발끝 쪽으로 밀려 서고, 그걸 종아리가 잡아 줘요. 발목 가동성이 왜 종아리 긴장과 붙어 있는지, 어떤 발 모양에서 막히는지 설명해 줍니다.",
+          how: "벽에서 주먹 하나 거리에 발을 두고 무릎을 벽 쪽으로 — 엄지·새끼·뒤꿈치 세 점을 바닥에 유지해요. 무릎 굽히기 130도 확인 → 뒤꿈치와 햄스트링으로 골반을 뒤로 → 발을 책에 올려 정강이를 앞으로 → 앞발 올린 스플릿 스쿼트까지 차례대로."
+        },
+        {
+          tag: "즉시 이완",
+          dur: "2:23",
+          title: "These Hidden Trigger Points Unlock Your Feet & Ankles",
+          url: "https://www.youtube.com/watch?v=2Na0NOKpNa8",
+          why: "발바닥만 굴리는 것으로 부족할 때 보는 영상. 발등 뼈 사이(중족골두 사이)와 종아리 바깥 아래쪽에 있는 ‘협응 중심점’을 눌러 풀면 발과 발목이 눈에 띄게 잘 움직여요.",
+          how: "손가락 관절로 천천히, 3/10 강도로 시작해 서서히 올리기. 아프지 않은 ‘시원한 통증’까지만, 3~5분. 종아리는 다리를 받쳐 근육에 힘을 뺀 상태에서요. 24~48시간 뻐근할 수 있어요."
+        }
+      ],
       tasks: [
         "리브 플레어 영상 따라하기",
+        "종아리 과긴장 영상 1편 보고 골반 위치 확인하기",
         "새 영상 업로드 시 자동 업데이트 대기"
       ],
       memoTitle: "📝 영상 메모",
@@ -1709,6 +1769,23 @@
       '</div>';
   }
 
+  function calfHTML(room){
+    return '<div class="card" id="calf-box">' +
+      '<div class="card-head"><h3>🦵 종아리 과긴장 추천 영상</h3><span class="count">' + room.calfVideos.length + '개</span></div>' +
+      '<p class="calf-lead">종아리가 뻣뻣할 때 스트레칭만 반복하면 잘 안 풀려요. 코너 해리스는 <b>골반이 앞으로 쏠려 무게중심이 발 앞쪽에 걸리면 종아리가 짧은 채로 계속 일한다</b>고 봐요. 위에서부터 순서대로 보면 이해가 빨라요.</p>' +
+      '<div class="calf-auto"><span class="dot"></span>자동 업데이트 중 · 새 영상 올라오면 피클이 확인해서 채워 넣어요</div>' +
+      room.calfVideos.map(function(v, i){
+        return '<div class="calf-item">' +
+          '<div class="calf-top"><span class="calf-num">' + (i + 1) + '</span><span class="calf-tag">' + esc(v.tag) + '</span><span class="calf-dur">' + esc(v.dur) + '</span></div>' +
+          '<a class="calf-title" href="' + v.url + '" target="_blank" rel="noopener">' + esc(v.title) + ' ↗</a>' +
+          '<p class="calf-why"><b>왜 종아리에 도움될까</b> — ' + v.why + '</p>' +
+          '<p class="calf-how">✅ 이렇게 해봐요 · ' + v.how + '</p>' +
+        '</div>';
+      }).join('') +
+      '<p class="calf-warn">⚠️ 허리를 젖혀 가슴을 펴는 동작은 피하고, 통증이 3일 넘게 이어지면 멈추고 전문가와 상담하세요. 링크는 코너 해리스 공식 채널 영상이고 새 탭에서 열려요.</p>' +
+      '</div>';
+  }
+
   /* ================= room markup ================= */
   function roomHTML(room){
     var launches = (room.launches || []).map(function(l){
@@ -1767,6 +1844,8 @@
       (links ? '<div class="card"><div class="launch">' + links + '</div></div>' : '') +
 
       (room.videos ? videosHTML(room) : '') +
+
+      (room.calfVideos ? calfHTML(room) : '') +
 
       (room.members ? membersHTML(room) : '') +
 
