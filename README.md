@@ -2,6 +2,13 @@
 
 휴대폰 홈 화면에 추가해 쓰는 미니 비서실 PWA — https://ddalgi565-spec.github.io/hyejeong-hq/
 
+## v3.8에서 달라진 것
+- **🦵 종아리 과긴장 추천 영상**: `🎬 Conor Harris` 방에 전용 카드가 생겼습니다. 코너 해리스 공식 채널의 종아리·발목 영상 5편을 **제목 · 영상 길이 · 왜 종아리에 도움되는지 · 이렇게 해봐요** 순서로 정리했고, 각 제목을 누르면 유튜브로 새 탭에서 열립니다.
+- 카드 위에 **`자동 업데이트 중`** 배지를 달았어요. 새 영상이 올라오면 피클이 확인해서 채워 넣습니다.
+- 영상 5편: `EHCW-3Bxs2c` How To Actually Fix Tight Calves · `PVi1M2GWQ-0` My Top 3 Positions to Release Tight Calves · `Mj0fadgJ6M4` How To Actually Fix Anterior Pelvic Tilt · `JdT37Qo2wxk` Underrated Method To Improve Ankle Mobility & Dorsiflexion · `2Na0NOKpNa8` These Hidden Trigger Points Unlock Your Feet & Ankles.
+- 같은 내용을 노션 `💪 체형·루틴 노트` 에도 한글 요약으로 정리해 두어 PC에서 길게 읽을 수 있습니다.
+- `sw.js` 캐시 버전 `hyejeong-hq-v3-8`.
+
 ## v3.7에서 달라진 것
 - **📓 노션 비공개 바로가기**: 전체 지도 위쪽에 `📓 노션 비서실 바로 열기`, `🤖 클로드` 방에 `📓 노션 비서실 (비공개)` 카드가 생겼습니다. `https://app.notion.com/p/428bd5935c7a81c2b335f6b2b39c4ea0` 로 새 탭에서 열려요.
 - **🏋️ 회원관리** 방에도 `📓 노션 PT 회원관리 열기 (비공개)` 버튼 — `https://app.notion.com/p/PT-428bd5935c7a817f8618e41145c1d954` 로 바로 들어가요.
