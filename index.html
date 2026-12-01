@@ -579,6 +579,53 @@
   .calf-how{margin-top:8px;padding:8px 10px;border-radius:11px;background:#FBF6ED;border:1px dashed #EADCC8;font-size:11px;color:#8A7360}
   .calf-warn{margin:12px 0 0;font-size:10.5px;line-height:1.6;color:#9A7C55;letter-spacing:-.2px;word-break:keep-all}
 
+  /* ---------- 🎧 음악·유튜브 (SET & BPM) ---------- */
+  .mg-row{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;cursor:pointer;
+    border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;
+    background:linear-gradient(180deg,#FFFDF9,#FFFBF4);transition:background .15s,border-color .15s;
+  }
+  .mg-row.on{background:linear-gradient(180deg,#F4F9EC,#EDF5E2);border-color:#CBE0B4}
+  .mg-box{
+    flex:0 0 auto;width:22px;height:22px;border-radius:8px;border:1.6px solid #DCC9AF;background:#FFFDF9;
+    display:grid;place-items:center;color:transparent;font-size:12px;font-weight:900;line-height:1;
+  }
+  .mg-row.on .mg-box{background:#7FA86A;border-color:#7FA86A;color:#FFF6E9}
+  .mg-t{flex:1;min-width:0;display:grid;gap:1px}
+  .mg-t b{font-size:12.5px;font-weight:800;color:#3B2E22;letter-spacing:-.3px}
+  .mg-t span{font-size:10.5px;color:#A28C77;letter-spacing:-.2px}
+  .mg-n{flex:0 0 auto;font-size:11px;font-weight:900;color:#8A7360}
+  .mg-note{margin:9px 2px 0;font-size:10.5px;line-height:1.6;color:#B09B85;word-break:keep-all}
+
+  .trk{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;background:linear-gradient(180deg,#FFFDF9,#FFFBF4)}
+  .trk-top{display:flex;align-items:center;gap:6px}
+  .trk-em{font-size:14px;flex:0 0 auto}
+  .trk-name{flex:1;min-width:0;font-size:12.5px;font-weight:800;color:#3B2E22;letter-spacing:-.3px}
+  .trk-pct{flex:0 0 auto;font-size:11px;font-weight:900;color:#8A6A3C;background:#F6EBD9;border-radius:99px;padding:2px 7px}
+  .trk-sub{margin:4px 0 0;font-size:10.5px;line-height:1.5;color:#A28C77;letter-spacing:-.2px;word-break:keep-all}
+  .trk-bar{height:7px;border-radius:99px;background:#F0E7D9;overflow:hidden;margin-top:8px}
+  .trk-bar i{display:block;height:100%;border-radius:99px;transition:width .28s ease}
+  .trk-foot{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .trk-cnt{flex:1;min-width:0;font-size:10.5px;font-weight:800;color:#8A7360}
+  .trk-add{
+    flex:0 0 auto;border:0;border-radius:99px;padding:7px 12px;font:inherit;
+    font-size:11px;font-weight:900;letter-spacing:-.2px;color:#FFF8ED;background:#7E6A55;cursor:pointer;
+    transition:transform .12s,filter .15s;
+  }
+  .trk-add:active{transform:scale(.96);filter:brightness(1.1)}
+  .mixbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#F0E7D9;margin-top:13px}
+  .mixbar i{display:block;height:100%;transition:width .28s ease}
+  .tl-tag{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:-.2px;padding:3px 6px;border-radius:99px;background:#F1E8D9;color:#8A6A3C;white-space:nowrap}
+  .add select{
+    flex:0 0 auto;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--soft);
+    padding:0 8px;font-size:12px;font-weight:800;color:#6E5741;
+  }
+  .add select:focus{outline:2px solid rgba(123,80,40,.22);border-color:#D9C3A6}
+  @media (max-width:400px){
+    .add#music-add input{flex:1 1 100%;order:-1}
+    .add#music-add select{flex:1 1 auto}
+  }
+
   .approw{
     display:flex;align-items:center;gap:10px;padding:11px 0;
     border-bottom:1px dashed #EDE3D4;text-decoration:none;
@@ -778,6 +825,7 @@
       <button class="tab" type="button" data-target="shopping" role="tab" aria-selected="false" aria-controls="view-shopping"><span class="em">🛍️</span>쇼핑·살림</button>
       <button class="tab" type="button" data-target="lounge" role="tab" aria-selected="false" aria-controls="view-lounge"><span class="em">☕</span>라운지</button>
       <button class="tab" type="button" data-target="members" role="tab" aria-selected="false" aria-controls="view-members"><span class="em">🏋️</span>회원관리</button>
+      <button class="tab" type="button" data-target="music" role="tab" aria-selected="false" aria-controls="view-music"><span class="em">🎧</span>음악·유튜브</button>
       <button class="tab en" type="button" data-target="conor" role="tab" aria-selected="false" aria-controls="view-conor"><span class="em">🎬</span>Conor Harris</button>
     </nav>
   </header>
@@ -787,7 +835,7 @@
     <section class="view active" id="view-map" role="tabpanel" aria-label="전체 지도">
       <div class="hero">
         <span class="badge">👑 혜정의 비서실 본부</span>
-        <h1>7개 방이 대기 중이에요</h1>
+        <h1>8개 방이 대기 중이에요</h1>
         <p class="lede">방 배지를 누르면 그 방으로 들어가요. 방마다 할 일과 진행률이 따로 쌓여요.</p>
         <a class="cta" href="https://claude.ai" target="_blank" rel="noopener">🤖 클로드 바로 열기 <span class="arrow">↗</span></a>
         <a class="cta notion" href="https://app.notion.com/p/428bd5935c7a81c2b335f6b2b39c4ea0" target="_blank" rel="noopener">📓 노션 비서실 바로 열기 <span class="badge-mini">비공개</span> <span class="arrow">↗</span></a>
@@ -798,7 +846,7 @@
       <div class="statusbar">
         <span class="spill" id="modeChip">🎭 쉴 때</span>
         <button class="spill toggle" type="button" id="motion" aria-pressed="true">✨ 움직임 ON</button>
-        <span class="spill live"><i class="dot"></i>7개 방 가동</span>
+        <span class="spill live"><i class="dot"></i>8개 방 가동</span>
       </div>
 
       <div class="card">
@@ -823,6 +871,7 @@
         <button class="pin" type="button" data-target="shopping" style="--l:84%;--t:51%;--d:1.8s" aria-label="쇼핑·살림 방으로 들어가기">🛍️ 쇼핑·살림</button>
         <button class="pin" type="button" data-target="lounge" style="--l:14%;--t:62%;--d:2.4s" aria-label="라운지로 들어가기">☕ 라운지</button>
         <button class="pin" type="button" data-target="members" style="--l:62%;--t:47%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
+        <button class="pin" type="button" data-target="music" style="--l:60%;--t:74%;--d:4.2s" aria-label="음악·유튜브 방으로 들어가기">🎧 음악·유튜브</button>
         <button class="pin" type="button" data-target="conor" style="--l:14%;--t:14%;--d:3.6s" aria-label="Conor Harris 방으로 들어가기">🎬 Conor Harris</button>
       </div>
       <p class="maphint">🖐️ 방 배지를 누르면 그 방으로 · 캐릭터를 누르면 근황을 알려줘요</p>
@@ -1329,6 +1378,34 @@
       ],
       memoTitle: "📝 영상 메모",
       memoPh: "따라 해 본 느낌, 다음에 볼 영상, 타임스탬프를 적어 두세요."
+    },
+    {
+      id: "music", emoji: "🎧", name: "음악·유튜브", sub: "SET & BPM · 하루 트랙", tint: "#E7F1DA",
+      kind: "SET & BPM",
+      desc: "SET & BPM 채널의 하루를 관리하는 방이에요. 롱폼 1편 + 쇼츠 1편 + Suno 6트랙을 기본치로 잡고, 오늘 만든 트랙을 비율(헬스장 40% · 웨이트 35% · 스피닝 25%)에 맞춰 채워요.",
+      launches: [
+        { label: "▶️ SET & BPM 유튜브 (@setandbpm)", desc: "채널·업로드 확인 · 새 탭에서 열려요", url: "https://www.youtube.com/@setandbpm", feat: true },
+        { label: "🎛️ Suno 스튜디오 열기", url: "https://suno.com", primary: true }
+      ],
+      trackPlan: [
+        { id: "gym",  emoji: "🎵", name: "헬스장 신나는 배경음악", pct: 40, bpm: "128~130 BPM", mood: "멜로딕 바운스", color: "#8FBF6A", tag: "헬스장" },
+        { id: "wgt",  emoji: "🔥", name: "묵직한 웨이트 EDM",     pct: 35, bpm: "130~135 BPM", mood: "빅룸 · 테크하우스 · 하드스타일", color: "#D98A5B", tag: "웨이트" },
+        { id: "spin", emoji: "🚴‍♀️", name: "스피닝 스프린트",      pct: 25, bpm: "148~152 BPM", mood: "+13% 피치 에너지", color: "#6E9BD1", tag: "스피닝" }
+      ],
+      prompts: [
+        { title: "🎵 헬스장 트랙 — Suno 스타일 프롬프트", prev: "melodic bounce · 128 BPM · 헬스장 배경음악", text: "melodic bounce, gym workout background music, 128 bpm, uplifting plucked lead, punchy four-on-the-floor kick, warm rolling bass, bright major chords, no vocals, clean wide mix, loopable, energetic but never aggressive, steady energy for a 4-minute set" },
+        { title: "🔥 웨이트 트랙 — Suno 스타일 프롬프트", prev: "big room / tech house / hardstyle · 133 BPM", text: "heavy weightlifting EDM, big room tech house, 133 bpm, dark driving bassline, hardstyle-tinged lead, industrial percussion hits, wordless male shout hook, huge drop, no vocals, crisp loud master, powerful and heavy" },
+        { title: "🚴‍♀️ 스피닝 스프린트 — Suno 스타일 프롬프트", prev: "150 BPM · +13% 피치 에너지 · 스프린트 구간", text: "spinning sprint track, 150 bpm, high-energy hard dance, pitched-up +13% energy, driving kick, rave stabs, euphoric festival lead, relentless 8-bar build then full sprint drop, no vocals, wide stereo, max energy" },
+        { title: "롱폼 제목·설명 만들기", prev: "오늘 만든 트랙으로 유튜브 제목·설명·태그를 뽑아줘.", text: "SET & BPM 유튜브 롱폼 1편의 제목 후보 5개, 설명문(첫 2줄에 곡 리스트), 태그 12개를 만들어줘. 오늘 트랙: (여기에 곡 제목·BPM·분위기 붙여넣기). 타깃은 헬스장·스피닝 수업에서 음악을 찾는 사람, 톤은 짧고 에너지 있게." }
+      ],
+      tasks: [
+        "롱폼 1편 — 썸네일·제목 정하고 업로드",
+        "쇼츠 1편 — 30~60초 컷 편집해서 올리기",
+        "Suno 6트랙 생성 (헬스장 2 · 웨이트 2 · 스피닝 2)"
+      ],
+      memoTitle: "📝 오늘의 음악 메모",
+      memoPh: "오늘 트랙 아이디어, Suno에서 잘 나온 프롬프트, 다음 영상 컨셉을 적어 두세요.",
+      music: true
     }
   ];
 
@@ -1364,6 +1441,229 @@
   function roomById(id){
     for (var i = 0; i < ROOMS.length; i++) if (ROOMS[i].id === id) return ROOMS[i];
     return null;
+  }
+
+  /* ================= 🎧 음악·유튜브 — 하루 작업량 / 트랙 리스트 ================= */
+  var MUSIC_GOAL = 6;   // Suno 하루 트랙 수
+
+  function todayKey(){
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function musicState(){
+    if (!state.music || typeof state.music !== "object") state.music = {};
+    var m = state.music;
+    if (m.date !== todayKey()){          // 날짜가 바뀌면 하루 기록을 새로 시작해요
+      m.date = todayKey();
+      m.long = false;
+      m.shorts = false;
+      m.tracks = [];
+    }
+    if (typeof m.long !== "boolean") m.long = false;
+    if (typeof m.shorts !== "boolean") m.shorts = false;
+    if (!Array.isArray(m.tracks)) m.tracks = [];
+    return m;
+  }
+  function musicPlan(room){
+    var plan = (room && room.trackPlan) || [];
+    var m = musicState();
+    return plan.map(function(p){
+      var n = 0;
+      m.tracks.forEach(function(t){ if (t.c === p.id) n++; });
+      return { p: p, got: n, target: Math.max(1, Math.round(p.pct / 100 * MUSIC_GOAL)) };
+    });
+  }
+  function musicGoal(){        // 롱폼 + 쇼츠 + 트랙 6곡 = 8칸
+    var m = musicState();
+    var tracks = Math.min(m.tracks.length, MUSIC_GOAL);
+    var done = (m.long ? 1 : 0) + (m.shorts ? 1 : 0) + tracks;
+    var total = 2 + MUSIC_GOAL;
+    return { done: done, total: total, tracks: tracks, pct: Math.round(done / total * 100) };
+  }
+
+  function musicHTML(room){
+    return '<div class="card" id="music-goal">' +
+        '<div class="card-head"><h3>🎯 하루 작업량 · Daily Goal</h3><span class="count" id="mgCount">0/8</span></div>' +
+        '<div class="bar"><i id="mgBar"></i></div>' +
+        '<div id="mgRows"></div>' +
+        '<p class="mg-note">롱폼 1편 + 쇼츠 1편 + Suno 6트랙이 하루 기본치예요. 날짜가 바뀌면 이 방의 하루 기록은 새로 시작돼요.</p>' +
+      '</div>' +
+      '<div class="card" id="music-mix">' +
+        '<div class="card-head"><h3>🎚️ 하루 트랙 리스트 &amp; 비율</h3><span class="count" id="mixCount">오늘 0곡</span></div>' +
+        '<div id="mixPlan"></div>' +
+        '<p class="mg-note">비율은 하루 6트랙 기준이에요 — 헬스장 40%(2곡) · 웨이트 35%(2곡) · 스피닝 25%(2곡).</p>' +
+      '</div>' +
+      '<div class="card" id="music-log">' +
+        '<div class="card-head"><h3>🎧 오늘 만든 트랙</h3><span class="count" id="logCount">0곡</span></div>' +
+        '<ul class="tasks" id="music-list"></ul>' +
+        '<form class="add" id="music-add" autocomplete="off">' +
+          '<input type="text" maxlength="60" placeholder="트랙 제목 (예: 스쿼트 133 BPM)" aria-label="트랙 제목">' +
+          '<select id="music-cat" aria-label="트랙 종류"></select>' +
+          '<button type="submit">기록</button>' +
+        '</form>' +
+        '<p class="mg-note">체크하면 “완성·업로드까지 끝났다”는 표시가 돼요. 기록·체크는 이 브라우저에만 저장돼요.</p>' +
+      '</div>';
+  }
+
+  function paintMusic(){
+    var rowsEl = byId("mgRows");
+    if (!rowsEl) return;
+    var room = roomById("music");
+    var m = musicState();
+    var g = musicGoal();
+
+    function row(goal, emoji, title, sub, on, num){
+      return '<button class="mg-row' + (on ? " on" : "") + '" type="button" data-mgoal="' + goal + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="mg-box">✓</span>' +
+        '<span class="mg-t"><b>' + emoji + ' ' + title + '</b><span>' + sub + '</span></span>' +
+        '<span class="mg-n">' + num + '</span></button>';
+    }
+    rowsEl.innerHTML =
+      row("long", "🎬", "롱폼 영상 1편", "썸네일·제목 정하고 업로드까지", m.long, (m.long ? 1 : 0) + "/1") +
+      row("shorts", "📱", "쇼츠 1편", "30~60초 컷 편집 · 업로드까지", m.shorts, (m.shorts ? 1 : 0) + "/1") +
+      '<div class="mg-row' + (g.tracks >= MUSIC_GOAL ? " on" : "") + '" style="cursor:default">' +
+        '<span class="mg-box" style="' + (g.tracks >= MUSIC_GOAL ? "" : "color:transparent") + '">✓</span>' +
+        '<span class="mg-t"><b>🎛️ Suno 트랙 6곡 생성</b><span>아래 트랙 리스트에서 + 기록으로 채워요</span></span>' +
+        '<span class="mg-n">' + g.tracks + "/" + MUSIC_GOAL + '</span></div>';
+
+    var cnt = byId("mgCount");
+    if (cnt) cnt.textContent = g.done + "/" + g.total + " · " + g.pct + "%";
+    var bar = byId("mgBar");
+    if (bar) bar.style.width = g.pct + "%";
+
+    var planEl = byId("mixPlan");
+    if (planEl){
+      var items = musicPlan(room);
+      var html = items.map(function(it){
+        var p = it.p;
+        var pctOfTarget = Math.min(100, Math.round(it.got / it.target * 100));
+        return '<div class="trk">' +
+          '<div class="trk-top"><span class="trk-em">' + p.emoji + '</span>' +
+            '<span class="trk-name">' + esc(p.name) + '</span>' +
+            '<span class="trk-pct">' + p.pct + '%</span></div>' +
+          '<p class="trk-sub">' + esc(p.bpm) + ' · ' + esc(p.mood) + '</p>' +
+          '<div class="trk-bar"><i style="width:' + pctOfTarget + '%;background:' + p.color + '"></i></div>' +
+          '<div class="trk-foot"><span class="trk-cnt">목표 ' + it.target + '곡 · 오늘 ' + it.got + '곡</span>' +
+            '<button class="trk-add" type="button" data-madd="' + p.id + '">＋ 기록</button></div>' +
+        '</div>';
+      }).join("");
+
+      // 오늘 실제 비율 (기록이 없으면 목표 비율)
+      var total = m.tracks.length;
+      var segs = items.map(function(it){
+        var w = total ? (it.got / total * 100) : it.p.pct;
+        return '<i style="width:' + w.toFixed(1) + '%;background:' + it.p.color + '"></i>';
+      }).join("");
+      planEl.innerHTML = html +
+        '<div class="mixbar">' + segs + '</div>' +
+        '<div class="ratio-legend" style="margin-top:7px">' +
+          items.map(function(it){
+            return '<span><i class="dot" style="background:' + it.p.color + '"></i>' + esc(it.p.tag) + ' <b style="color:#6E5741">' + (total ? Math.round(it.got / total * 100) + "%" : "목표 " + it.p.pct + "%") + '</b></span>';
+          }).join("") +
+        '</div>';
+    }
+
+    var list = byId("music-list");
+    if (list){
+      if (!m.tracks.length){
+        list.innerHTML = '<li class="empty">아직 기록한 트랙이 없어요. <b>위에서 ＋ 기록</b>을 누르거나 아래에 제목을 넣어 보세요.</li>';
+      } else {
+        list.innerHTML = m.tracks.map(function(t){
+          var p = (room.trackPlan || []).filter(function(x){ return x.id === t.c; })[0] || { tag: "트랙" };
+          return '<li class="task' + (t.done ? " done" : "") + '" data-tid="' + t.id + '">' +
+            '<button class="check" type="button" aria-pressed="' + (t.done ? "true" : "false") + '" aria-label="' +
+              (t.done ? "완성 취소" : "완성 표시") + '">✓</button>' +
+            '<span class="txt">' + esc(t.title) + '</span>' +
+            '<span class="tl-tag">' + esc(p.tag) + '</span>' +
+            '<button class="del" type="button" aria-label="삭제">×</button></li>';
+        }).join("");
+      }
+    }
+
+    var lc = byId("logCount");
+    if (lc){
+      var finished = m.tracks.filter(function(t){ return t.done; }).length;
+      lc.textContent = m.tracks.length + "곡" + (m.tracks.length ? " · 완성 " + finished : "");
+    }
+    var mc = byId("mixCount");
+    if (mc) mc.textContent = "오늘 " + m.tracks.length + "곡";
+  }
+
+  function addMusicTrack(cat, title){
+    var m = musicState();
+    var room = roomById("music");
+    var p = (room.trackPlan || []).filter(function(x){ return x.id === cat; })[0];
+    if (!p) p = room.trackPlan[0];
+    var n = m.tracks.filter(function(t){ return t.c === p.id; }).length + 1;
+    m.tracks.push({ id: uid(), c: p.id, title: title || (p.tag + " 트랙 " + n), done: false });
+    save();
+    paintMusic();
+  }
+
+  function initMusic(){
+    var view = byId("view-music");
+    if (!view) return;
+    var room = roomById("music");
+    var sel = byId("music-cat");
+    if (sel){
+      sel.innerHTML = (room.trackPlan || []).map(function(p){
+        return '<option value="' + p.id + '">' + p.emoji + " " + esc(p.tag) + '</option>';
+      }).join("");
+    }
+
+    view.addEventListener("click", function(e){
+      var goal = e.target.closest ? e.target.closest("[data-mgoal]") : null;
+      if (goal){
+        var m = musicState();
+        var k = goal.getAttribute("data-mgoal");
+        m[k] = !m[k];
+        save();
+        paintMusic();
+        if (m[k]) toast("완료! 잘하고 있어요 ✨");
+        return;
+      }
+      var add = e.target.closest ? e.target.closest("[data-madd]") : null;
+      if (add){
+        addMusicTrack(add.getAttribute("data-madd"), null);
+        toast("트랙을 기록했어요 🎧");
+        return;
+      }
+      var li = e.target.closest ? e.target.closest(".task[data-tid]") : null;
+      if (li){
+        var m2 = musicState();
+        var id = li.getAttribute("data-tid");
+        var idx = -1;
+        for (var i = 0; i < m2.tracks.length; i++) if (m2.tracks[i].id === id) idx = i;
+        if (idx < 0) return;
+        if (e.target.closest(".del")){
+          m2.tracks.splice(idx, 1);
+          save();
+          paintMusic();
+          toast("트랙 기록을 지웠어요");
+          return;
+        }
+        if (e.target.closest(".check")){
+          m2.tracks[idx].done = !m2.tracks[idx].done;
+          save();
+          paintMusic();
+          if (m2.tracks[idx].done) toast("트랙 완성 🎉");
+        }
+      }
+    });
+
+    var form = byId("music-add");
+    if (form) form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var input = form.querySelector("input");
+      var value = (input.value || "").trim();
+      if (!value){ input.focus(); return; }
+      addMusicTrack(sel ? sel.value : null, value.slice(0, 60));
+      input.value = "";
+      toast("트랙을 기록했어요 🎧");
+      input.focus();
+    });
+
+    paintMusic();
   }
 
   // seed tasks once per room (an emptied list stays empty)
@@ -1849,6 +2149,8 @@
 
       (room.members ? membersHTML(room) : '') +
 
+      (room.music ? musicHTML(room) : '') +
+
       '<div class="card">' +
         '<div class="card-head"><h3>✅ 할 일</h3><span class="count" id="count-' + room.id + '">0/0</span></div>' +
         '<div class="bar"><i id="bar-' + room.id + '"></i></div>' +
@@ -1875,6 +2177,7 @@
   }
 
   byId("rooms").innerHTML = ROOMS.map(roomHTML).join("");
+  initMusic();
 
   if (!storageOK) {
     var warn = document.createElement("p");
@@ -2468,7 +2771,8 @@
     penguin: { src: "./sprites/penguin.webp", aspect: 0.726, h: 46 },
     rabbit:  { src: "./sprites/rabbit.webp",  aspect: 0.613, h: 52 },
     cat:     { src: "./sprites/cat.webp",     aspect: 0.763, h: 46 },
-    koala:   { src: "./sprites/koala.webp",   aspect: 0.944, h: 44 }
+    koala:   { src: "./sprites/koala.webp",   aspect: 0.944, h: 44 },
+    redpanda:{ src: "./sprites/redpanda.webp", aspect: 0.748, h: 46 }
   };
 
   var SPRITE_IMG = {};
@@ -2495,7 +2799,9 @@
     { kind: "cat", room: "members", name: "고양이 트레이너",
       say: { working: "회원님 루틴 짜는 중", resting: "초록 빈백에서 스트레칭", playing: "호각 불며 달리기" } },
     { kind: "koala", room: "conor", name: "코알라",
-      say: { working: "영상 대본 받아 적는 중", resting: "의자에 기대어 노곤노곤", playing: "영상 같이 보자!" } }
+      say: { working: "영상 대본 받아 적는 중", resting: "의자에 기대어 노곤노곤", playing: "영상 같이 보자!" } },
+    { kind: "redpanda", room: "music", name: "렛서팬더 DJ",
+      say: { working: "Suno에서 트랙 뽑는 중", resting: "헤드폰 끼고 음악 들으며 쉬는 중", playing: "비트에 맞춰 흔들흔들 🎧" } }
   ];
 
   /* ============ 좌석: 방마다 제자리 ============ */
@@ -2508,7 +2814,8 @@
       penguin: { x: 68.4, y: 70.4, face: 1,  pose: "desk"  },
       rabbit:  { x: 31.2, y: 66.6, face: 1,  pose: "sofa"  },
       cat:     { x: 48.2, y: 55.0, face: 1,  pose: "desk"  },
-      koala:   { x: 27.4, y: 33.6, face: 1,  pose: "desk"  }
+      koala:   { x: 27.4, y: 33.6, face: 1,  pose: "desk"  },
+      redpanda:{ x: 57.6, y: 79.4, face: -1, pose: "stand" }
     },
     resting: {
       rabbit:  { x: 26.2, y: 68.4, face: 1,  pose: "sofa"  },
@@ -2517,7 +2824,8 @@
       fox:     { x: 33.5, y: 86.4, face: 1,  pose: "bag2"  },
       shiba:   { x: 21.2, y: 45.8, face: 1,  pose: "mat"   },
       penguin: { x: 76.1, y: 35.8, face: -1, pose: "stool" },
-      koala:   { x: 49.4, y: 27.2, face: 1,  pose: "chair" }
+      koala:   { x: 49.4, y: 27.2, face: 1,  pose: "chair" },
+      redpanda:{ x: 57.6, y: 79.4, face: 1,  pose: "stand" }
     }
   };
 
