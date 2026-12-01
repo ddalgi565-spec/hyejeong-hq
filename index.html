@@ -156,14 +156,18 @@
   }
   .cta.ghost:active{background:#FBF4E9}
   .cta.notion{
-    height:46px;margin-top:8px;font-size:13.5px;font-weight:800;
-    color:#6B4B24;border:1.6px solid #E4CCA3;
+    height:48px;margin-top:8px;font-size:13.5px;font-weight:800;
+    color:#6B4B24;border:1.6px solid #DDBD8C;
     background:
       radial-gradient(120% 150% at 100% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 58%),
-      linear-gradient(135deg,#FFFDF6 0%,#FBF1DC 55%,#F4E4C8 100%);
-    box-shadow:0 12px 22px -18px rgba(123,80,40,.9), inset 0 1px 0 rgba(255,255,255,.9);
+      linear-gradient(135deg,#FDF2DC 0%,#F8E6C6 55%,#F0D8AE 100%);
+    box-shadow:0 12px 22px -16px rgba(140,95,40,.85), inset 0 1px 0 rgba(255,255,255,.9);
   }
   .cta.notion:active{background:#F7EAD6}
+  .cta.notion .badge-mini{
+    font-size:10px;font-weight:800;letter-spacing:-.2px;padding:3px 7px;border-radius:999px;
+    color:#8A5E22;background:rgba(255,255,255,.75);border:1px solid #E0C79B;
+  }
 
   /* ---------- status pills ---------- */
   .statusbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 12px}
@@ -769,7 +773,7 @@
         <h1>7개 방이 대기 중이에요</h1>
         <p class="lede">방 배지를 누르면 그 방으로 들어가요. 방마다 할 일과 진행률이 따로 쌓여요.</p>
         <a class="cta" href="https://claude.ai" target="_blank" rel="noopener">🤖 클로드 바로 열기 <span class="arrow">↗</span></a>
-        <a class="cta notion" href="https://app.notion.com/p/428bd5935c7a81c2b335f6b2b39c4ea0" target="_blank" rel="noopener">📓 노션 비서실 바로 열기 <span class="arrow">↗</span></a>
+        <a class="cta notion" href="https://app.notion.com/p/428bd5935c7a81c2b335f6b2b39c4ea0" target="_blank" rel="noopener">📓 노션 비서실 바로 열기 <span class="badge-mini">비공개</span> <span class="arrow">↗</span></a>
         <a class="cta ghost" href="https://www.canva.com" target="_blank" rel="noopener">🎨 캔바(Canva) 바로 열기 <span class="arrow">↗</span></a>
         <a class="cta ghost" href="https://gemini.google.com" target="_blank" rel="noopener">✨ 제미나이(Gemini) 바로 열기 <span class="arrow">↗</span></a>
       </div>
