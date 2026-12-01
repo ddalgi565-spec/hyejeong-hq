@@ -155,6 +155,15 @@
     box-shadow:none;
   }
   .cta.ghost:active{background:#FBF4E9}
+  .cta.notion{
+    height:46px;margin-top:8px;font-size:13.5px;font-weight:800;
+    color:#6B4B24;border:1.6px solid #E4CCA3;
+    background:
+      radial-gradient(120% 150% at 100% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 58%),
+      linear-gradient(135deg,#FFFDF6 0%,#FBF1DC 55%,#F4E4C8 100%);
+    box-shadow:0 12px 22px -18px rgba(123,80,40,.9), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .cta.notion:active{background:#F7EAD6}
 
   /* ---------- status pills ---------- */
   .statusbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 12px}
@@ -321,6 +330,19 @@
     min-height:42px;font-size:12.5px;font-weight:700;
     background:var(--soft);border:1px solid var(--line);color:#6E5741;
   }
+  .linkbtn.feat{
+    justify-content:space-between;min-height:58px;padding:12px 14px;text-align:left;gap:10px;
+    color:#5A422A;border:1.6px solid #E4CCA3;
+    background:
+      radial-gradient(120% 150% at 100% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 58%),
+      linear-gradient(135deg,#FFFDF6 0%,#FBF1DC 55%,#F4E4C8 100%);
+    box-shadow:0 12px 22px -18px rgba(123,80,40,.9), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .linkbtn.feat:active{filter:brightness(.99)}
+  .linkbtn.feat .lb-main{display:block;min-width:0}
+  .linkbtn.feat .lb-main b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.35px;color:#3B2E22;line-height:1.35}
+  .linkbtn.feat .lb-desc{display:block;margin-top:3px;font-size:10.5px;font-weight:700;letter-spacing:-.2px;color:#9A7C55;line-height:1.4}
+  .linkbtn.feat .arrow{margin-left:auto;font-size:15px;color:#A87F45;flex:0 0 auto}
   .launch-note{margin:10px 0 0;font-size:11px;line-height:1.55;color:#A28C77;text-align:center}
 
   /* progress */
@@ -747,6 +769,7 @@
         <h1>7개 방이 대기 중이에요</h1>
         <p class="lede">방 배지를 누르면 그 방으로 들어가요. 방마다 할 일과 진행률이 따로 쌓여요.</p>
         <a class="cta" href="https://claude.ai" target="_blank" rel="noopener">🤖 클로드 바로 열기 <span class="arrow">↗</span></a>
+        <a class="cta notion" href="https://app.notion.com/p/428bd5935c7a81c2b335f6b2b39c4ea0" target="_blank" rel="noopener">📓 노션 비서실 바로 열기 <span class="arrow">↗</span></a>
         <a class="cta ghost" href="https://www.canva.com" target="_blank" rel="noopener">🎨 캔바(Canva) 바로 열기 <span class="arrow">↗</span></a>
         <a class="cta ghost" href="https://gemini.google.com" target="_blank" rel="noopener">✨ 제미나이(Gemini) 바로 열기 <span class="arrow">↗</span></a>
       </div>
@@ -1108,8 +1131,9 @@
     {
       id: "claude", emoji: "🤖", name: "클로드", sub: "AI · 작업실", tint: "#ECE6F4",
       kind: "AI DESK",
-      desc: "클로드와 캔바를 바로 열고, 프롬프트는 한 번에 복사해서 시작하는 작업실이에요.",
+      desc: "클로드·캔바와 노션 비공개 비서실을 바로 열고, 프롬프트는 한 번에 복사해서 시작하는 작업실이에요.",
       launches: [
+        { label: "📓 노션 비서실 (비공개)", desc: "혜정님 노션 계정으로 로그인해야 열려요 · 새 탭", url: "https://app.notion.com/p/428bd5935c7a81c2b335f6b2b39c4ea0", feat: true },
         { label: "🤖 클로드(claude.ai) 바로 열기", url: "https://claude.ai", primary: true },
         { label: "✨ 제미나이(Gemini) 바로 열기", url: "https://gemini.google.com", primary: false },
         { label: "🎨 캔바(Canva) 바로 열기", url: "https://www.canva.com", primary: false }
@@ -1187,6 +1211,7 @@
       kind: "TRAINER",
       desc: "트레이너로 일하는 방. 회원님별 체중·운동 비율·PT 진행상황을 카드로 관리하고, 오늘 세션과 상담 메모를 한곳에 모아요.",
       launches: [
+        { label: "📓 노션 PT 회원관리 열기 (비공개)", desc: "회원 기록은 노션에만 있어요 · 혜정님 노션 계정으로 열려요", url: "https://app.notion.com/p/PT-428bd5935c7a817f8618e41145c1d954", feat: true },
         { label: "🤖 클로드 열기", url: "https://claude.ai", primary: true }
       ],
       prompts: [
@@ -1683,6 +1708,12 @@
   /* ================= room markup ================= */
   function roomHTML(room){
     var launches = (room.launches || []).map(function(l){
+      if (l.feat) {
+        return '<a class="linkbtn feat" href="' + l.url + '" target="_blank" rel="noopener">' +
+          '<span class="lb-main"><b>' + l.label + '</b>' +
+          (l.desc ? '<span class="lb-desc">' + esc(l.desc) + '</span>' : '') + '</span>' +
+          '<span class="arrow">↗</span></a>';
+      }
       return '<a class="linkbtn ' + (l.primary ? "primary" : "ghost") + '" href="' + l.url +
         '" target="_blank" rel="noopener">' + l.label + '<span class="arrow">↗</span></a>';
     }).join("");
