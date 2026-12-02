@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7B5028">
 <meta name="color-scheme" content="light">
-<meta name="description" content="혜정의 비서실 본부 — 8개 방에서 클로드·제미나이·캔바로 할 일을 바로 시작하고, 방마다 진행률을 체크하는 미니 홈.">
+<meta name="description" content="혜정의 비서실 본부 — 피클 완료 현황판과 8개 방에서 클로드·제미나이·캔바로 할 일을 바로 시작하고, 방마다 진행률을 체크하는 미니 홈.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -294,6 +294,40 @@
     font-size:11px;line-height:1.55;color:#8A7360;word-break:keep-all;
   }
 
+  /* ---------- 📊 피클 완료 현황판 ---------- */
+  .hq-lead{margin:-1px 0 10px;font-size:11.5px;line-height:1.6;color:#8B7663;letter-spacing:-.2px;word-break:keep-all}
+  .hq-lead b{color:var(--brown);font-weight:800}
+  .hq-g{display:flex;gap:9px;padding:11px 0;border-bottom:1px dashed #EDE3D4}
+  .hq-g:last-child{border-bottom:0;padding-bottom:2px}
+  .hq-em{
+    flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:14px;
+    border:1px solid rgba(123,80,40,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .hq-body{flex:1;min-width:0}
+  .hq-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .hq-top b{font-size:12.5px;font-weight:800;color:#3B2E22;letter-spacing:-.3px}
+  .hq-metric{
+    margin-left:auto;font-size:9.6px;font-weight:900;color:#7B5028;background:#F6EDE0;
+    border-radius:999px;padding:2px 7px;letter-spacing:-.2px;white-space:nowrap;
+  }
+  .hq-list{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}
+  .hq-list li{
+    position:relative;padding-left:14px;font-size:11px;line-height:1.5;color:#6E5741;
+    letter-spacing:-.2px;word-break:keep-all;
+  }
+  .hq-list li::before{content:"✓";position:absolute;left:0;top:0;font-size:10px;font-weight:900;color:#C0913F}
+  .hq-list a{color:#6E5741;text-decoration:none;border-bottom:1px solid #E7D3B2}
+  .hq-go{
+    margin-top:5px;padding:0;border:0;background:none;font:inherit;
+    font-size:10.5px;font-weight:800;color:#A2803F;letter-spacing:-.2px;cursor:pointer;
+  }
+  .hq-go:active{color:var(--brown)}
+  .hq-foot{
+    margin:11px 0 0;padding-top:10px;border-top:1px dashed #EDE3D4;
+    font-size:10px;line-height:1.6;color:#A28C77;letter-spacing:-.2px;word-break:keep-all;
+  }
+  .hq-foot b{color:#8A7360;font-weight:800}
+
   /* ---------- room view ---------- */
   .room-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
   .back{
@@ -370,6 +404,11 @@
     letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere;
   }
   .task.done .txt{color:#A6927D;text-decoration:line-through;text-decoration-color:#CBB69C;text-decoration-thickness:1.5px}
+  .pk-tag{
+    flex:0 0 auto;font-size:8.8px;font-weight:900;letter-spacing:-.1px;padding:2px 5px;border-radius:99px;
+    background:#F6EBD9;color:#A2803F;border:1px solid #EFDFC6;white-space:nowrap;
+  }
+  .task.done .pk-tag{background:#F8F2E6;color:#B49B76;border-color:#EFE5D2}
   .del{
     flex:0 0 auto;width:28px;height:28px;padding:0;
     border:0;border-radius:9px;background:transparent;color:#C6B29A;
@@ -626,6 +665,55 @@
     .add#music-add select{flex:1 1 auto}
   }
 
+  /* 데일리 플레이리스트 */
+  .pl-hero{
+    display:flex;align-items:center;gap:10px;margin-top:2px;padding:12px 13px;border-radius:16px;
+    background:radial-gradient(130% 140% at 100% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 60%),linear-gradient(140deg,#2A2620 0%,#37312A 55%,#454036 100%);
+    border:1px solid #3C362E;box-shadow:0 14px 26px -22px rgba(30,24,16,.9), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .pl-hero-l{flex:1;min-width:0;display:grid;gap:2px}
+  .pl-k{font-size:8.8px;font-weight:900;letter-spacing:1.1px;color:#C7A46A}
+  .pl-hero-l b{font-size:14px;font-weight:800;letter-spacing:-.4px;color:#FBF4E6;line-height:1.35;word-break:keep-all}
+  .pl-sub{font-size:9.8px;font-weight:700;letter-spacing:-.2px;color:#A99C88;line-height:1.45;word-break:keep-all}
+  .wave{flex:0 0 auto;display:flex;align-items:flex-end;gap:2px;height:30px;padding-bottom:1px}
+  .wave i{
+    display:block;width:2.5px;border-radius:99px;
+    background:linear-gradient(180deg,#E4D3A8,#B9915A);opacity:.9;
+    animation:waveBeat 1.9s ease-in-out infinite;transform-origin:bottom;
+  }
+  @keyframes waveBeat{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+  .pl-bar{height:7px;border-radius:99px;background:#F0E7D9;overflow:hidden;margin:12px 1px 2px}
+  .pl-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#9CC47B,#5F8F4C);transition:width .3s ease}
+  #music-daily .mg-note b{color:#7B5028;font-weight:800}
+
+  .theme-row{
+    display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;cursor:pointer;
+    border:1px solid var(--line);border-radius:14px;padding:9px 11px;margin-top:7px;
+    background:linear-gradient(180deg,#FFFDF9,#FFFBF4);transition:background .15s,border-color .15s;
+  }
+  .theme-row.on{background:linear-gradient(180deg,#F6F9F1,#EFF5E7);border-color:#CBE0B4;box-shadow:inset 0 0 0 1px rgba(127,168,106,.18)}
+  .th-em{flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;border:1px solid rgba(123,80,40,.07)}
+  .th-b{flex:1;min-width:0;display:grid;gap:1px}
+  .th-b b{font-size:12px;font-weight:800;color:#3B2E22;letter-spacing:-.3px}
+  .th-b span{font-size:9.8px;font-weight:700;color:#A28C77;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .th-now{flex:0 0 auto;font-size:9px;font-weight:900;color:#4C7A3E;background:#EAF3DF;border:1px solid #D3E5C1;border-radius:99px;padding:2px 7px;letter-spacing:-.1px}
+  .th-pick{flex:0 0 auto;font-size:9px;font-weight:800;color:#B7A38D;letter-spacing:-.1px}
+  .pl-rule{margin-top:11px;padding:10px 12px;border-radius:13px;background:#FBF6ED;border:1px dashed #EADCC8}
+  .pl-rule p{margin:0;font-size:10.3px;line-height:1.6;color:#8A7360;letter-spacing:-.2px;word-break:keep-all}
+  .pl-rule p + p{margin-top:5px}
+  .pl-rule b{color:#7B5028;font-weight:900;margin-right:4px}
+
+  .upls{list-style:none;margin:0;padding:0}
+  .upl{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px dashed #EDE3D4}
+  .upl:last-child{border-bottom:0}
+  .upl-d{flex:0 0 auto;width:38px;font-size:9.8px;font-weight:900;color:#8A7360;letter-spacing:-.1px;font-variant-numeric:tabular-nums}
+  .upl-b{flex:1;min-width:0;display:grid;gap:3px}
+  .upl-t{font-size:12px;font-weight:800;color:#403225;letter-spacing:-.25px;line-height:1.4;word-break:keep-all}
+  .upl-t a{color:#403225;text-decoration:none}
+  .upl-t a:active{color:var(--brown)}
+  .upl-m{display:flex;align-items:center;gap:5px}
+  .upl-k{font-size:9px;font-weight:800;color:#A28C77;letter-spacing:-.1px}
+
   .approw{
     display:flex;align-items:center;gap:10px;padding:11px 0;
     border-bottom:1px dashed #EDE3D4;text-decoration:none;
@@ -846,7 +934,7 @@
       <div class="statusbar">
         <span class="spill" id="modeChip">🎭 쉴 때</span>
         <button class="spill toggle" type="button" id="motion" aria-pressed="true">✨ 움직임 ON</button>
-        <span class="spill live"><i class="dot"></i>8개 방 가동</span>
+        <button class="spill toggle" type="button" id="pickleChip" aria-label="피클 완료 현황판으로 이동">📊 피클 완료 18</button>
       </div>
 
       <div class="card">
@@ -875,6 +963,13 @@
         <button class="pin" type="button" data-target="conor" style="--l:14%;--t:14%;--d:3.6s" aria-label="Conor Harris 방으로 들어가기">🎬 Conor Harris</button>
       </div>
       <p class="maphint">🖐️ 방 배지를 누르면 그 방으로 · 캐릭터를 누르면 근황을 알려줘요</p>
+
+      <div class="card" id="pickle-board">
+        <div class="card-head"><h3>📊 피클 완료 현황판</h3><span class="count" id="hqCount">6개 영역</span></div>
+        <p class="hq-lead" id="hqLead">—</p>
+        <div id="hqGroups"></div>
+        <p class="hq-foot" id="hqFoot">공개 페이지라 <b>이름 · 연락처 · 주소</b> 같은 개인정보는 넣지 않았어요. 체크와 메모는 이 브라우저에만 저장돼요.</p>
+      </div>
 
       <div class="card" id="progress-card">
         <div class="card-head"><h3>📊 방별 진행률</h3><span class="count" id="sumCount">0/0</span></div>
@@ -1397,31 +1492,35 @@
       memoPh: "따라 해 본 느낌, 다음에 볼 영상, 타임스탬프를 적어 두세요."
     },
     {
-      id: "music", emoji: "🎧", name: "음악·유튜브", sub: "SET & BPM · 하루 트랙", tint: "#E7F1DA",
+      id: "music", emoji: "🎧", name: "음악·유튜브", sub: "SET & BPM · 데일리 플레이리스트", tint: "#E7F1DA",
       kind: "SET & BPM",
-      desc: "SET & BPM 채널의 하루를 관리하는 방이에요. 롱폼 1편 + 쇼츠 1편 + Suno 6트랙을 기본치로 잡고, 오늘 만든 트랙을 비율(헬스장 40% · 웨이트 35% · 스피닝 25%)에 맞춰 채워요.",
+      desc: "매일 플레이리스트 1편을 만드는 방이에요. 5가지 테마를 번갈아 30~40분 논스톱으로 묶고, 제작 전엔 늘 상위노출 채널을 먼저 서치해요. 썸네일은 Paperlogy 9Black 다크 럭셔리, 영상엔 작은 미니 파형만.",
       launches: [
         { label: "▶️ SET & BPM 유튜브 (@setandbpm)", desc: "채널·업로드 확인 · 새 탭에서 열려요", url: "https://www.youtube.com/@setandbpm", feat: true },
         { label: "🎛️ Suno 스튜디오 열기", url: "https://suno.com", primary: true }
       ],
-      trackPlan: [
-        { id: "gym",  emoji: "🎵", name: "헬스장 신나는 배경음악", pct: 40, bpm: "128~130 BPM", mood: "멜로딕 바운스", color: "#8FBF6A", tag: "헬스장" },
-        { id: "wgt",  emoji: "🔥", name: "묵직한 웨이트 EDM",     pct: 35, bpm: "130~135 BPM", mood: "빅룸 · 테크하우스 · 하드스타일", color: "#D98A5B", tag: "웨이트" },
-        { id: "spin", emoji: "🚴‍♀️", name: "스피닝 스프린트",      pct: 25, bpm: "148~152 BPM", mood: "+13% 피치 에너지", color: "#6E9BD1", tag: "스피닝" }
+      themes: [
+        { id: "gym",  emoji: "🏋️‍♀️", tag: "헬스장", name: "헬스장 신나는 배경음악", bpm: "128~132 BPM", mood: "멜로딕 클럽 바운스 · 모쉬/아스터 감성", hook: "매번 다른 테마(하체·상체·유산소·러닝·야간) · 35~40분 논스톱", color: "#8FBF6A", tint: "#EDF5E2" },
+        { id: "wgt",  emoji: "🔥", tag: "웨이트", name: "묵직한 웨이트 EDM", bpm: "132~135 BPM", mood: "빅룸 · 테크하우스 · 하드트랜스", hook: "니프라·투모로우랜드 메인스테이지 감성 · 30~40분", color: "#D98A5B", tint: "#FBE9DF" },
+        { id: "hard", emoji: "⚡", tag: "하드 EDM", name: "하드 EDM 데이", bpm: "150 BPM", mood: "하드스타일 리버스 베이스 · 하이퍼테크노", hook: "고중량 PR·매운맛 전용 · 30~40분 논스톱", color: "#B05C8E", tint: "#F7E6F0" },
+        { id: "kpop", emoji: "🎤", tag: "K-Pop 무드", name: "K-Pop 클럽 리믹스 무드", bpm: "128~140 BPM", mood: "아이돌·댄스 훅 감성 오리지널 (저작권 0%)", hook: "대중성·클릭률 공략 · 보컬 찹 훅 + 묵직한 드롭", color: "#6E9BD1", tint: "#E6F0FA" },
+        { id: "spin", emoji: "🚴‍♀️", tag: "스피닝", name: "스피닝 스프린트", bpm: "140~155 BPM", mood: "+13% 피치 에너지 · Hands Up/Hypertechno", hook: "긴 믹스 1번 ↔ 5~6분 단곡 여러 개 1번 교대 (135 스타트 → 155 피크)", color: "#C0A265", tint: "#F7EFDF" }
       ],
       prompts: [
-        { title: "🎵 헬스장 트랙 — Suno 스타일 프롬프트", prev: "melodic bounce · 128 BPM · 헬스장 배경음악", text: "melodic bounce, gym workout background music, 128 bpm, uplifting plucked lead, punchy four-on-the-floor kick, warm rolling bass, bright major chords, no vocals, clean wide mix, loopable, energetic but never aggressive, steady energy for a 4-minute set" },
-        { title: "🔥 웨이트 트랙 — Suno 스타일 프롬프트", prev: "big room / tech house / hardstyle · 133 BPM", text: "heavy weightlifting EDM, big room tech house, 133 bpm, dark driving bassline, hardstyle-tinged lead, industrial percussion hits, wordless male shout hook, huge drop, no vocals, crisp loud master, powerful and heavy" },
-        { title: "🚴‍♀️ 스피닝 스프린트 — Suno 스타일 프롬프트", prev: "150 BPM · +13% 피치 에너지 · 스프린트 구간", text: "spinning sprint track, 150 bpm, high-energy hard dance, pitched-up +13% energy, driving kick, rave stabs, euphoric festival lead, relentless 8-bar build then full sprint drop, no vocals, wide stereo, max energy" },
-        { title: "롱폼 제목·설명 만들기", prev: "오늘 만든 트랙으로 유튜브 제목·설명·태그를 뽑아줘.", text: "SET & BPM 유튜브 롱폼 1편의 제목 후보 5개, 설명문(첫 2줄에 곡 리스트), 태그 12개를 만들어줘. 오늘 트랙: (여기에 곡 제목·BPM·분위기 붙여넣기). 타깃은 헬스장·스피닝 수업에서 음악을 찾는 사람, 톤은 짧고 에너지 있게." }
+        { title: "🏋️ 헬스장 클럽 바운스 (128~132 BPM)", prev: "melodic club bounce · 130 BPM · 35분 논스톱용", text: "melodic club bounce, 130 bpm, gym workout background music, uplifting plucked anthem lead, punchy four-on-the-floor kick, warm rolling bass, wordless vocal chops, bright major chords, no vocals, clean wide mix, loopable, steady energy for a 5-minute track" },
+        { title: "🔥 묵직한 웨이트 (132~135 BPM)", prev: "big room / tech house · 133 BPM · 하드트랜스 감성", text: "heavy weightlifting EDM, big room tech house, 133 bpm, dark driving bassline, hard trance-tinged lead, industrial percussion hits, wordless male shout hook, huge mainstage drop, no vocals, crisp loud master, powerful and heavy" },
+        { title: "⚡ 하드 EDM 데이 (150 BPM)", prev: "hardstyle 리버스 베이스 · 하이퍼테크노 · 150 BPM", text: "hardstyle reverse bass, 150 bpm, hard trance, hypertechno, distorted punchy kick, euphoric festival lead, rave stabs, relentless energy, big room drop, no vocals, loud aggressive master" },
+        { title: "🎤 K-Pop 클럽 리믹스 무드 (오리지널)", prev: "아이돌·댄스 훅 감성 · 132 BPM · 저작권 0%", text: "original K-pop club remix mood, 132 bpm, idol dance hook energy, catchy wordless topline, plucked synth hook, punchy kick, big club drop, bright and addictive, no existing melody, no vocals, clean radio-ready mix" },
+        { title: "🚴‍♀️ 스피닝 스프린트 (+13% 피치)", prev: "150 BPM · Hands Up · 스프린트 구간", text: "spinning sprint track, 150 bpm, high-energy hands up hard dance, pitched-up +13% energy, anthemic chorus, driving kick, rave stabs, euphoric festival lead, relentless 8-bar build then full sprint drop, no vocals, wide stereo, max energy" },
+        { title: "플레이리스트 제목·설명 만들기", prev: "오늘 테마 곡으로 제목·설명·태그를 뽑아줘.", text: "SET & BPM 유튜브 데일리 플레이리스트 1편의 제목 후보 5개(짧고 강렬하게), 설명문(첫 2줄에 곡 리스트), 태그 12개를 만들어줘. 오늘 테마: (여기에 테마·BPM·분위기). 타깃은 헬스장·스피닝 수업에서 음악을 찾는 사람, 톤은 짧고 에너지 있게." }
       ],
       tasks: [
-        "롱폼 1편 — 썸네일·제목 정하고 업로드",
-        "쇼츠 1편 — 30~60초 컷 편집해서 올리기",
-        "Suno 6트랙 생성 (헬스장 2 · 웨이트 2 · 스피닝 2)"
+        "🔎 상위노출 채널 제목·썸네일 서치·분석",
+        "🎧 오늘 테마로 플레이리스트 1편 (30~40분 논스톱) 제작·업로드",
+        "🖼️ 썸네일 — Paperlogy 9Black · 실사 배경 · 짧은 제목"
       ],
       memoTitle: "📝 오늘의 음악 메모",
-      memoPh: "오늘 트랙 아이디어, Suno에서 잘 나온 프롬프트, 다음 영상 컨셉을 적어 두세요.",
+      memoPh: "오늘 테마, 잘 나온 Suno 프롬프트, 다음 영상 컨셉을 적어 두세요.",
       music: true
     }
   ];
@@ -1460,211 +1559,214 @@
     return null;
   }
 
-  /* ================= 🎧 음악·유튜브 — 하루 작업량 / 트랙 리스트 ================= */
-  var MUSIC_GOAL = 6;   // Suno 하루 트랙 수
+  /* ================= 🎧 음악·유튜브 — 데일리 플레이리스트 ================= */
+  var PL_ROWS = [
+    { k: "research", em: "🔎", t: "상위노출 서치 · 분석", s: "경쟁 채널 제목·썸네일을 먼저 확인" },
+    { k: "mix",      em: "🎛️", t: "30~40분 논스톱 1편", s: "곡 10~12개 · 크로스페이드 · 음량 균일화" },
+    { k: "thumb",    em: "🖼️", t: "썸네일 · 제목", s: "Paperlogy 9Black · 실사 배경 · 짧은 제목" },
+    { k: "upload",   em: "⬆️", t: "업로드 + 설명·태그", s: "설명 첫 2줄에 곡 리스트 · 쇼츠 연계" }
+  ];
+  var UPLOAD_SEED = [
+    { d: "2026-12-01", theme: "gym",  kind: "롱폼", title: "하체 펌핑 EDM 124→132 BPM · 35분 논스톱", url: "https://youtu.be/z-r5gTzL98E" },
+    { d: "2026-12-01", theme: "spin", kind: "롱폼", title: "스피닝 스프린트 152 BPM 풀버전", url: "https://youtu.be/oAzpOmXrbY0" },
+    { d: "2026-12-01", theme: "gym",  kind: "쇼츠", title: "쇼츠 · Paperlogy 9Black · 미니 파형", url: "https://www.youtube.com/shorts/ocGMErYR2rQ" }
+  ];
 
   function todayKey(){
     var d = new Date();
     return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   }
+  function keyDate(k){
+    var p = String(k || todayKey()).split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function dayGap(a, b){
+    return Math.round((keyDate(b).getTime() - keyDate(a).getTime()) / 86400000);
+  }
+  function themeList(){
+    var r = roomById("music");
+    return (r && r.themes) || [];
+  }
+  function themeById(id){
+    var l = themeList();
+    for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+    return null;
+  }
+  // 로테이션: 2026-12-01 헬스장(①)부터 5가지 테마를 순서대로
+  function themeForDate(k){
+    var l = themeList();
+    if (!l.length) return "";
+    var n = ((dayGap("2026-12-01", k) % l.length) + l.length) % l.length;
+    return l[n].id;
+  }
+
   function musicState(){
     if (!state.music || typeof state.music !== "object") state.music = {};
     var m = state.music;
-    if (m.date !== todayKey()){          // 날짜가 바뀌면 하루 기록을 새로 시작해요
+    if (m.date !== todayKey()){          // 날짜가 바뀌면 오늘 체크는 새로 시작해요 (업로드 기록은 남아요)
       m.date = todayKey();
-      m.long = false;
-      m.shorts = false;
-      m.tracks = [];
+      m.pl = null;
+      m.theme = null;
     }
-    if (typeof m.long !== "boolean") m.long = false;
-    if (typeof m.shorts !== "boolean") m.shorts = false;
-    if (!Array.isArray(m.tracks)) m.tracks = [];
+    if (!m.pl || typeof m.pl !== "object") m.pl = {};
+    PL_ROWS.forEach(function(r){ if (typeof m.pl[r.k] !== "boolean") m.pl[r.k] = false; });
+    if (!themeById(m.theme)) m.theme = themeForDate(m.date);
+    if (!Array.isArray(m.uploads)){
+      m.uploads = UPLOAD_SEED.map(function(u){
+        return { id: uid(), d: u.d, theme: u.theme, kind: u.kind, title: u.title, url: u.url };
+      });
+    }
     return m;
   }
-  function musicPlan(room){
-    var plan = (room && room.trackPlan) || [];
+
+  function plDone(){
     var m = musicState();
-    return plan.map(function(p){
-      var n = 0;
-      m.tracks.forEach(function(t){ if (t.c === p.id) n++; });
-      return { p: p, got: n, target: Math.max(1, Math.round(p.pct / 100 * MUSIC_GOAL)) };
-    });
+    var done = PL_ROWS.filter(function(r){ return m.pl[r.k]; }).length;
+    return { done: done, total: PL_ROWS.length, pct: Math.round(done / PL_ROWS.length * 100) };
   }
-  function musicGoal(){        // 롱폼 + 쇼츠 + 트랙 6곡 = 8칸
-    var m = musicState();
-    var tracks = Math.min(m.tracks.length, MUSIC_GOAL);
-    var done = (m.long ? 1 : 0) + (m.shorts ? 1 : 0) + tracks;
-    var total = 2 + MUSIC_GOAL;
-    return { done: done, total: total, tracks: tracks, pct: Math.round(done / total * 100) };
+
+  function waveHTML(){
+    var hs = [7, 13, 18, 10, 22, 15, 26, 19, 11, 24, 16, 28, 13, 21, 9, 25, 17, 23, 12, 19, 8, 14, 20, 11];
+    return '<div class="wave" aria-hidden="true">' + hs.map(function(h, i){
+      return '<i style="height:' + h + 'px;animation-delay:' + (i * 0.06).toFixed(2) + 's"></i>';
+    }).join("") + '</div>';
   }
 
   function musicHTML(room){
-    return '<div class="card" id="music-goal">' +
-        '<div class="card-head"><h3>🎯 하루 작업량 · Daily Goal</h3><span class="count" id="mgCount">0/8</span></div>' +
-        '<div class="bar"><i id="mgBar"></i></div>' +
-        '<div id="mgRows"></div>' +
-        '<p class="mg-note">롱폼 1편 + 쇼츠 1편 + Suno 6트랙이 하루 기본치예요. 날짜가 바뀌면 이 방의 하루 기록은 새로 시작돼요.</p>' +
+    return '<div class="card" id="music-daily">' +
+        '<div class="card-head"><h3>📅 데일리 플레이리스트</h3><span class="count" id="plCount">0/4</span></div>' +
+        '<div class="pl-hero">' +
+          '<div class="pl-hero-l"><span class="pl-k" id="plDate">TODAY</span>' +
+            '<b id="plThemeName">—</b><span class="pl-sub" id="plThemeSub">—</span></div>' +
+          waveHTML() +
+        '</div>' +
+        '<div class="pl-bar"><i id="plBar"></i></div>' +
+        '<div id="plRows"></div>' +
+        '<p class="mg-note">하루 목표는 <b>플레이리스트 1편</b>이에요. 체크는 이 브라우저에만 저장돼요.</p>' +
       '</div>' +
-      '<div class="card" id="music-mix">' +
-        '<div class="card-head"><h3>🎚️ 하루 트랙 리스트 &amp; 비율</h3><span class="count" id="mixCount">오늘 0곡</span></div>' +
-        '<div id="mixPlan"></div>' +
-        '<p class="mg-note">비율은 하루 6트랙 기준이에요 — 헬스장 40%(2곡) · 웨이트 35%(2곡) · 스피닝 25%(2곡).</p>' +
+      '<div class="card" id="music-themes">' +
+        '<div class="card-head"><h3>🎚️ 5가지 테마 로테이션</h3><span class="count">매일 1편</span></div>' +
+        '<div id="themeList"></div>' +
+        '<div class="pl-rule">' +
+          '<p><b>BPM</b> 124 이하로 길게 빠지는 구성 금지 — 128 → 130 → 132 → 140+ 로 유지·상승, 전환은 15~20초 브레이크다운만.</p>' +
+          '<p><b>레퍼런스</b> 헬스·웨이트·하드는 모쉬 · DJ 아스터 · 니프라 · 투모로우랜드 / 스피닝은 원곡 20곡 DNA만.</p>' +
+        '</div>' +
       '</div>' +
       '<div class="card" id="music-log">' +
-        '<div class="card-head"><h3>🎧 오늘 만든 트랙</h3><span class="count" id="logCount">0곡</span></div>' +
-        '<ul class="tasks" id="music-list"></ul>' +
+        '<div class="card-head"><h3>🗂️ 업로드 기록</h3><span class="count" id="logCount">0편</span></div>' +
+        '<ul class="upls" id="music-list"></ul>' +
         '<form class="add" id="music-add" autocomplete="off">' +
-          '<input type="text" maxlength="60" placeholder="트랙 제목 (예: 스쿼트 133 BPM)" aria-label="트랙 제목">' +
-          '<select id="music-cat" aria-label="트랙 종류"></select>' +
+          '<input type="text" maxlength="70" placeholder="오늘 올린 영상 제목" aria-label="업로드 제목">' +
           '<button type="submit">기록</button>' +
         '</form>' +
-        '<p class="mg-note">체크하면 “완성·업로드까지 끝났다”는 표시가 돼요. 기록·체크는 이 브라우저에만 저장돼요.</p>' +
+        '<p class="mg-note">기록하면 오늘 ‘업로드’ 체크가 함께 켜져요.</p>' +
       '</div>';
   }
 
   function paintMusic(){
-    var rowsEl = byId("mgRows");
+    var rowsEl = byId("plRows");
     if (!rowsEl) return;
-    var room = roomById("music");
     var m = musicState();
-    var g = musicGoal();
+    var th = themeById(m.theme) || { emoji: "🎧", name: "오늘의 테마", bpm: "", mood: "" };
+    var d = keyDate(m.date);
+    var dn = ["일", "월", "화", "수", "목", "금", "토"];
 
-    function row(goal, emoji, title, sub, on, num){
-      return '<button class="mg-row' + (on ? " on" : "") + '" type="button" data-mgoal="' + goal + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+    var dateEl = byId("plDate");
+    if (dateEl) dateEl.textContent = "TODAY · " + (d.getMonth() + 1) + "/" + ("0" + d.getDate()).slice(-2) + " (" + dn[d.getDay()] + ")";
+    var nm = byId("plThemeName"), sb = byId("plThemeSub");
+    if (nm) nm.textContent = th.emoji + " " + th.name;
+    if (sb) sb.textContent = (m.theme === "spin" ? "긴 믹스 1번 ↔ 5~6분 단곡 여러 개 1번 교대" : (th.bpm + " · " + th.mood));
+
+    rowsEl.innerHTML = PL_ROWS.map(function(r){
+      var on = !!m.pl[r.k];
+      var sub = r.s;
+      if (r.k === "mix" && m.theme === "spin") sub = "긴 믹스 1편 또는 5~6분 단곡 여러 개";
+      if (r.k === "mix" && m.theme === "kpop") sub = "아이돌·댄스 훅 감성 오리지널 · 곡 10~12개";
+      return '<button class="mg-row' + (on ? " on" : "") + '" type="button" data-pl="' + r.k + '" aria-pressed="' + (on ? "true" : "false") + '">' +
         '<span class="mg-box">✓</span>' +
-        '<span class="mg-t"><b>' + emoji + ' ' + title + '</b><span>' + sub + '</span></span>' +
-        '<span class="mg-n">' + num + '</span></button>';
-    }
-    rowsEl.innerHTML =
-      row("long", "🎬", "롱폼 영상 1편", "썸네일·제목 정하고 업로드까지", m.long, (m.long ? 1 : 0) + "/1") +
-      row("shorts", "📱", "쇼츠 1편", "30~60초 컷 편집 · 업로드까지", m.shorts, (m.shorts ? 1 : 0) + "/1") +
-      '<div class="mg-row' + (g.tracks >= MUSIC_GOAL ? " on" : "") + '" style="cursor:default">' +
-        '<span class="mg-box" style="' + (g.tracks >= MUSIC_GOAL ? "" : "color:transparent") + '">✓</span>' +
-        '<span class="mg-t"><b>🎛️ Suno 트랙 6곡 생성</b><span>아래 트랙 리스트에서 + 기록으로 채워요</span></span>' +
-        '<span class="mg-n">' + g.tracks + "/" + MUSIC_GOAL + '</span></div>';
+        '<span class="mg-t"><b>' + r.em + " " + r.t + '</b><span>' + sub + '</span></span>' +
+        '<span class="mg-n">' + (on ? "완료" : "·") + '</span></button>';
+    }).join("");
 
-    var cnt = byId("mgCount");
-    if (cnt) cnt.textContent = g.done + "/" + g.total + " · " + g.pct + "%";
-    var bar = byId("mgBar");
+    var g = plDone();
+    var cnt = byId("plCount");
+    if (cnt) cnt.textContent = g.done + "/" + g.total;
+    var bar = byId("plBar");
     if (bar) bar.style.width = g.pct + "%";
 
-    var planEl = byId("mixPlan");
-    if (planEl){
-      var items = musicPlan(room);
-      var html = items.map(function(it){
-        var p = it.p;
-        var pctOfTarget = Math.min(100, Math.round(it.got / it.target * 100));
-        return '<div class="trk">' +
-          '<div class="trk-top"><span class="trk-em">' + p.emoji + '</span>' +
-            '<span class="trk-name">' + esc(p.name) + '</span>' +
-            '<span class="trk-pct">' + p.pct + '%</span></div>' +
-          '<p class="trk-sub">' + esc(p.bpm) + ' · ' + esc(p.mood) + '</p>' +
-          '<div class="trk-bar"><i style="width:' + pctOfTarget + '%;background:' + p.color + '"></i></div>' +
-          '<div class="trk-foot"><span class="trk-cnt">목표 ' + it.target + '곡 · 오늘 ' + it.got + '곡</span>' +
-            '<button class="trk-add" type="button" data-madd="' + p.id + '">＋ 기록</button></div>' +
-        '</div>';
+    var tl = byId("themeList");
+    if (tl){
+      tl.innerHTML = themeList().map(function(t){
+        var on = t.id === m.theme;
+        return '<button class="theme-row' + (on ? " on" : "") + '" type="button" data-theme="' + t.id + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+          '<span class="th-em" style="background:' + t.tint + '">' + t.emoji + '</span>' +
+          '<span class="th-b"><b>' + esc(t.name) + '</b><span>' + esc(t.bpm) + ' · ' + esc(t.mood) + '</span></span>' +
+          (on ? '<span class="th-now">오늘</span>' : '<span class="th-pick">선택</span>') +
+        '</button>';
       }).join("");
-
-      // 오늘 실제 비율 (기록이 없으면 목표 비율)
-      var total = m.tracks.length;
-      var segs = items.map(function(it){
-        var w = total ? (it.got / total * 100) : it.p.pct;
-        return '<i style="width:' + w.toFixed(1) + '%;background:' + it.p.color + '"></i>';
-      }).join("");
-      planEl.innerHTML = html +
-        '<div class="mixbar">' + segs + '</div>' +
-        '<div class="ratio-legend" style="margin-top:7px">' +
-          items.map(function(it){
-            return '<span><i class="dot" style="background:' + it.p.color + '"></i>' + esc(it.p.tag) + ' <b style="color:#6E5741">' + (total ? Math.round(it.got / total * 100) + "%" : "목표 " + it.p.pct + "%") + '</b></span>';
-          }).join("") +
-        '</div>';
     }
 
     var list = byId("music-list");
     if (list){
-      if (!m.tracks.length){
-        list.innerHTML = '<li class="empty">아직 기록한 트랙이 없어요. <b>위에서 ＋ 기록</b>을 누르거나 아래에 제목을 넣어 보세요.</li>';
+      var ups = m.uploads.slice().sort(function(a, b){
+        if (a.d === b.d) return 0;
+        return a.d < b.d ? 1 : -1;
+      });
+      if (!ups.length){
+        list.innerHTML = '<li class="empty">아직 기록이 없어요. <b>아래에 제목을 넣어</b> 첫 업로드를 남겨 보세요.</li>';
       } else {
-        list.innerHTML = m.tracks.map(function(t){
-          var p = (room.trackPlan || []).filter(function(x){ return x.id === t.c; })[0] || { tag: "트랙" };
-          return '<li class="task' + (t.done ? " done" : "") + '" data-tid="' + t.id + '">' +
-            '<button class="check" type="button" aria-pressed="' + (t.done ? "true" : "false") + '" aria-label="' +
-              (t.done ? "완성 취소" : "완성 표시") + '">✓</button>' +
-            '<span class="txt">' + esc(t.title) + '</span>' +
-            '<span class="tl-tag">' + esc(p.tag) + '</span>' +
+        list.innerHTML = ups.map(function(u){
+          var t = themeById(u.theme) || { tag: "기타" };
+          var title = u.url
+            ? '<a href="' + u.url + '" target="_blank" rel="noopener">' + esc(u.title) + ' ↗</a>'
+            : esc(u.title);
+          return '<li class="upl" data-uid="' + u.id + '">' +
+            '<span class="upl-d">' + u.d.slice(5).replace("-", "/") + '</span>' +
+            '<span class="upl-b"><span class="upl-t">' + title + '</span>' +
+              '<span class="upl-m"><span class="tl-tag">' + esc(t.tag) + '</span><span class="upl-k">' + esc(u.kind || "롱폼") + '</span></span></span>' +
             '<button class="del" type="button" aria-label="삭제">×</button></li>';
         }).join("");
       }
     }
-
     var lc = byId("logCount");
-    if (lc){
-      var finished = m.tracks.filter(function(t){ return t.done; }).length;
-      lc.textContent = m.tracks.length + "곡" + (m.tracks.length ? " · 완성 " + finished : "");
-    }
-    var mc = byId("mixCount");
-    if (mc) mc.textContent = "오늘 " + m.tracks.length + "곡";
-  }
-
-  function addMusicTrack(cat, title){
-    var m = musicState();
-    var room = roomById("music");
-    var p = (room.trackPlan || []).filter(function(x){ return x.id === cat; })[0];
-    if (!p) p = room.trackPlan[0];
-    var n = m.tracks.filter(function(t){ return t.c === p.id; }).length + 1;
-    m.tracks.push({ id: uid(), c: p.id, title: title || (p.tag + " 트랙 " + n), done: false });
-    save();
-    paintMusic();
+    if (lc) lc.textContent = m.uploads.length + "편";
   }
 
   function initMusic(){
     var view = byId("view-music");
     if (!view) return;
-    var room = roomById("music");
-    var sel = byId("music-cat");
-    if (sel){
-      sel.innerHTML = (room.trackPlan || []).map(function(p){
-        return '<option value="' + p.id + '">' + p.emoji + " " + esc(p.tag) + '</option>';
-      }).join("");
-    }
 
     view.addEventListener("click", function(e){
-      var goal = e.target.closest ? e.target.closest("[data-mgoal]") : null;
-      if (goal){
+      if (!e.target.closest) return;
+      var row = e.target.closest("[data-pl]");
+      if (row){
         var m = musicState();
-        var k = goal.getAttribute("data-mgoal");
-        m[k] = !m[k];
+        var k = row.getAttribute("data-pl");
+        m.pl[k] = !m.pl[k];
         save();
         paintMusic();
-        if (m[k]) toast("완료! 잘하고 있어요 ✨");
+        if (m.pl[k] && plDone().done === PL_ROWS.length) toast("오늘 플레이리스트 완료 🎉");
+        else if (m.pl[k]) toast("한 칸 채웠어요 ✨");
         return;
       }
-      var add = e.target.closest ? e.target.closest("[data-madd]") : null;
-      if (add){
-        addMusicTrack(add.getAttribute("data-madd"), null);
-        toast("트랙을 기록했어요 🎧");
-        return;
-      }
-      var li = e.target.closest ? e.target.closest(".task[data-tid]") : null;
-      if (li){
+      var th = e.target.closest("[data-theme]");
+      if (th){
         var m2 = musicState();
-        var id = li.getAttribute("data-tid");
-        var idx = -1;
-        for (var i = 0; i < m2.tracks.length; i++) if (m2.tracks[i].id === id) idx = i;
-        if (idx < 0) return;
-        if (e.target.closest(".del")){
-          m2.tracks.splice(idx, 1);
-          save();
-          paintMusic();
-          toast("트랙 기록을 지웠어요");
-          return;
-        }
-        if (e.target.closest(".check")){
-          m2.tracks[idx].done = !m2.tracks[idx].done;
-          save();
-          paintMusic();
-          if (m2.tracks[idx].done) toast("트랙 완성 🎉");
-        }
+        m2.theme = th.getAttribute("data-theme");
+        save();
+        paintMusic();
+        var t = themeById(m2.theme);
+        if (t) toast("오늘 테마 · " + t.name);
+        return;
+      }
+      var li = e.target.closest(".upl[data-uid]");
+      if (li && e.target.closest(".del")){
+        var m3 = musicState();
+        var id = li.getAttribute("data-uid");
+        m3.uploads = m3.uploads.filter(function(u){ return u.id !== id; });
+        save();
+        paintMusic();
+        toast("기록을 지웠어요");
       }
     });
 
@@ -1674,9 +1776,13 @@
       var input = form.querySelector("input");
       var value = (input.value || "").trim();
       if (!value){ input.focus(); return; }
-      addMusicTrack(sel ? sel.value : null, value.slice(0, 60));
+      var m = musicState();
+      m.uploads.push({ id: uid(), d: m.date, theme: m.theme, kind: "롱폼", title: value.slice(0, 70), url: "" });
+      m.pl.upload = true;
+      save();
+      paintMusic();
       input.value = "";
-      toast("트랙을 기록했어요 🎧");
+      toast("업로드 기록했어요 🎧");
       input.focus();
     });
 
@@ -1691,6 +1797,71 @@
       });
     }
   });
+
+  /* ================= 피클이 끝낸 일 — 체크리스트에 1회 반영 ================= */
+  var SEED_VERSION = "2026-12-02.v1";
+  var PICKLE_TASK_SEED = {
+    jiphwi: [
+      { match: ["경륜", "공모전 6"], text: "🏆 무료 공모전 6건 접수 완료 (경륜·경정 4 · 밀양 1 · 단종 1)", done: true },
+      { match: ["설문", "투표"], text: "🎁 공공기관 기프티콘 설문·투표 4건 제출 (남원·인천·충남·제주)", done: true },
+      { match: ["발표일"], text: "🔔 공모전 발표일 알림 등록 (12/09·12/15·12/18·01/07)", done: true },
+      { match: ["감시 루틴", "주간 감시"], text: "👀 주간 공모전·설문 감시 루틴 가동 (매주 화요일)", done: true },
+      { match: ["충전기"], text: "🔌 내일(12/3) 오전 7시 — 충전기 헤드 챙기기 알림 등록", done: true }
+    ],
+    claude: [
+      { match: ["123편", "비공개 정리"], text: "📝 슬로우아카이브 기존 글 123편 비공개 정리", done: true },
+      { match: ["브랜딩"], text: "🎨 블로그 브랜딩 리뉴얼 반영", done: true },
+      { match: ["내돈내산"], text: "🛒 내돈내산 리뷰 3편 발행 (두유·발밭침대·칫솔 살균기)", done: true }
+    ],
+    shopping: [
+      { match: ["리뷰 미션"], text: "🛍️ 네이버페이 포토 리뷰 16건 작성 완료", done: true },
+      { match: ["리뷰 사진"], text: "📸 포토 리뷰 사진 등록 · 구매확정 1건 처리", done: true },
+      { match: ["5,891", "적립"], text: "💰 총 5,891원 적립 (잔액 6,267원)", done: true }
+    ],
+    music: [
+      { match: ["롱폼"], text: "🎬 롱폼 2편 공개 — 하체 펌핑 35분 · 스피닝 152 BPM 풀버전", done: true },
+      { match: ["쇼츠"], text: "📱 쇼츠 1편 공개 — Paperlogy 9Black · 미니 파형", done: true },
+      { match: ["Suno"], text: "🎧 데일리 플레이리스트 1편 제작·업로드 (오늘 테마로)", done: false },
+      { match: ["채널 개설"], text: "📺 채널 개설 완료 — SET & BPM (@setandbpm)", done: true },
+      { match: ["보드 가동"], text: "📅 데일리 플레이리스트 현황판 가동 (5테마 로테이션·규칙 반영)", done: true }
+    ],
+    conor: [
+      { match: ["종아리 과긴장"], text: "🦵 종아리 과긴장 5편 번역 대본 반영", done: true },
+      { match: ["햄스트링"], text: "🏋️ 햄스트링 새 영상(12/02) 번역 대본 반영", done: true },
+      { match: ["자동 업데이트"], text: "⏱️ 새 영상 1시간마다 자동 감시 (번역 대본 자동 반영)", done: true }
+    ]
+  };
+
+  function normTaskText(s){
+    return String(s == null ? "" : s).replace(/[\s\uFE0F]/g, "").toLowerCase();
+  }
+
+  function applyPickleTasks(){
+    if (state.seedVersion === SEED_VERSION) return;
+    Object.keys(PICKLE_TASK_SEED).forEach(function(roomId){
+      var arr = state.tasks[roomId];
+      if (!Array.isArray(arr)) return;
+      PICKLE_TASK_SEED[roomId].forEach(function(item){
+        var idx = -1;
+        for (var i = 0; i < arr.length && idx < 0; i++){
+          var t = normTaskText(arr[i].text);
+          for (var k = 0; k < item.match.length; k++){
+            if (t.indexOf(normTaskText(item.match[k])) >= 0) { idx = i; break; }
+          }
+        }
+        if (idx >= 0) {
+          if (item.text) arr[idx].text = item.text;
+          if (item.done) arr[idx].done = true;
+          arr[idx].by = "pickle";
+        } else {
+          arr.push({ id: uid(), text: item.text, done: !!item.done, by: "pickle" });
+        }
+      });
+    });
+    state.seedVersion = SEED_VERSION;
+    save();
+  }
+  applyPickleTasks();
 
   /* ================= PT members ================= */
   var MEMBER_SEED = [
@@ -2206,6 +2377,104 @@
     if (foot) foot.textContent = "지금은 브라우저 저장이 막혀 있어 체크와 메모가 이 창에만 남아요. 개인정보는 외부로 전송되지 않아요.";
   }
 
+  /* ================= 📊 피클 완료 현황판 ================= */
+  var PICKLE_STATUS = {
+    date: "2026-12-02",
+    dateLabel: "12월 2일 (수)",
+    groups: [
+      {
+        em: "🏆", tint: "#FBF0DC", room: "jiphwi",
+        title: "공모전 · 설문 · 투표", metric: "10건 접수",
+        items: [
+          "무료 공모전 6건 접수 — 경륜·경정 4 · 밀양아리랑 1 · 단종문화제 1",
+          "공공기관 기프티콘 설문·투표 4건 제출 — 남원 · 인천 · 충남 · 제주",
+          "발표일 알림 4개 등록 — 12/09 · 12/15 · 12/18 · 01/07",
+          "매주 화요일 새 공모전·설문 감시 루틴 가동"
+        ]
+      },
+      {
+        em: "🎧", tint: "#EDF5E2", room: "music",
+        title: "음악 · 유튜브 (@setandbpm)", metric: "롱폼 2편",
+        items: [
+          "채널 개설 완료 — SET & BPMㅣ세트앤비피엠",
+          "12/01 롱폼 2편 공개 — 하체 펌핑 35분 · 스피닝 152 BPM 풀버전",
+          "12/01 쇼츠 1편 공개 — Paperlogy 9Black · 미니 파형",
+          "데일리 플레이리스트 현황판 가동 — 오늘(12/02) 0/1편"
+        ]
+      },
+      {
+        em: "📝", tint: "#F1EFE4", room: "claude",
+        title: "블로그 · 클로드 (슬로우아카이브)", metric: "리뷰 3편",
+        items: [
+          "기존 글 123편 비공개 정리 완료",
+          "블로그 브랜딩 리뉴얼",
+          "내돈내산 리뷰 3편 발행 — 두유 · 발받침대 · 칫솔 살균기"
+        ]
+      },
+      {
+        em: "🎬", tint: "#EDE9F5", room: "conor",
+        title: "Conor Harris 번역 대본", metric: "6편 반영",
+        items: [
+          "종아리 과긴장 5편 번역 대본 반영",
+          "햄스트링 새 영상(12/02) 번역 대본 반영",
+          "1시간마다 새 영상 자동 감시 가동"
+        ]
+      },
+      {
+        em: "🛍️", tint: "#FBE9DF", room: "shopping",
+        title: "쇼핑 · 살림 (네이버페이)", metric: "5,891원 적립",
+        items: [
+          "미작성 포토 리뷰 16건 작성",
+          "구매확정 1건 처리",
+          "총 5,891원 적립 — 잔액 6,267원"
+        ]
+      },
+      {
+        em: "⏰", tint: "#F7EAD5", room: "jiphwi",
+        title: "알림 · 일정", metric: "1건 등록",
+        items: [
+          "12/03(목) 오전 7시 — 충전기 헤드 챙기기 알림 등록"
+        ]
+      }
+    ]
+  };
+
+  function statusItemCount(){
+    var n = 0;
+    PICKLE_STATUS.groups.forEach(function(g){ n += g.items.length; });
+    return n;
+  }
+
+  function renderStatus(){
+    var box = byId("hqGroups");
+    if (!box) return;
+    box.innerHTML = PICKLE_STATUS.groups.map(function(g){
+      var r = roomById(g.room);
+      return '<div class="hq-g">' +
+          '<span class="hq-em" style="background:' + g.tint + '">' + g.em + '</span>' +
+          '<div class="hq-body">' +
+            '<div class="hq-top"><b>' + esc(g.title) + '</b><span class="hq-metric">' + esc(g.metric) + '</span></div>' +
+            '<ul class="hq-list">' + g.items.map(function(t){ return '<li>' + t + '</li>'; }).join("") + '</ul>' +
+            (r ? '<button class="hq-go" type="button" data-target="' + r.id + '">' + r.emoji + ' ' + esc(r.name) + ' 방에서 보기 →</button>' : '') +
+          '</div>' +
+        '</div>';
+    }).join("");
+
+    var lead = byId("hqLead"), cnt = byId("hqCount"), chip = byId("pickleChip");
+    if (lead) lead.innerHTML = '<b>' + PICKLE_STATUS.dateLabel + '</b> 기준 · 피클이 대신 처리한 <b>' + statusItemCount() + '개 항목</b>이에요.';
+    if (cnt) cnt.textContent = PICKLE_STATUS.groups.length + "개 영역";
+    if (chip) chip.textContent = "📊 피클 완료 " + statusItemCount();
+  }
+
+  (function(){
+    var chip = byId("pickleChip");
+    if (!chip) return;
+    chip.addEventListener("click", function(){
+      var b = byId("pickle-board");
+      if (b && b.scrollIntoView) b.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  })();
+
   /* ================= progress ================= */
   function roomProgress(roomId){
     var arr = state.tasks[roomId] || [];
@@ -2251,6 +2520,7 @@
           '<button class="check" type="button" aria-pressed="' + (t.done ? "true" : "false") +
           '" aria-label="' + (t.done ? "완료 취소" : "완료 표시") + '">✓</button>' +
           '<span class="txt">' + esc(t.text) + '</span>' +
+          (t.by === "pickle" ? '<span class="pk-tag">피클</span>' : '') +
           '<button class="del" type="button" aria-label="삭제">×</button>' +
         '</li>';
       }).join("");
@@ -4251,6 +4521,7 @@
 
   /* ================= boot ================= */
   paintModes();
+  renderStatus();
   renderSummary();
   route();
   if (state.motion && !lockOpen()) startActors(); else renderOnce();
