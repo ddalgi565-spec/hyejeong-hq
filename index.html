@@ -1617,13 +1617,15 @@
         return { id: uid(), d: u.d, theme: u.theme, kind: u.kind, title: u.title, url: u.url };
       });
     }
-    // 2026-12-02 제목 리뉴얼 — 저장된 기록의 옛 제목을 한 번만 새 제목으로 맞춰요
-    var RENAME_TAG = "2026-12-02-hip";
+    // 2026-12-02 제목 리뉴얼 — 옛 제목은 새 제목으로, 빠진 기록(12/02 웨이트)은 한 번만 더해요
+    var RENAME_TAG = "2026-12-02-hip.v2";
     if (m.rtag !== RENAME_TAG){
-      var RENAMED = {};
-      RENAMED["https://youtu.be/onZbXg5XSpU"] = UPLOAD_SEED[0].title;
-      RENAMED["https://youtu.be/z-r5gTzL98E"] = UPLOAD_SEED[1].title;
-      m.uploads.forEach(function(u){ if (u && RENAMED[u.url]) u.title = RENAMED[u.url]; });
+      [UPLOAD_SEED[0], UPLOAD_SEED[1]].forEach(function(p){
+        var hit = null;
+        m.uploads.forEach(function(u){ if (u && u.url === p.url) hit = u; });
+        if (hit) hit.title = p.title;
+        else m.uploads.push({ id: uid(), d: p.d, theme: p.theme, kind: p.kind, title: p.title, url: p.url });
+      });
       m.rtag = RENAME_TAG;
     }
     return m;
