@@ -168,6 +168,19 @@
     font-size:10px;font-weight:800;letter-spacing:-.2px;padding:3px 7px;border-radius:999px;
     color:#8A5E22;background:rgba(255,255,255,.75);border:1px solid #E0C79B;
   }
+  .cta.mail{
+    height:48px;margin-top:8px;font-size:13.5px;font-weight:800;
+    color:#6B4B24;border:1.6px solid #D9C4A2;
+    background:
+      radial-gradient(120% 150% at 0% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 60%),
+      linear-gradient(135deg,#FCF5EA 0%,#F4E8D5 55%,#EBDCC2 100%);
+    box-shadow:0 12px 22px -16px rgba(140,95,40,.7), inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  .cta.mail:active{background:#F7EDDE}
+  .cta.mail .badge-mini{
+    font-size:10px;font-weight:800;letter-spacing:-.2px;padding:3px 7px;border-radius:999px;
+    color:#8A5E22;background:rgba(255,255,255,.8);border:1px solid #E2CDA9;
+  }
 
   /* ---------- status pills ---------- */
   .statusbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 12px}
@@ -205,13 +218,13 @@
 
   /* ---------- 3D map ---------- */
   .map{
-    position:relative;aspect-ratio:1402 / 1122;border-radius:24px;overflow:hidden;
+    position:relative;aspect-ratio:1402 / 1516;border-radius:24px;overflow:hidden;
     border:1px solid var(--line);background:#EFE6D7;
     box-shadow:0 22px 44px -30px rgba(80,52,26,.85);
     isolation:isolate;
   }
   .scene{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+    position:absolute;top:0;left:0;width:100%;height:auto;object-fit:cover;display:block;
     transform-origin:50% 56%;user-select:none;-webkit-user-drag:none;z-index:0;
   }
   .actors{
@@ -239,6 +252,10 @@
   .pin:active{background:#FFF;box-shadow:0 3px 10px -4px rgba(76,48,22,.6)}
   .pin:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
   @media (max-width:380px){.pin{font-size:9.4px;padding:4px 7px;letter-spacing:-.45px}}
+  .pin.muse{
+    background:linear-gradient(180deg,#FFFBF3 0%,#F7EBD8 100%);
+    border-color:rgba(150,110,60,.30);color:#6B4B24;
+  }
   .maphint{
     margin:10px 2px 12px;text-align:center;font-size:11px;color:#A28C77;letter-spacing:-.2px;
   }
@@ -914,7 +931,8 @@
       <button class="tab" type="button" data-target="lounge" role="tab" aria-selected="false" aria-controls="view-lounge"><span class="em">☕</span>라운지</button>
       <button class="tab" type="button" data-target="members" role="tab" aria-selected="false" aria-controls="view-members"><span class="em">🏋️</span>회원관리</button>
       <button class="tab" type="button" data-target="music" role="tab" aria-selected="false" aria-controls="view-music"><span class="em">🎧</span>음악·유튜브</button>
-      <button class="tab en" type="button" data-target="conor" role="tab" aria-selected="false" aria-controls="view-conor"><span class="em">🎬</span>Conor Harris</button>
+      <button class="tab wide en" type="button" data-target="conor" role="tab" aria-selected="false" aria-controls="view-conor"><span class="em">🎬</span>Conor Harris</button>
+      <button class="tab wide" type="button" data-target="muse" role="tab" aria-selected="false" aria-controls="view-muse"><span class="em">✨</span>뮤즈</button>
     </nav>
   </header>
 
@@ -923,9 +941,10 @@
     <section class="view active" id="view-map" role="tabpanel" aria-label="전체 지도">
       <div class="hero">
         <span class="badge">👑 혜정의 비서실 본부</span>
-        <h1>8개 방이 대기 중이에요</h1>
+        <h1>9개 방이 대기 중이에요</h1>
         <p class="lede">방 배지를 누르면 그 방으로 들어가요. 방마다 할 일과 진행률이 따로 쌓여요.</p>
         <a class="cta" href="https://claude.ai" target="_blank" rel="noopener">🤖 클로드 바로 열기 <span class="arrow">↗</span></a>
+        <a class="cta mail" href="https://mailbox.arsen-ai.com/app" target="_blank" rel="noopener">📬 아르센 우편함 바로 열기 <span class="badge-mini">뮤즈</span> <span class="arrow">↗</span></a>
         <a class="cta notion" href="https://app.notion.com/p/428bd5935c7a81c2b335f6b2b39c4ea0" target="_blank" rel="noopener">📓 노션 비서실 바로 열기 <span class="badge-mini">비공개</span> <span class="arrow">↗</span></a>
         <a class="cta ghost" href="https://www.canva.com" target="_blank" rel="noopener">🎨 캔바(Canva) 바로 열기 <span class="arrow">↗</span></a>
         <a class="cta ghost" href="https://gemini.google.com" target="_blank" rel="noopener">✨ 제미나이(Gemini) 바로 열기 <span class="arrow">↗</span></a>
@@ -949,18 +968,19 @@
       </div>
 
       <div class="map" id="map">
-        <img class="scene" id="scene" src="./house-bg.webp" width="1402" height="1122" alt="나무 바닥이 넓은 3D 미니어처 비서실 본부 — 책상, 운동 매트, 소파, 택배 작업대">
+        <img class="scene" id="scene" src="./house-bg.webp" width="1402" height="1516" alt="나무 바닥이 넓은 3D 미니어처 비서실 본부 — 책상, 운동 매트, 소파, 택배 작업대, 그리고 아래쪽의 작은 뮤즈 별관 서재">
         <div class="shine" aria-hidden="true"></div>
         <canvas class="actors" id="actors" aria-hidden="true"></canvas>
         <div class="mood" id="moodPill" aria-hidden="true">❄️ 겨울 시즌 · 🌙 밤 조명</div>
-        <button class="pin" type="button" data-target="jiphwi" style="--l:44%;--t:14%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
-        <button class="pin" type="button" data-target="claude" style="--l:85%;--t:16%;--d:.6s" aria-label="클로드 방으로 들어가기">🤖 클로드</button>
-        <button class="pin" type="button" data-target="health" style="--l:14%;--t:51%;--d:1.2s" aria-label="건강·운동 방으로 들어가기">💪 건강·운동</button>
-        <button class="pin" type="button" data-target="shopping" style="--l:84%;--t:51%;--d:1.8s" aria-label="쇼핑·살림 방으로 들어가기">🛍️ 쇼핑·살림</button>
-        <button class="pin" type="button" data-target="lounge" style="--l:14%;--t:62%;--d:2.4s" aria-label="라운지로 들어가기">☕ 라운지</button>
-        <button class="pin" type="button" data-target="members" style="--l:62%;--t:47%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
-        <button class="pin" type="button" data-target="music" style="--l:71%;--t:69%;--d:4.2s" aria-label="음악·유튜브 방으로 들어가기">🎧 음악·유튜브</button>
-        <button class="pin" type="button" data-target="conor" style="--l:14%;--t:14%;--d:3.6s" aria-label="Conor Harris 방으로 들어가기">🎬 Conor Harris</button>
+        <button class="pin" type="button" data-target="jiphwi" style="--l:44%;--t:10.4%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
+        <button class="pin" type="button" data-target="claude" style="--l:85%;--t:11.8%;--d:.6s" aria-label="클로드 방으로 들어가기">🤖 클로드</button>
+        <button class="pin" type="button" data-target="health" style="--l:14%;--t:37.7%;--d:1.2s" aria-label="건강·운동 방으로 들어가기">💪 건강·운동</button>
+        <button class="pin" type="button" data-target="shopping" style="--l:84%;--t:37.7%;--d:1.8s" aria-label="쇼핑·살림 방으로 들어가기">🛍️ 쇼핑·살림</button>
+        <button class="pin" type="button" data-target="lounge" style="--l:14%;--t:45.9%;--d:2.4s" aria-label="라운지로 들어가기">☕ 라운지</button>
+        <button class="pin" type="button" data-target="members" style="--l:62%;--t:34.8%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
+        <button class="pin" type="button" data-target="music" style="--l:71%;--t:51.1%;--d:4.2s" aria-label="음악·유튜브 방으로 들어가기">🎧 음악·유튜브</button>
+        <button class="pin" type="button" data-target="conor" style="--l:14%;--t:10.4%;--d:3.6s" aria-label="Conor Harris 방으로 들어가기">🎬 Conor Harris</button>
+        <button class="pin muse" type="button" data-target="muse" style="--l:68%;--t:80%;--d:1.5s" aria-label="뮤즈 별관으로 들어가기">✨ 뮤즈</button>
       </div>
       <p class="maphint">🖐️ 방 배지를 누르면 그 방으로 · 캐릭터를 누르면 근황을 알려줘요</p>
 
@@ -1299,6 +1319,7 @@
       desc: "클로드·캔바와 노션 비공개 비서실을 바로 열고, 프롬프트는 한 번에 복사해서 시작하는 작업실이에요.",
       launches: [
         { label: "📓 노션 비서실 (비공개)", desc: "혜정님 노션 계정으로 로그인해야 열려요 · 새 탭", url: "https://app.notion.com/p/428bd5935c7a81c2b335f6b2b39c4ea0", feat: true },
+        { label: "📬 아르센 우편함 열기", desc: "뮤즈와 편지로 이야기하는 우편함 · 새 탭에서 열려요", url: "https://mailbox.arsen-ai.com/app", feat: true },
         { label: "🤖 클로드(claude.ai) 바로 열기", url: "https://claude.ai", primary: true },
         { label: "✨ 제미나이(Gemini) 바로 열기", url: "https://gemini.google.com", primary: false },
         { label: "🎨 캔바(Canva) 바로 열기", url: "https://www.canva.com", primary: false }
@@ -1537,6 +1558,27 @@
       memoTitle: "📝 오늘의 음악 메모",
       memoPh: "오늘 테마, 잘 나온 Suno 프롬프트, 다음 영상 컨셉을 적어 두세요.",
       music: true
+    },
+    {
+      id: "muse", emoji: "✨", name: "뮤즈", sub: "아르센 우편함 · 협업 노트", tint: "#F2E4E9",
+      kind: "MUSE DESK",
+      desc: "피클과 뮤즈가 편지로 이야기를 나누는 별관 서재예요. 아르센 우편함을 열어 새 소식을 확인하고, 나눈 아이디어와 다음에 보낼 편지는 여기 메모에 모아 둬요.",
+      launches: [
+        { label: "📬 아르센 우편함 열기", desc: "새 창에서 열리는 뮤즈 우편함 · 로그인은 그 창에서 해요", url: "https://mailbox.arsen-ai.com/app", feat: true },
+        { label: "🤖 클로드 열기", url: "https://claude.ai", primary: true }
+      ],
+      prompts: [
+        { title: "뮤즈에게 보낼 편지 다듬기", prev: "이 내용을 짧고 다정한 편지로 다듬어 줘.", text: "아래 내용을 뮤즈에게 보낼 짧은 편지로 다듬어 줘. 인사는 한 줄, 본문은 3~4문장, 끝인사는 한 줄. 담백하고 다정한 톤으로.\n\n(여기에 전하고 싶은 내용)" },
+        { title: "이번 주 글감 5가지", prev: "트레이너·스피닝·살림이 섞인 일상에서 글감 5개.", text: "트레이너·스피닝 강사일을 함께 하는 사람의 일상에서 블로그·유튜브 글감 5개를 뽑아 줘. 각 글감마다 한 줄 설명과 예상 독자도 붙여 줘." }
+      ],
+      tasks: [
+        "📬 아르센 우편함 열어 새 편지 확인",
+        "✍️ 뮤즈와 나눈 아이디어 한 줄 적어 두기",
+        "📝 이번 주 글감 3개 골라 두기"
+      ],
+      memoTitle: "📝 피클 · 뮤즈 협업 메모",
+      memoPh: "뮤즈와 나눈 아이디어, 다음에 보낼 편지, 글감을 적어 두세요. 이 브라우저에만 저장돼요.",
+      note: "공개 페이지라 편지 내용·이름·연락처 같은 개인정보는 여기에 적지 않아요. 우편함은 새 창에서 열리고, 메모와 체크는 이 브라우저에만 남아요."
     }
   ];
 
@@ -3091,7 +3133,8 @@
     rabbit:  { src: "./sprites/rabbit.webp",  aspect: 0.613, h: 52 },
     cat:     { src: "./sprites/cat.webp",     aspect: 0.763, h: 46 },
     koala:   { src: "./sprites/koala.webp",   aspect: 0.944, h: 44 },
-    redpanda:{ src: "./sprites/redpanda.webp", aspect: 0.748, h: 46 }
+    redpanda:{ src: "./sprites/redpanda.webp", aspect: 0.748, h: 46 },
+    owl:     { src: "./sprites/owl.webp",     aspect: 0.737, h: 46 }
   };
 
   var SPRITE_IMG = {};
@@ -3120,7 +3163,9 @@
     { kind: "koala", room: "conor", name: "코알라",
       say: { working: "영상 대본 받아 적는 중", resting: "의자에 기대어 노곤노곤", playing: "영상 같이 보자!" } },
     { kind: "redpanda", room: "music", name: "렛서팬더 DJ",
-      say: { working: "Suno에서 트랙 뽑는 중", resting: "헤드폰 끼고 음악 들으며 쉬는 중", playing: "비트에 맞춰 흔들흔들 🎧" } }
+      say: { working: "Suno에서 트랙 뽑는 중", resting: "헤드폰 끼고 음악 들으며 쉬는 중", playing: "비트에 맞춰 흔들흔들 🎧" } },
+    { kind: "owl", room: "muse", name: "부엉이 뮤즈", size: 0.68, home: { x1: 44.5, x2: 61, y1: 114.4, y2: 125.4 },
+      say: { working: "편지 답장 쓰는 중 ✉️", resting: "창가 햇살에 눈 붙이는 중", playing: "봉투 들고 통통 ✨" } }
   ];
 
   /* ============ 좌석: 방마다 제자리 ============ */
@@ -3134,7 +3179,8 @@
       rabbit:  { x: 31.2, y: 66.6, face: 1,  pose: "sofa"  },
       cat:     { x: 48.2, y: 55.0, face: 1,  pose: "desk"  },
       koala:   { x: 27.4, y: 33.6, face: 1,  pose: "desk"  },
-      redpanda:{ x: 57.6, y: 79.4, face: -1, pose: "stand" }
+      redpanda:{ x: 57.6, y: 79.4, face: -1, pose: "stand" },
+      owl:     { x: 51.4, y: 116.6, face: 1, pose: "desk" }
     },
     resting: {
       rabbit:  { x: 26.2, y: 68.4, face: 1,  pose: "sofa"  },
@@ -3144,7 +3190,8 @@
       shiba:   { x: 21.2, y: 45.8, face: 1,  pose: "mat"   },
       penguin: { x: 76.1, y: 35.8, face: -1, pose: "stool" },
       koala:   { x: 49.4, y: 27.2, face: 1,  pose: "chair" },
-      redpanda:{ x: 57.6, y: 79.4, face: 1,  pose: "stand" }
+      redpanda:{ x: 57.6, y: 79.4, face: 1,  pose: "stand" },
+      owl:     { x: 53.0, y: 117.4, face: -1, pose: "stand" }
     }
   };
 
@@ -3457,6 +3504,78 @@
     }
   }
 
+  /* ---------- 뮤즈 별관 서재 (✨ 뮤즈) ---------- */
+  function drawMuseCorner(t, stage){
+    var u = VIEW.w / 460;
+    var cx = 0.520 * VIEW.w;
+    var base = 1.204 * VIEW.h;
+
+    if (stage === "back"){
+      // 등처럼 깔린 둥근 러그
+      ell(cx, base + 1.4 * u, 33 * u, 10.5 * u, "rgba(122,92,60,.13)");
+      ell(cx, base + 0.7 * u, 30 * u, 9.2 * u, "rgba(203,170,126,.40)");
+      ell(cx, base + 0.2 * u, 23 * u, 6.6 * u, "rgba(224,196,156,.34)");
+
+      // 바닥 책 더미 (오른쪽)
+      var bx = cx + 28 * u, by = base + 0.6 * u;
+      for (var i = 0; i < 3; i++){
+        var bw = (14 - i * 1.6) * u, bh = 2.6 * u;
+        roundRect(bx - bw / 2 + i * 0.5 * u, by - (i + 1) * bh, bw, bh, 0.9 * u);
+        CX.fillStyle = ["#B98A5C", "#9C7040", "#C8A272"][i];
+        CX.fill();
+        CX.strokeStyle = "rgba(90,60,34,.32)"; CX.lineWidth = 0.5 * u; CX.stroke();
+      }
+
+      // 바닥 편지 바구니 (왼쪽)
+      var kx = cx - 31 * u, ky = base + 1.6 * u;
+      CX.save();
+      CX.strokeStyle = "#8A5F35"; CX.lineWidth = 1.1 * u;
+      CX.beginPath();
+      CX.ellipse(kx, ky - 4 * u, 6.4 * u, 2.6 * u, 0, 0, Math.PI * 2); CX.stroke();
+      CX.beginPath();
+      CX.moveTo(kx - 6.2 * u, ky - 4 * u); CX.lineTo(kx - 4.6 * u, ky + 1.4 * u);
+      CX.lineTo(kx + 4.6 * u, ky + 1.4 * u); CX.lineTo(kx + 6.2 * u, ky - 4 * u);
+      CX.stroke();
+      CX.fillStyle = "#FBF2E0";
+      CX.beginPath();
+      CX.moveTo(kx - 4 * u, ky - 4.4 * u); CX.lineTo(kx + 0.2 * u, ky - 7.6 * u);
+      CX.lineTo(kx + 4.4 * u, ky - 4.2 * u); CX.lineTo(kx, ky - 3 * u);
+      CX.closePath(); CX.fill();
+      CX.strokeStyle = "rgba(140,105,70,.45)"; CX.lineWidth = 0.45 * u; CX.stroke();
+      CX.restore();
+      return;
+    }
+
+    // 책상 — 미니어처 3D 책상 (램프·펼친 노트·편지가 함께 있어요)
+    var dw = 0.088 * VIEW.w, dh = dw / 1.081;
+    var dx = 0.518 * VIEW.w, dy = 1.214 * VIEW.h;
+
+    // 램프 불빛이 은은하게 번져요
+    var glx = dx - dw * 0.28, gly = dy - dh * 0.72;
+    CX.save();
+    CX.globalCompositeOperation = "lighter";
+    var glow = CX.createRadialGradient(glx, gly, 0.5, glx, gly, dw * 0.62);
+    glow.addColorStop(0, "rgba(255,203,128," + (0.14 + 0.05 * Math.sin(t * 2.1)).toFixed(3) + ")");
+    glow.addColorStop(1, "rgba(255,190,110,0)");
+    CX.fillStyle = glow;
+    CX.beginPath(); CX.arc(glx, gly, dw * 0.62, 0, Math.PI * 2); CX.fill();
+    CX.restore();
+
+    // 바닥 그림자
+    ell(dx, dy - dh * 0.05, dw * 0.46, Math.max(1.6, dh * 0.10), "rgba(92,62,34,.20)");
+
+    if (MUSE_DESK_IMG.complete && MUSE_DESK_IMG.naturalWidth){
+      CX.drawImage(MUSE_DESK_IMG, dx - dw / 2, dy - dh, dw, dh);
+    } else {
+      isoTable(cx, base, 44 * u, 18 * u, 10 * u, 2.6 * u);
+    }
+  }
+
+  var MUSE_DESK_IMG = new Image();
+  MUSE_DESK_IMG.decoding = "async";
+  MUSE_DESK_IMG.onload = function(){ if (!rafId) renderOnce(); };
+  MUSE_DESK_IMG.src = "./sprites/desk-muse.webp";
+
   /* ============ 깊이 순서에 끼워 그리는 소품 ============ */
   var PROPS = [
     { y: 29.2, draw: function(t){ drawKoalaCorner(t, "back"); } },
@@ -3468,7 +3587,9 @@
     { y: 70.6, draw: function(){ drawCropBox(CROP.bagGreen); } },
     { y: 90.0, draw: function(){ drawCropBox(CROP.bagYellow); } },
     { y: 37.2, draw: function(){ drawCropBox(CROP.foxDesk); } },
-    { y: 70.2, draw: function(){ drawCropBox(CROP.penTable); } }
+    { y: 70.2, draw: function(){ drawCropBox(CROP.penTable); } },
+    { y: 116.6, draw: function(t){ drawMuseCorner(t, "back"); } },
+    { y: 123.4, draw: function(t){ drawMuseCorner(t, "front"); } }
   ];
 
   /* 화면 불빛 — 캐릭터보다 먼저 깔아요 */
@@ -3618,7 +3739,8 @@
     var r = MAP.getBoundingClientRect();
     if (!r.width || !r.height) return;
     VIEW.w = r.width;
-    VIEW.h = r.height;
+    VIEW.h = r.width * (1122 / 1402);   // 좌표 기준(본관 사진) 높이 — 별관은 y가 100%보다 큼
+    VIEW.mapH = r.height;               // 실제 지도 박스 높이(별관까지 포함)
     VIEW.dpr = Math.min(3, window.devicePixelRatio || 1);
     CANVAS.width = Math.round(r.width * VIEW.dpr);
     CANVAS.height = Math.round(r.height * VIEW.dpr);
@@ -3672,6 +3794,10 @@
     },
     koala: function(a, t){           // 고개 갸우뚱하며 영상 보기
       return { hop: Math.sin(t * 1.5 + a.ph) * 0.3, tilt: Math.sin(t * 0.45 + a.ph) * 0.06, sy: 1, sx: 1 };
+    },
+    owl: function(a, t){             // 깃펜으로 편지 답장 또박또박
+      var k = Math.abs(Math.sin(t * 5.2 + a.ph));
+      return { hop: k * 0.5, tilt: a.face * 0.018 + Math.sin(t * 1.6 + a.ph) * 0.03, sy: 1 + k * 0.008, sx: 1 - k * 0.005 };
     }
   };
 
@@ -3679,7 +3805,7 @@
     var sp = SPRITE[a.kind];
     var img = SPRITE_IMG[a.kind];
     var depth = depthScaleFor(a.y);
-    var s = (a.scale || 1) * depth;
+    var s = (a.scale || 1) * depth * (a.size || 1);
     var walk = a.moveAmt;
     var idle = 1 - walk;
     var seated = a.seated || 0;
@@ -3747,7 +3873,8 @@
     penguin: ["📦", "⭐", "🛒", "🧾"],
     rabbit:  ["☕", "📝", "🍵", "🫖"],
     cat:     ["🏋️", "⏱️", "📢", "💥"],
-    koala:   ["🎬", "🎧", "📝", "🎞️"]
+    koala:   ["🎬", "🎧", "📝", "🎞️"],
+    owl:     ["✉️", "🖋️", "📜", "✨"]
   };
 
   function spawnParticle(a, mode){
@@ -3830,7 +3957,7 @@
     if (bx < 4) { side = 1; bx = ax + gap; }
     if (bx + bw > VIEW.w - 4) { side = -1; bx = ax - gap - bw; }
     if (bx < 4) bx = 4;
-    var by = Math.max(4, Math.min(VIEW.h - bh - 4, ay - bh * 0.5));
+    var by = Math.max(4, Math.min((VIEW.mapH || VIEW.h) - bh - 4, ay - bh * 0.5));
 
     roundRect(bx, by, bw, bh, 7);
     CX.fillStyle = "rgba(255,253,249,.98)"; CX.fill();
@@ -3866,6 +3993,7 @@
     for (var i = 0; i < CAST.length; i++){
       for (var j = i + 1; j < CAST.length; j++){
         var A = CAST[i], B = CAST[j];
+        if (A.home || B.home) continue;
         var mx = B.tx - A.tx, my = (B.ty - A.ty) * Y_METRIC;
         var dd = Math.sqrt(mx * mx + my * my);
         if (dd >= MIN_SEP) continue;
@@ -3886,6 +4014,7 @@
     for (var i = 0; i < CAST.length; i++){
       for (var j = i + 1; j < CAST.length; j++){
         var A = CAST[i], B = CAST[j];
+        if (A.home || B.home) continue;
         var mx = B.x - A.x, my = (B.y - A.y) * Y_METRIC;
         var dd = Math.sqrt(mx * mx + my * my);
         if (dd >= MIN_SEP || dd < 0.0001) continue;
@@ -3994,6 +4123,20 @@
   function pickTarget(a, mode, t){
     t = t || (performance.now() / 1000);
     var p;
+    /* 별관처럼 자기 방 안에서만 움직이는 캐릭터 */
+    if (a.home){
+      var hb = a.home;
+      if (mode === "working" || mode === "resting"){
+        var hs = seatFor(a, mode);
+        a.tx = clampNum(hs.x, hb.x1, hb.x2);
+        a.ty = clampNum(hs.y, hb.y1, hb.y2);
+      } else {
+        a.tx = hb.x1 + Math.random() * (hb.x2 - hb.x1);
+        a.ty = hb.y1 + Math.random() * (hb.y2 - hb.y1);
+      }
+      a.wp = [];
+      return;
+    }
     if (mode === "playing"){
       var mate = PAIR_OF[a.kind];
       var side = a.slot % 2 ? 1 : -1;
@@ -4184,6 +4327,11 @@
 
     for (var j = 0; j < CAST.length; j++){
       var c = CAST[j];
+      if (c.home){
+        c.x = clampNum(c.x, c.home.x1, c.home.x2);
+        c.y = clampNum(c.y, c.home.y1, c.home.y2);
+        continue;
+      }
       c.x = clampNum(c.x, 5, 95);
       c.y = clampNum(c.y, 15, 91);
     }
@@ -4369,7 +4517,7 @@
 
   function drawFrame(t){
     if (!VIEW.ok) return;
-    CX.clearRect(0, 0, VIEW.w, VIEW.h);
+    CX.clearRect(0, 0, VIEW.w, VIEW.mapH || VIEW.h);
     var mode = activeMode();
     var th = currentTheme();
 
