@@ -3124,19 +3124,25 @@
     { x: 64.2, y: 21.5, r: 22 },   // 협탁 스탠드
     { x: 7.4,  y: 50.0, r: 34 },   // 왼쪽 플로어 램프
     { x: 43.4, y: 58.2, r: 26 },   // 소파 옆 테이블 램프
-    { x: 64.6, y: 63.0, r: 26 }    // 택배 작업대 램프
+    { x: 64.6, y: 63.0, r: 26 },   // 택배 작업대 램프
+    { x: 49.3, y: 114.1, r: 24 }   // 뮤즈 별관 책상 스탠드
   ];
 
   /* 큰 창문 (house-bg.webp 안에서 직접 잰 좌표) */
   var WINDOW_QUAD = [[18.2, 20.0], [35.4, 7.0], [35.4, 20.6], [18.2, 28.6]];
+  var MUSE_WINDOW_QUAD = [[53.1, 105.4], [59.8, 107.3], [59.8, 114.6], [53.1, 112.1]];
   var STARS = [
     [20.4, 17.6, 0.9], [22.6, 15.0, 0.7], [24.8, 13.6, 1.0], [27.2, 11.8, 0.8],
     [29.4, 10.4, 0.9], [31.6, 9.0, 0.7], [33.4, 8.2, 0.9], [26.0, 16.4, 0.6],
     [30.8, 14.2, 0.7], [33.8, 13.0, 0.6], [21.6, 20.2, 0.6], [28.2, 15.4, 0.8]
   ];
+  var MUSE_STARS = [
+    [54.0, 107.6, 0.7], [55.4, 109.2, 0.6], [56.8, 108.0, 0.8],
+    [58.4, 110.2, 0.7], [54.8, 111.0, 0.6], [57.6, 112.4, 0.7]
+  ];
   var MOTES = [];
-  for (var mi = 0; mi < 16; mi++){
-    MOTES.push({ x: 6 + Math.random() * 88, y: Math.random() * 104, s: 0.6 + Math.random() * 0.8, ph: Math.random() * 6.28 });
+  for (var mi = 0; mi < 22; mi++){
+    MOTES.push({ x: 6 + Math.random() * 88, y: Math.random() * 136, s: 0.6 + Math.random() * 0.8, ph: Math.random() * 6.28 });
   }
 
   /* ---- 3D 클레이·펠트 피규어 스프라이트 (투명 WebP) ---- */
@@ -4367,52 +4373,64 @@
     el.setAttribute("data-band", th.band);
   }
 
-  /* 창밖 풍경 — 큰 창문 안쪽만 칠해요 */
-  function drawWindowSky(t, band){
-    if (!VIEW.ok) return;
+  /* 창밖 풍경 — 큰 창문 & 뮤즈 별관 창문 안쪽을 칠해요 */
+  function paintOneWindow(t, band, quad, stars, moon, sunPos, yTop, yBot, phaseOff){
     var L = LIGHT[band];
+    var fullH = VIEW.mapH || VIEW.h;
     CX.save();
     CX.beginPath();
-    for (var i = 0; i < WINDOW_QUAD.length; i++){
-      var px = WINDOW_QUAD[i][0] / 100 * VIEW.w, py = WINDOW_QUAD[i][1] / 100 * VIEW.h;
+    for (var i = 0; i < quad.length; i++){
+      var px = quad[i][0] / 100 * VIEW.w, py = quad[i][1] / 100 * VIEW.h;
       if (i) CX.lineTo(px, py); else CX.moveTo(px, py);
     }
     CX.closePath();
     CX.clip();
 
-    var g = CX.createLinearGradient(0, VIEW.h * 0.04, 0, VIEW.h * 0.30);
+    var g = CX.createLinearGradient(0, VIEW.h * yTop, 0, VIEW.h * yBot);
     g.addColorStop(0, L.sky1);
     g.addColorStop(1, L.sky2);
     CX.globalAlpha = L.skyA;
     CX.fillStyle = g;
-    CX.fillRect(0, 0, VIEW.w, VIEW.h);
+    CX.fillRect(0, 0, VIEW.w, fullH);
 
     if (band === "night"){
-      for (var s = 0; s < STARS.length; s++){
-        var st = STARS[s];
-        CX.globalAlpha = 0.9 * (0.45 + 0.55 * Math.abs(Math.sin(t * 1.6 + s * 1.7)));
+      for (var s = 0; s < stars.length; s++){
+        var st = stars[s];
+        CX.globalAlpha = 0.9 * (0.45 + 0.55 * Math.abs(Math.sin(t * 1.6 + s * 1.7 + phaseOff)));
         CX.fillStyle = "#FFFFFF";
         CX.beginPath();
         CX.arc(st[0] / 100 * VIEW.w, st[1] / 100 * VIEW.h, st[2], 0, Math.PI * 2);
         CX.fill();
       }
-      var mx = 0.276 * VIEW.w, my = 0.134 * VIEW.h, mr = VIEW.w * 0.024;
+      var mx = moon.x * VIEW.w, my = moon.y * VIEW.h, mr = VIEW.w * moon.r;
       CX.globalAlpha = 0.95;
       CX.fillStyle = "#FFEFC4";
       CX.beginPath(); CX.arc(mx, my, mr, 0, Math.PI * 2); CX.fill();
       CX.fillStyle = L.sky1;
       CX.beginPath(); CX.arc(mx + mr * 0.62, my - mr * 0.3, mr * 0.95, 0, Math.PI * 2); CX.fill();
     } else {
-      var sx = (band === "sunset" ? 0.322 : band === "morning" ? 0.212 : 0.285) * VIEW.w;
-      var sy = (band === "sunset" ? 0.146 : band === "morning" ? 0.208 : 0.112) * VIEW.h;
-      var rg = CX.createRadialGradient(sx, sy, 0, sx, sy, VIEW.w * 0.11);
+      var sp = sunPos[band] || sunPos.day;
+      var sx = sp[0] * VIEW.w, sy = sp[1] * VIEW.h;
+      var rg = CX.createRadialGradient(sx, sy, 0, sx, sy, VIEW.w * sunPos.r);
       rg.addColorStop(0, L.sun);
       rg.addColorStop(1, "rgba(255,240,210,0)");
       CX.globalAlpha = 1;
       CX.fillStyle = rg;
-      CX.fillRect(0, 0, VIEW.w, VIEW.h);
+      CX.fillRect(0, 0, VIEW.w, fullH);
     }
     CX.restore();
+  }
+
+  function drawWindowSky(t, band){
+    if (!VIEW.ok) return;
+    paintOneWindow(t, band, WINDOW_QUAD, STARS,
+      { x: 0.276, y: 0.134, r: 0.024 },
+      { morning: [0.212, 0.208], day: [0.285, 0.112], sunset: [0.322, 0.146], r: 0.11 },
+      0.04, 0.30, 0);
+    paintOneWindow(t, band, MUSE_WINDOW_QUAD, MUSE_STARS,
+      { x: 0.564, y: 0.109 * 10, r: 0.015 },
+      { morning: [0.542, 1.090], day: [0.564, 1.082], sunset: [0.584, 1.104], r: 0.075 },
+      1.04, 1.16, 2.3);
   }
 
   /* 계절 소품 — 캐릭터가 다니지 않는 바닥/테이블 위에만 놓았어요 */
@@ -4476,6 +4494,50 @@
       CX.beginPath(); CX.ellipse(0, -10.4, 0.9, 2.2 * fl, 0, 0, Math.PI * 2); CX.fill();
     }
     CX.restore();
+    // 뮤즈 별관 계절 소품 (오른쪽 앞 모서리)
+    CX.save();
+    CX.translate(0.602 * VIEW.w, 1.218 * VIEW.h);
+    CX.scale(s * 0.68, s * 0.68);
+    if (season === "winter"){
+      CX.fillStyle = "#8C6239";
+      CX.beginPath(); CX.moveTo(-6, 0); CX.lineTo(6, 0); CX.lineTo(4.4, -7); CX.lineTo(-4.4, -7); CX.closePath(); CX.fill();
+      for (var mk = 0; mk < 3; mk++){
+        var mw = 13 - mk * 3.6, mh = 9, moy = -8 - mk * 7;
+        CX.fillStyle = mk % 2 ? "#2F6B4F" : "#265840";
+        CX.beginPath(); CX.moveTo(0, moy - mh); CX.lineTo(mw, moy); CX.lineTo(-mw, moy); CX.closePath(); CX.fill();
+      }
+      CX.fillStyle = "#FFD466";
+      CX.beginPath(); CX.arc(0, -37, 2.1, 0, Math.PI * 2); CX.fill();
+      for (var mb = 0; mb < 4; mb++){
+        CX.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(t * 2.2 + mb + 1.2));
+        CX.fillStyle = mb % 2 ? "#FFD8A0" : "#FF9E7A";
+        CX.beginPath(); CX.arc(-4.2 + mb * 2.8, -11.5 - mb * 3.6, 1.3, 0, Math.PI * 2); CX.fill();
+      }
+    } else if (season === "spring"){
+      CX.fillStyle = "#A9764B";
+      CX.beginPath(); CX.moveTo(-5, 0); CX.lineTo(5, 0); CX.lineTo(3.8, -6.5); CX.lineTo(-3.8, -6.5); CX.closePath(); CX.fill();
+      CX.strokeStyle = "#3E7A55"; CX.lineWidth = 1.2;
+      for (var mf = -1; mf <= 1; mf++){
+        CX.beginPath(); CX.moveTo(0, -6); CX.quadraticCurveTo(mf * 3, -12, mf * 5, -17); CX.stroke();
+        CX.fillStyle = mf === 0 ? "#F7A9C4" : "#FFC9DC";
+        CX.beginPath(); CX.arc(mf * 5, -17.5, 2.4, 0, Math.PI * 2); CX.fill();
+      }
+    } else if (season === "summer"){
+      CX.fillStyle = "rgba(255,255,255,.85)";
+      CX.beginPath(); CX.moveTo(-3, -9); CX.lineTo(3, -9); CX.lineTo(2.2, 0); CX.lineTo(-2.2, 0); CX.closePath(); CX.fill();
+      CX.fillStyle = "#F3B24E";
+      CX.beginPath(); CX.moveTo(-2.4, -4.6); CX.lineTo(2.4, -4.6); CX.lineTo(2, 0); CX.lineTo(-2, 0); CX.closePath(); CX.fill();
+    } else {
+      CX.fillStyle = "#C9A27A";
+      CX.beginPath(); CX.moveTo(-5, 0); CX.lineTo(5, 0); CX.lineTo(4.4, -8); CX.lineTo(-4.4, -8); CX.closePath(); CX.fill();
+      var mfl = 0.7 + 0.3 * Math.sin(t * 6.2 + 1.1);
+      CX.globalAlpha = mfl;
+      CX.fillStyle = "#FFB55C";
+      CX.beginPath(); CX.ellipse(0, -11, 1.8, 4.2 * mfl, 0, 0, Math.PI * 2); CX.fill();
+      CX.fillStyle = "#FFE6A8";
+      CX.beginPath(); CX.ellipse(0, -10.4, 0.9, 2.2 * mfl, 0, 0, Math.PI * 2); CX.fill();
+    }
+    CX.restore();
   }
 
   /* 하루 시간대 색 온도 + 밤에는 램프 불빛 */
@@ -4484,7 +4546,7 @@
     var L = LIGHT[th.band];
     CX.save();
     CX.fillStyle = L.wash;
-    CX.fillRect(0, 0, VIEW.w, VIEW.h);
+    CX.fillRect(0, 0, VIEW.w, VIEW.mapH || VIEW.h);
     CX.restore();
 
     if (L.lamp > 0){
@@ -4522,7 +4584,7 @@
     CX.textBaseline = "middle";
     for (var i = 0; i < MOTES.length; i++){
       var m = MOTES[i];
-      var y = ((m.y + t * st.vy * m.s) % 106 + 106) % 106 - 3;
+      var y = ((m.y + t * st.vy * m.s) % 140 + 140) % 140 - 3;
       var x = m.x + Math.sin(t * 0.55 + m.ph) * st.sway;
       CX.globalAlpha = st.alpha * (0.5 + 0.5 * Math.abs(Math.sin(t * 1.1 + m.ph)));
       CX.fillText(st.ch, x / 100 * VIEW.w, y / 100 * VIEW.h);
