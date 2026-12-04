@@ -968,7 +968,7 @@
       </div>
 
       <div class="map" id="map">
-        <img class="scene" id="scene" src="./house-bg.webp" width="1402" height="1516" alt="나무 바닥이 넓은 3D 미니어처 비서실 본부 — 책상, 운동 매트, 소파, 택배 작업대, 그리고 아래쪽의 작은 뮤즈 별관 서재">
+        <img class="scene" id="scene" src="./house-bg.webp" width="1402" height="1516" alt="나무 바닥이 넓은 3D 미니어처 비서실 본부 — 책상, 운동 매트, 소파, 택배 작업대, 목재 계단으로 이어진 아래쪽의 작은 뮤즈 별관 서재">
         <div class="shine" aria-hidden="true"></div>
         <canvas class="actors" id="actors" aria-hidden="true"></canvas>
         <div class="mood" id="moodPill" aria-hidden="true">❄️ 겨울 시즌 · 🌙 밤 조명</div>
@@ -3033,12 +3033,12 @@
     { x: 51, y: 85 },   // 13 아래쪽 바닥
     { x: 45, y: 85 },   // 14 라운지 러그 (토끼)
     { x: 35, y: 54 },   // 15 소파 위 통로
-    { x: 37.6, y: 89.6 },  // 16 계단 머리 (본관 바닥 끝)
-    { x: 36.4, y: 98.2 },  // 17 계단 위
-    { x: 37.5, y: 104.0 }, // 18 계단 중간
-    { x: 38.6, y: 110.0 }, // 19 계단 아래
-    { x: 39.6, y: 116.0 }, // 20 계단 끝자락
-    { x: 41.6, y: 121.6 }, // 21 별관 데크 왼쪽 앞
+    { x: 33.0, y: 95.6 },  // 16 계단 머리 (본관 데크 끝)
+    { x: 32.6, y: 99.2 },  // 17 계단 첫 칸
+    { x: 34.2, y: 105.4 }, // 18 계단 위
+    { x: 36.0, y: 111.4 }, // 19 계단 중간
+    { x: 37.6, y: 116.4 }, // 20 계단 아래
+    { x: 38.9, y: 120.8 }, // 21 계단 끝자락
     { x: 45.8, y: 123.4 }, // 22 별관 방 안 (책장 앞)
     { x: 51.4, y: 124.6 }, // 23 책상 앞
     { x: 57.6, y: 121.8 }  // 24 방 안 오른쪽
@@ -3058,7 +3058,7 @@
   /* 계단·별관까지 이어지는 걷기 범위 — 본관 / 계단 / 별관 세 구역 */
   function zoneOf(x, y){
     if (y <= 91) return "main";
-    if (y <= 123.0 && x <= 44.6) return "stair";
+    if (y <= 121.6 && x <= 41.2) return "stair";
     if (y >= 116.5) return "annex";
     return "main";
   }
@@ -3635,265 +3635,20 @@
   MUSE_DESK_IMG.src = "./sprites/desk-muse.webp";
 
   /* ============ 본관 ↔ 뮤즈 별관 연결 계단 ============ */
-  var BRIDGE = {
-    xL: 31.6, xR: 39.8,      // 위쪽(본관) 폭
-    driftL: 5.4,             // 내려가며 왼쪽 끝이 오른쪽으로 흐르는 정도
-    driftR: 4.4,             // 오른쪽 끝
-    yTop: 91.2,              // 본관 바닥 끝
-    yLand: 95.2,             // 위쪽 참 끝
-    yBot: 122.4,             // 별관 데크에 닿는 자리
-    steps: 9,
-    rail: 5.6
+  /* 계단은 house-bg.webp 안에 3D 목재 계단으로 직접 그려져 있어요.
+     여기서는 그 계단 위를 걷도록 위·아래 모서리 좌표만 잡아 둡니다. */
+  var STAIR = {
+    bL: [30.24, 97.24], bR: [34.95, 97.77],   // 위(본관 데크) 뒤 모서리
+    fL: [36.80, 119.96], fR: [40.80, 121.03]  // 아래(뮤즈 데크) 앞 모서리
   };
-  BRIDGE.step = (BRIDGE.yBot - BRIDGE.yLand) / BRIDGE.steps;
-
-  var BR_WOOD = {
-    beam:   "#7E491C",
-    beamLo: "#5F330F",
-    post:   "#7A481C",
-    postHi: "#A06636",
-    rail:   "#5E3612",
-    railHi: "#D9A268"
-  };
-
-  function brT(y){ return clampNum((y - BRIDGE.yLand) / (BRIDGE.yBot - BRIDGE.yLand), 0, 1); }
-  function brXL(y){ return BRIDGE.xL + BRIDGE.driftL * brT(y); }
-  function brXR(y){ return BRIDGE.xR + BRIDGE.driftR * brT(y); }
-  function brX(x){ return x / 100 * VIEW.w; }
-  function brY(y){ return y / 100 * VIEW.h; }
-  function brPoly(pts, fill){
-    CX.beginPath();
-    for (var i = 0; i < pts.length; i++){
-      var X = brX(pts[i][0]), Y = brY(pts[i][1]);
-      if (i) CX.lineTo(X, Y); else CX.moveTo(X, Y);
-    }
-    CX.closePath();
-    if (fill){ CX.fillStyle = fill; CX.fill(); }
+  function stEdgeX(y, isRight){
+    var a = isRight ? STAIR.bR : STAIR.bL, b = isRight ? STAIR.fR : STAIR.fL;
+    var t = clampNum((y - a[1]) / (b[1] - a[1]), 0, 1);
+    return a[0] + (b[0] - a[0]) * t;
   }
-
-  /* ---- 계단 뒤 : 크림 바닥 그림자 + 양옆 들보 + 머리 참 ---- */
-  function drawBridgeBack(t){
-    var u = VIEW.w / 460;
-    var y0 = BRIDGE.yLand, y1 = BRIDGE.yBot;
-
-    // 계단 아래로 번지는 부드러운 그림자 — 작은 타원을 이어 붙여요
-    for (var s = 0; s < 7; s++){
-      var ty = y0 + (y1 - y0) * s / 6;
-      var tcx = (brXL(ty) + brXR(ty)) / 2 - 0.5;
-      var hw = (brXR(ty) - brXL(ty)) * 0.60;
-      ell(brX(tcx), brY(ty + 1.9), hw / 100 * VIEW.w, 1.35 / 100 * VIEW.h * 1.6,
-          "rgba(112,74,40,.052)");
-    }
-
-    // 왼쪽 들보 — 계단 옆을 따라 내려가는 나무 빔
-    var lb = [], lb2 = [];
-    for (var i = 0; i <= 8; i++){
-      var y = y0 + (y1 - y0) * i / 8;
-      lb.push([brXL(y) - 0.62, y - 0.15]);
-      lb2.push([brXL(y) - 0.62, y + 0.80]);
-    }
-    for (var j = 8; j >= 0; j--){
-      var yb = y0 + (y1 - y0) * j / 8;
-      lb.push([brXL(yb) - 0.62, yb + 1.30]);
-      lb2.push([brXL(yb) - 0.62, yb + 1.70]);
-    }
-    brPoly(lb, BR_WOOD.beam);
-    brPoly(lb2, BR_WOOD.beamLo);
-
-    // 별관 벽에 드리우는 계단 그늘 — 계단이 벽에 붙어 있는 것처럼
-    var gw = CX.createLinearGradient(brX(brXR(110) - 0.4), 0, brX(brXR(118) + 2.4), 0);
-    gw.addColorStop(0, "rgba(70,40,14,.20)");
-    gw.addColorStop(0.45, "rgba(70,40,14,.09)");
-    gw.addColorStop(1, "rgba(70,40,14,0)");
-    brPoly([[brXR(99) - 0.4, 99], [brXR(120) + 3.0, 114], [brXR(121.6) + 3.0, 122.4], [brXR(120) - 0.4, 122.4]], gw);
-
-    // 오른쪽 들보 (별관 벽 쪽)
-    var rb = [];
-    for (var a = 0; a <= 8; a++){
-      var ya = y0 + (y1 - y0) * a / 8;
-      rb.push([brXR(ya) + 0.60, ya - 0.15]);
-    }
-    for (var b = 8; b >= 0; b--){
-      var yc = y0 + (y1 - y0) * b / 8;
-      rb.push([brXR(yc) + 0.60, yc + 1.25]);
-    }
-    brPoly(rb, BR_WOOD.beamLo);
-
-    // ---- 계단 머리 참 : 본관 바닥 끝에 붙은 나무 플랫폼 ----
-    var headY = 91.9;
-    var gg = CX.createLinearGradient(0, brY(headY), 0, brY(BRIDGE.yLand + 0.3));
-    gg.addColorStop(0, "#9E6132");
-    gg.addColorStop(0.20, "#C68745");
-    gg.addColorStop(0.70, "#B8783C");
-    gg.addColorStop(1, "#CE9150");
-    brPoly([[BRIDGE.xL - 0.5, 94.9], [BRIDGE.xR + 0.4, 91.9],
-            [BRIDGE.xR + 0.4, BRIDGE.yLand + 0.3], [BRIDGE.xL - 0.5, BRIDGE.yLand + 0.3]], gg);
-    // 참 앞면
-    var yFace = BRIDGE.yLand + 0.3;
-    var gf = CX.createLinearGradient(0, brY(yFace), 0, brY(yFace + 1.3));
-    gf.addColorStop(0, "#9B5F2A");
-    gf.addColorStop(1, "#6E3E16");
-    brPoly([[BRIDGE.xL - 0.5, yFace], [BRIDGE.xR + 0.4, yFace],
-            [BRIDGE.xR + 0.4, yFace + 1.3], [BRIDGE.xL - 0.5, yFace + 1.3]], gf);
-    // 바닥과 맞닿는 그늘
-    CX.save();
-    var gs = CX.createLinearGradient(0, brY(headY - 0.3), 0, brY(headY + 1.5));
-    gs.addColorStop(0, "rgba(72,42,16,.38)");
-    gs.addColorStop(1, "rgba(72,42,16,0)");
-    brPoly([[BRIDGE.xL - 0.5, headY - 0.3], [BRIDGE.xR + 0.4, headY - 1.0],
-            [BRIDGE.xR + 0.4, headY + 1.2], [BRIDGE.xL - 0.5, headY + 2.0]], gs);
-    CX.restore();
-    // 나뭇결
-    CX.save();
-    CX.strokeStyle = "rgba(110,68,30,.16)";
-    CX.lineWidth = Math.max(0.4, 0.4 * u);
-    for (var q = 0; q < 3; q++){
-      var qy = 92.55 + q * 0.78;
-      CX.beginPath();
-      CX.moveTo(brX(BRIDGE.xL - 0.1), brY(qy));
-      CX.lineTo(brX(BRIDGE.xR - 0.1), brY(qy - 0.30));
-      CX.stroke();
-    }
-    // 본관 바닥에 닿는 자리의 그늘 — 참이 바닥 밑으로 들어간 것처럼
-    var gsw = CX.createLinearGradient(0, brY(91.4), 0, brY(93.4));
-    gsw.addColorStop(0, "rgba(64,36,12,.34)");
-    gsw.addColorStop(1, "rgba(64,36,12,0)");
-    brPoly([[BRIDGE.xL - 0.5, 91.4], [BRIDGE.xR + 0.4, 91.4],
-            [BRIDGE.xR + 0.4, 93.6], [BRIDGE.xL - 0.5, 94.4]], gsw);
-    CX.restore();
-
-    // 계단 머리 기둥 (뉴엘 포스트)
-    var nx = brXL(BRIDGE.yLand + BRIDGE.step) - 0.95;
-    brPoly([[nx - 0.34, 95.7], [nx + 0.34, 95.7], [nx + 0.34, 89.5], [nx - 0.34, 89.5]], BR_WOOD.post);
-    brPoly([[nx - 0.34, 95.7], [nx - 0.10, 95.7], [nx - 0.10, 89.5], [nx - 0.34, 89.5]], BR_WOOD.postHi);
-    ell(brX(nx), brY(89.3), 0.60 / 100 * VIEW.w * 0.9, 0.55 * u, "#8E5628");
-    ell(brX(nx) - 0.12 * u, brY(89.25), 0.30 * u, 0.30 * u, "rgba(232,188,136,.8)");
-    brPoly([[nx + 0.34, 95.7], [nx + 1.45, 95.5], [nx + 1.0, 89.7], [nx + 0.34, 89.5]], "rgba(90,56,22,.12)");
-  }
-
-  /* ---- 계단 한 칸 : 디딤판 + 썬라이트 + 난간 토막 (한 칸씩 깊이 순서에 끼워요) ---- */
-  function drawBridgeStep(i, t){
-    var u = VIEW.w / 460;
-    var st = BRIDGE.step;
-    var yF = BRIDGE.yLand + (i + 1) * st;
-    var yB = yF - st * 0.60;
-    var eL = 0.42;                                  // 들보 밖으로 살짝 나온 디딤판 끝
-    var xlB = brXL(yB) - eL, xrB = brXR(yB);
-    var xlF = brXL(yF) - eL, xrF = brXR(yF);
-
-    // 썬라이트(앞면)
-    var yR = yF + st * 0.40;
-    var g2 = CX.createLinearGradient(0, brY(yF), 0, brY(yR));
-    g2.addColorStop(0, "#8E5526");
-    g2.addColorStop(0.55, "#7A451C");
-    g2.addColorStop(1, "#5E3410");
-    brPoly([[xlF, yF], [xrF, yF], [brXR(yR) - eL, yR], [brXL(yR) - eL, yR]], g2);
-
-    // 디딤판 윗면 — 뒤는 위 칸 그늘, 앞(코)으로 갈수록 밝아요
-    var g = CX.createLinearGradient(0, brY(yB), 0, brY(yF));
-    g.addColorStop(0, "#7A4A1E");
-    g.addColorStop(0.16, "#A2652F");
-    g.addColorStop(0.62, "#C07D3F");
-    g.addColorStop(1, "#D99B55");
-    brPoly([[xlB, yB], [xrB, yB], [xrF, yF], [xlF, yF]], g);
-    // 칸 사이 이음매 — 계단이 또렷하게 보여요
-    brPoly([[xlB, yB], [xrB, yB], [xrB, yB + 0.22], [xlB, yB + 0.22]], "rgba(66,34,10,.34)");
-
-    // 코 하이라이트
-    brPoly([[xlF, yF - 0.26], [xrF, yF - 0.26], [xrF, yF], [xlF, yF]], "rgba(240,204,158,.5)");
-
-    // 코 밑 그림자 (아래 칸 위로 떨어지는 그늘)
-    var g3 = CX.createLinearGradient(0, brY(yF), 0, brY(yF + 0.7));
-    g3.addColorStop(0, "rgba(58,32,12,.40)");
-    g3.addColorStop(1, "rgba(58,32,12,0)");
-    brPoly([[xlF, yF], [xrF, yF], [xrF, yF + 0.7], [xlF, yF + 0.7]], g3);
-
-    // 왼쪽 끝 단면 — 톱니처럼 보이는 계단 옆면
-    brPoly([[xlB, yB], [xlB + 0.30, yB], [xlF + 0.30, yF], [xlF, yF]], "#7A4519");
-    brPoly([[xlF, yF], [xlF + 0.30, yF], [xlF + 0.30, yF + 0.40], [xlF, yF + 0.40]], "#643408");
-
-    // 나뭇결 — 디딤판마다 아주 옅은 결 한 줄
-    var seamY = yB + (yF - yB) * 0.52;
-    CX.save();
-    CX.strokeStyle = i % 2 ? "rgba(104,60,24,.12)" : "rgba(255,226,182,.14)";
-    CX.lineWidth = Math.max(0.35, 0.3 * u);
-    CX.beginPath();
-    CX.moveTo(brX(xlB + 0.5), brY(seamY));
-    CX.lineTo(brX(xrB - 0.3), brY(seamY - 0.04));
-    CX.stroke();
-    CX.restore();
-
-    // 바깥쪽 모서리에 따뜻한 빛 (창가 빛이 왼쪽에서 들어와요)
-    CX.save();
-    CX.strokeStyle = "rgba(255,231,190,.26)";
-    CX.lineWidth = Math.max(0.5, 0.45 * u);
-    CX.beginPath();
-    CX.moveTo(brX(xlB + 0.16), brY(yB));
-    CX.lineTo(brX(xlF + 0.16), brY(yF));
-    CX.stroke();
-    CX.restore();
-
-    // 벽 쪽은 살짝 그늘
-    var gr = CX.createLinearGradient(brX(xrF - 1.8), 0, brX(xrF), 0);
-    gr.addColorStop(0, "rgba(96,58,24,0)");
-    gr.addColorStop(1, "rgba(96,58,24,.14)");
-    brPoly([[xrF - 1.8, yB], [xrF, yB], [xrF, yF], [xrF - 1.8, yF]], gr);
-
-    // ---- 난간 (왼쪽) ----
-    var px0 = brXL(yF) - 0.95, px1 = brXL(yF + st) - 0.95;
-    var ry0 = yF - BRIDGE.rail, ry1 = yF + st - BRIDGE.rail;
-    if (i % 2 === 0){
-      brPoly([[px0 - 0.44, yF + 0.15], [px0 + 0.44, yF + 0.15],
-              [px1 + 0.44, ry1 + 0.30], [px1 - 0.44, ry1 + 0.30]], BR_WOOD.post);
-      brPoly([[px0 - 0.44, yF + 0.15], [px0 - 0.16, yF + 0.15],
-              [px1 - 0.16, ry1 + 0.30], [px1 - 0.44, ry1 + 0.30]], BR_WOOD.postHi);
-    }
-    CX.save();
-    CX.lineCap = "round";
-    CX.strokeStyle = BR_WOOD.rail;
-    CX.lineWidth = Math.max(1.0, 1.05 * u);
-    CX.beginPath();
-    CX.moveTo(brX(px0), brY(ry0 + 0.26));
-    CX.lineTo(brX(px1), brY(ry1 + 0.26));
-    CX.stroke();
-    CX.strokeStyle = BR_WOOD.railHi;
-    CX.lineWidth = Math.max(0.55, 0.58 * u);
-    CX.beginPath();
-    CX.moveTo(brX(px0), brY(ry0));
-    CX.lineTo(brX(px1), brY(ry1));
-    CX.stroke();
-    CX.restore();
-
-    // 밤·노을에는 난간에 작은 전구가 켜져요
-    var band = currentTheme().band;
-    if (band === "night" || band === "sunset"){
-      var on = band === "night" ? 1 : 0.4;
-      for (var k = 0; k < 2; k++){
-        var f = (k + 0.5) / 2;
-        var lx = brX(px0 + (px1 - px0) * f);
-        var ly = brY(ry0 + (ry1 - ry0) * f - 0.05);
-        CX.save();
-        CX.globalCompositeOperation = "lighter";
-        var rg = CX.createRadialGradient(lx, ly, 0, lx, ly, 5.0 * u);
-        rg.addColorStop(0, "rgba(255,205,132," + (0.42 * on).toFixed(3) + ")");
-        rg.addColorStop(1, "rgba(255,180,90,0)");
-        CX.fillStyle = rg;
-        CX.beginPath(); CX.arc(lx, ly, 5.0 * u, 0, Math.PI * 2); CX.fill();
-        CX.fillStyle = "rgba(255,236,190," + (0.85 * on).toFixed(3) + ")";
-        CX.beginPath(); CX.arc(lx, ly, 1.05 * u, 0, Math.PI * 2); CX.fill();
-        CX.restore();
-      }
-    }
-  }
-
-  /* ---- 계단 끝 : 데크에 닿는 자리의 그늘 ---- */
-  function drawBridgeFoot(t){
-    for (var s = 0; s < 3; s++){
-      ell(brX(brXL(BRIDGE.yBot) + 2.2 + s * 0.5), brY(BRIDGE.yBot + 1.2 + s * 0.45),
-          (2.6 + s * 0.8) / 100 * VIEW.w, (0.85 + s * 0.2) / 100 * VIEW.h * 1.6,
-          "rgba(90,54,24,.06)");
-    }
-  }
+  /* 걷기 범위 계산에 쓰는 계단 좌우 끝 */
+  function brXL(y){ return stEdgeX(y, false); }
+  function brXR(y){ return stEdgeX(y, true); }
 
   /* ============ 깊이 순서에 끼워 그리는 소품 ============ */
   var PROPS = [
@@ -3911,19 +3666,6 @@
     { y: 123.4, draw: function(t){ drawMuseCorner(t, "front"); } }
   ];
 
-  /* 연결 계단 — 디딤판을 한 칸씩 깊이 순서에 넣어, 그 위를 걷는 캐릭터가 발밑 계단보다 앞에 그려져요 */
-  PROPS.push({ y: 90.6, draw: function(t){ drawBridgeBack(t); } });
-  (function(){
-    for (var bi = 0; bi < BRIDGE.steps; bi++){
-      (function(idx){
-        PROPS.push({
-          y: BRIDGE.yLand + (idx + 1) * BRIDGE.step - 2.0,
-          draw: function(t){ drawBridgeStep(idx, t); }
-        });
-      })(bi);
-    }
-  })();
-  PROPS.push({ y: BRIDGE.yBot + 0.1, draw: function(t){ drawBridgeFoot(t); } });
 
   /* 화면 불빛 — 캐릭터보다 먼저 깔아요 */
   function drawScreenGlow(t){
