@@ -1,10 +1,10 @@
 /* 혜정의 비서실 본부 — service worker
    network-first, cache fallback. offline에서도 마지막 화면이 열려요. */
-const CACHE = "hyejeong-hq-v3-23";
+const CACHE = "hyejeong-hq-v3-24";
 const CORE = [
   "./",
   "./index.html",
-  "./house-bg.webp",
+  "./house-bg.webp?v=3-24",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
