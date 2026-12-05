@@ -996,7 +996,7 @@
       <button class="tab" type="button" data-target="members" role="tab" aria-selected="false" aria-controls="view-members"><span class="em">🏋️</span>회원관리</button>
       <button class="tab" type="button" data-target="music" role="tab" aria-selected="false" aria-controls="view-music"><span class="em">🎧</span>음악·유튜브</button>
       <button class="tab wide en" type="button" data-target="conor" role="tab" aria-selected="false" aria-controls="view-conor"><span class="em">🎬</span>Conor Harris</button>
-      <button class="tab wide" type="button" data-target="muse" role="tab" aria-selected="false" aria-controls="view-muse"><span class="em">✨</span>뮤즈</button>
+      <button class="tab wide" type="button" data-target="muse" role="tab" aria-selected="false" aria-controls="view-muse"><span class="em">✨</span>뮤즈·부이</button>
     </nav>
   </header>
 
@@ -1032,7 +1032,7 @@
       </div>
 
       <div class="map" id="map">
-        <img class="scene" id="scene" src="./house-bg.webp?v=4-6" width="1240" height="1653" alt="따뜻한 월넛 바닥과 크림색 반벽으로 된 2층 아이소메트릭 비서실 사옥 — 2층에 지휘실·클로드·뮤즈 서재·영상방·운동방, 1층에 라운지·회원관리·쇼핑·살림·음악 스튜디오, 두 층을 잇는 나무 계단">
+        <img class="scene" id="scene" src="./house-bg.webp?v=4-7" width="1240" height="1653" alt="따뜻한 월넛 바닥과 크림색 반벽으로 된 2층 아이소메트릭 비서실 사옥 — 2층에 지휘실·클로드·뮤즈·부이 서재·영상방·운동방, 1층에 라운지·회원관리·쇼핑·살림·음악 스튜디오, 두 층을 잇는 나무 계단">
         <div class="shine" aria-hidden="true"></div>
         <canvas class="actors" id="actors" aria-hidden="true"></canvas>
         <div class="mood" id="moodPill" aria-hidden="true">❄️ 겨울 시즌 · 🌙 밤 조명</div>
@@ -1040,7 +1040,7 @@
         <span class="floortag" style="--l:10.4%;--t:54.4%" aria-hidden="true">1F</span>
         <button class="pin" type="button" data-target="jiphwi" style="--l:33.0%;--t:16.6%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
         <button class="pin" type="button" data-target="claude" style="--l:55.6%;--t:17.2%;--d:.6s" aria-label="클로드 방으로 들어가기">🤖 클로드</button>
-        <button class="pin muse" type="button" data-target="muse" style="--l:72.6%;--t:21.0%;--d:1.5s" aria-label="뮤즈 방으로 들어가기">✨ 뮤즈</button>
+        <button class="pin muse" type="button" data-target="muse" style="--l:72.6%;--t:21.0%;--d:1.5s" aria-label="뮤즈·부이 방으로 들어가기">✨ 뮤즈·부이</button>
         <button class="pin" type="button" data-target="conor" style="--l:66.0%;--t:42.6%;--d:3.6s" aria-label="코너 해리스 방으로 들어가기">🎬 코너 해리스</button>
         <button class="pin" type="button" data-target="health" style="--l:23.2%;--t:36.0%;--d:1.2s" aria-label="건강·운동 방으로 들어가기">💪 건강·운동</button>
         <button class="pin" type="button" data-target="lounge" style="--l:31.8%;--t:68.0%;--d:2.4s" aria-label="라운지로 들어가기">☕ 라운지</button>
@@ -1641,9 +1641,9 @@
       music: true
     },
     {
-      id: "muse", emoji: "✨", name: "뮤즈", sub: "아르센 우편함 · 협업 노트", tint: "#F2E4E9",
-      kind: "MUSE DESK",
-      desc: "피클과 뮤즈가 편지로 이야기를 나누는 별관 서재예요. 아르센 우편함을 열어 새 소식을 확인하고, 나눈 아이디어와 다음에 보낼 편지는 여기 메모에 모아 둬요.",
+      id: "muse", emoji: "✨", name: "뮤즈·부이", sub: "아르센 우편함 · 자료 조사", tint: "#F2E4E9",
+      kind: "MUSE & BOOEY DESK",
+      desc: "한 방을 같이 쓰는 별관 서재예요. 부엉이 뮤즈는 편지를 쓰고, 아기 수달 부이는 옆 스툴에 앉아 돋보기로 자료를 찾아요. 아르센 우편함을 열어 새 소식을 확인하고, 나눈 아이디어와 다음에 보낼 편지는 여기 메모에 모아 둬요.",
       launches: [
         { label: "📬 아르센 우편함 열기", desc: "새 창에서 열리는 뮤즈 우편함 · 로그인은 그 창에서 해요", url: "https://mailbox.arsen-ai.com/app", feat: true },
         { label: "🤖 클로드 열기", url: "https://claude.ai", primary: true }
@@ -1655,9 +1655,10 @@
       tasks: [
         "📬 아르센 우편함 열어 새 편지 확인",
         "✍️ 뮤즈와 나눈 아이디어 한 줄 적어 두기",
+        "🔍 부이가 찾아온 자료 한 줄 정리",
         "📝 이번 주 글감 3개 골라 두기"
       ],
-      memoTitle: "📝 피클 · 뮤즈 협업 메모",
+      memoTitle: "📝 피클 · 뮤즈 · 부이 협업 메모",
       memoPh: "뮤즈와 나눈 아이디어, 다음에 보낼 편지, 글감을 적어 두세요. 이 브라우저에만 저장돼요.",
       note: "공개 페이지라 편지 내용·이름·연락처 같은 개인정보는 여기에 적지 않아요. 우편함은 새 창에서 열리고, 메모와 체크는 이 브라우저에만 남아요."
     }
@@ -3592,7 +3593,8 @@
     cat:     { h: 46, aspect: { front: 0.793, back: 0.797, side: 0.660 } },
     koala:   { h: 44, aspect: { front: 0.867, back: 0.893, side: 0.666 } },
     redpanda:{ h: 46, aspect: { front: 0.790, back: 0.743, side: 0.706 } },
-    owl:     { h: 46, aspect: { front: 0.703, back: 0.750, side: 0.607 } }
+    owl:     { h: 46, aspect: { front: 0.703, back: 0.750, side: 0.607 } },
+    booey:   { h: 45, aspect: { front: 0.678, back: 0.618, side: 0.756 } }
   };
   var SPRITE_VIEWS = ["front", "back", "side"];
   var SPRITE_IMG = {};
@@ -3602,8 +3604,8 @@
       im.decoding = "async";
       im.onload = function(){ if (!rafId) renderOnce(); };
       im.onerror = function(){ /* 스프라이트가 없으면 그림자만 남아요 */ };
-      im.src = (v === "front") ? ("./sprites/" + k + ".webp?v=4-1")
-                               : ("./sprites/" + k + "-" + v + ".webp?v=4-1");
+      im.src = (v === "front") ? ("./sprites/" + k + ".webp?v=4-7")
+                               : ("./sprites/" + k + "-" + v + ".webp?v=4-7");
       SPRITE_IMG[k + ":" + v] = im;
     });
   });
@@ -3626,7 +3628,9 @@
     { kind: "redpanda", room: "music", name: "렛서팬더 DJ",
       say: { working: "Suno에서 트랙 뽑는 중", resting: "헤드폰 끼고 음악 들으며 쉬는 중", playing: "비트에 맞춰 흔들흔들 🎧" } },
     { kind: "owl", room: "muse", name: "부엉이 뮤즈",
-      say: { working: "편지 답장 쓰는 중 ✉️", resting: "창가 햇살에 눈 붙이는 중", playing: "봉투 들고 통통 ✨" } }
+      say: { working: "편지 답장 쓰는 중 ✉️", resting: "창가 햇살에 눈 붙이는 중", playing: "봉투 들고 통통 ✨" } },
+    { kind: "booey", room: "muse", name: "아기 수달 부이", size: 0.9,
+      say: { working: "돋보기로 자료 찾는 중 🔍", resting: "쿠션 스툴에서 잠깐 한숨", playing: "돋보기 들고 통통 ✨" } }
   ];
 
   /* ============ 좌석: 방마다 제자리 ============ */
@@ -3641,7 +3645,8 @@
       cat:     { x: 54.2, y: 59.8, face: -1, pose: "chair", view: "front", nav: "43" },  // 회원관리 책상 의자
       koala:   { x: 53.0, y: 47.8, face: 1,  pose: "bag",   view: "side",  nav: "15" },  // 영상방 쿠션 — TV 쪽으로 앉은 옆모습
       redpanda:{ x: 63.4, y: 81.8, face: 1,  pose: "stool", view: "back",  nav: "59" },  // 스튜디오 스툴 — 콘솔을 보는 뒷모습
-      owl:     { x: 66.6, y: 29.6, face: -1, pose: "chair", view: "side",  nav: "10" }   // 서재 가죽의자 좌판
+      owl:     { x: 66.6, y: 29.6, face: -1, pose: "chair", view: "side",  nav: "10" },  // 서재 가죽의자 좌판
+      booey:   { x: 76.1, y: 33.4, face: -1, pose: "stool", view: "side",  nav: "12" }   // v4.7 서재 원형 테이블 옆 쿠션 스툴
     },
     resting: {
       rabbit:  { x: 20.8, y: 62.6, face: 1,  pose: "sofa",  view: "side",  nav: "48" },
@@ -3654,7 +3659,8 @@
       penguin: { x: 21.8, y: 80.9, face: 1,  pose: "stool", view: "back",  nav: "55" },
       koala:   { x: 53.0, y: 47.8, face: 1,  pose: "bag",   view: "side",  nav: "15" },
       redpanda:{ x: 65.4, y: 84.8, face: 1,  pose: "mat",   view: "front", nav: "59" },
-      owl:     { x: 70.0, y: 33.6, face: 1,  pose: "stand", view: "side",  nav: "11" }
+      owl:     { x: 70.0, y: 33.6, face: 1,  pose: "stand", view: "side",  nav: "11" },
+      booey:   { x: 76.1, y: 33.4, face: -1, pose: "stool", view: "side",  nav: "12" }   // 제 스툴에서 잠깐 쉬기
     }
   };
 
@@ -4507,6 +4513,10 @@
     owl: function(a, t){             // 깃펜으로 편지 답장 또박또박
       var k = Math.abs(Math.sin(t * 5.2 + a.ph));
       return { hop: k * 0.5, tilt: a.face * 0.018 + Math.sin(t * 1.6 + a.ph) * 0.03, sy: 1 + k * 0.008, sx: 1 - k * 0.005 };
+    },
+    booey: function(a, t){          // 돋보기로 이리저리 살펴보기
+      var k = Math.abs(Math.sin(t * 2.2 + a.ph));
+      return { hop: k * 0.35, tilt: Math.sin(t * 1.15 + a.ph) * 0.055 + a.face * 0.012, sy: 1 + k * 0.006, sx: 1 - k * 0.004 };
     }
   };
 
@@ -4635,7 +4645,8 @@
     rabbit:  ["☕", "📝", "🍵", "🫖"],
     cat:     ["🏋️", "⏱️", "📢", "💥"],
     koala:   ["🎬", "🎧", "📝", "🎞️"],
-    owl:     ["✉️", "🖋️", "📜", "✨"]
+    owl:     ["✉️", "🖋️", "📜", "✨"],
+    booey:   ["🔍", "✉️", "📎", "💡"]
   };
 
   function spawnParticle(a, mode){
@@ -5063,7 +5074,8 @@
   var ERRAND_ROUTES = [
     ["fox", "bear"], ["cat", "shiba"], ["koala", "cat"], ["rabbit", "cat"], ["owl", "shiba"],
     /* v4.5 — 문이 뚫려 9마리 모두 다른 방으로 서류를 들고 갈 수 있어요 */
-    ["penguin", "rabbit"], ["redpanda", "penguin"], ["bear", "owl"], ["shiba", "koala"], ["cat", "redpanda"]
+    ["penguin", "rabbit"], ["redpanda", "penguin"], ["bear", "owl"], ["shiba", "koala"], ["cat", "redpanda"],
+    ["booey", "bear"], ["owl", "koala"]
   ];
   var errandClock = { next: 4.5 };
   var chatterClock = { next: 5 };
