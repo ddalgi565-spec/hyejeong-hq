@@ -968,7 +968,7 @@
       </div>
 
       <div class="map" id="map">
-        <img class="scene" id="scene" src="./house-bg.webp?v=3-24" width="1402" height="1516" alt="나무 바닥이 넓은 3D 미니어처 비서실 본부 — 책상, 운동 매트, 소파, 택배 작업대, 오른쪽 아래에 나란히 이어진 작은 뮤즈 방 서재">
+        <img class="scene" id="scene" src="./house-bg.webp?v=3-27" width="1402" height="1516" alt="나무 바닥이 넓은 3D 미니어처 비서실 본부 — 책상, 운동 매트, 소파, 택배 작업대, 오른쪽 아래에 아치 통로로 이어진 뮤즈 서재">
         <div class="shine" aria-hidden="true"></div>
         <canvas class="actors" id="actors" aria-hidden="true"></canvas>
         <div class="mood" id="moodPill" aria-hidden="true">❄️ 겨울 시즌 · 🌙 밤 조명</div>
@@ -980,7 +980,7 @@
         <button class="pin" type="button" data-target="members" style="--l:62%;--t:34.8%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
         <button class="pin" type="button" data-target="music" style="--l:71%;--t:51.1%;--d:4.2s" aria-label="음악·유튜브 방으로 들어가기">🎧 음악·유튜브</button>
         <button class="pin" type="button" data-target="conor" style="--l:14%;--t:10.4%;--d:3.6s" aria-label="Conor Harris 방으로 들어가기">🎬 Conor Harris</button>
-        <button class="pin muse" type="button" data-target="muse" style="--l:77.5%;--t:86%;--d:1.5s" aria-label="뮤즈 방으로 들어가기">✨ 뮤즈</button>
+        <button class="pin muse" type="button" data-target="muse" style="--l:86%;--t:88%;--d:1.5s" aria-label="뮤즈 방으로 들어가기">✨ 뮤즈</button>
       </div>
       <p class="maphint">🖐️ 방 배지를 누르면 그 방으로 · 캐릭터를 누르면 근황을 알려줘요</p>
 
@@ -3042,16 +3042,19 @@
     { x: 51, y: 85 },   // 13 아래쪽 바닥
     { x: 45, y: 85 },   // 14 라운지 러그 (토끼)
     { x: 35, y: 54 },   // 15 소파 위 통로
-    { x: 78.2, y: 112.6 }, // 16 뮤즈 방 안 (책장 앞)
-    { x: 82.6, y: 111.9 }, // 17 책상 앞
-    { x: 87.6, y: 112.6 }, // 18 창가 오른쪽
-    { x: 75.4, y: 116.4 }, // 19 방 안 왼쪽 앞
-    { x: 84.6, y: 117.2 }  // 20 방 안 가운데 앞
+    { x: 72.1, y: 84.0 },   // 16 아치 통로 (쇼핑·살림 방 쪽에서 들어가는 문)
+    { x: 73.4, y: 94.5 },   // 17 뮤즈 서재 안 — 아치 안쪽
+    { x: 70.9, y: 104.0 },  // 18 책상 왼쪽 좁은 통로
+    { x: 74.8, y: 116.5 },  // 19 서재 앞쪽 바닥 왼쪽 (러그)
+    { x: 84.0, y: 119.5 },  // 20 서재 앞쪽 바닥 가운데
+    { x: 93.0, y: 117.5 },  // 21 서재 앞쪽 바닥 오른쪽 (편지 바구니)
+    { x: 90.0, y: 104.5 },  // 22 책상·화분 사이 오른쪽 통로
+    { x: 66.0, y: 75.0 }    // 23 쇼핑·살림 방 러그 (아치로 이어지는 길목)
   ];
   var NAV_LINK = [
     [0,1],[0,6],[1,2],[1,5],[3,4],[4,5],[4,15],[5,6],[5,15],
     [6,7],[6,10],[7,8],[8,9],[8,10],[10,11],[10,13],[11,12],[11,13],[12,13],[13,14],
-    [16,17],[17,18],[16,19],[17,20],[18,20],[19,20]
+    [11,23],[23,16],[16,17],[17,18],[18,19],[19,20],[20,21],[21,22]
   ];
   NAV.forEach(function(n){ n.nb = []; });
   NAV_LINK.forEach(function(e){
@@ -3059,22 +3062,24 @@
     NAV[e[1]].nb.push(e[0]);
   });
 
-  /* 걷기 범위 — 본관 바닥과 오른쪽 아래 뮤즈 방, 두 구역이에요 */
+  /* 걷기 범위 — 본관 바닥과 오른쪽 아래 뮤즈 서재, 두 구역이에요 */
   function zoneOf(x, y){
-    if (y >= 104 && x >= 70) return "annex";
+    if (y > 91.5) return "annex";
     return "main";
   }
   function fitWalk(x, y){
     if (zoneOf(x, y) === "annex"){
-      return { x: clampNum(x, 73.6, 91.0), y: clampNum(y, 109.2, 119.0) };
+      if (y >= 111) return { x: clampNum(x, 71.5, 94.5), y: clampNum(y, 111, 123.5) };
+      if (x >= 88) return { x: clampNum(x, 88, 91.6), y: clampNum(y, 96, 111) };
+      return { x: clampNum(x, 69.8, 73.4), y: clampNum(y, 92, 111) };
     }
     return { x: clampNum(x, 6, 94), y: clampNum(y, 14, 91.5) };
   }
-  /* 뮤즈 방은 작은 방이라, 그 안에 있는 캐릭터는 조금 작아져요 */
+  /* 뮤즈 서재는 작은 방이라, 그 안에 있는 캐릭터는 조금 작아져요 */
   function zoneScaleFor(y){
-    if (y <= 96) return 1;
-    if (y >= 106) return 0.74;
-    return 1 - (y - 96) / 10 * 0.26;
+    if (y <= 92) return 1;
+    if (y >= 100) return 0.74;
+    return 1 - (y - 92) / 8 * 0.26;
   }
 
   function nearestNav(x, y){
@@ -3158,20 +3163,20 @@
     { x: 7.4,  y: 50.0, r: 34 },   // 왼쪽 플로어 램프
     { x: 43.4, y: 58.2, r: 26 },   // 소파 옆 테이블 램프
     { x: 64.6, y: 63.0, r: 26 },   // 택배 작업대 램프
-    { x: 81.18, y: 104.65, r: 23 }  // 뮤즈 방 책상 스탠드
+    { x: 85.6, y: 99.8, r: 17 }      // 뮤즈 서재 책상 스탠드
   ];
 
   /* 큰 창문 (house-bg.webp 안에서 직접 잰 좌표) */
   var WINDOW_QUAD = [[18.2, 20.0], [35.4, 7.0], [35.4, 20.6], [18.2, 28.6]];
-  var MUSE_WINDOW_QUAD = [[84.98, 95.95], [91.68, 97.85], [91.68, 105.15], [84.98, 102.65]];
+  var MUSE_WINDOW_QUAD = [[91.95, 89.35], [95.25, 90.55], [94.55, 96.75], [91.35, 95.35]];
   var STARS = [
     [20.4, 17.6, 0.9], [22.6, 15.0, 0.7], [24.8, 13.6, 1.0], [27.2, 11.8, 0.8],
     [29.4, 10.4, 0.9], [31.6, 9.0, 0.7], [33.4, 8.2, 0.9], [26.0, 16.4, 0.6],
     [30.8, 14.2, 0.7], [33.8, 13.0, 0.6], [21.6, 20.2, 0.6], [28.2, 15.4, 0.8]
   ];
   var MUSE_STARS = [
-    [85.9, 98.2, 0.6], [87.3, 99.8, 0.5], [88.7, 98.6, 0.7],
-    [90.3, 100.8, 0.6], [86.7, 101.6, 0.5], [89.5, 103.0, 0.6]
+    [92.6, 90.9, 0.45], [93.6, 92.2, 0.4], [94.5, 91.4, 0.5],
+    [92.9, 93.6, 0.45], [94.2, 94.2, 0.4], [93.5, 95.4, 0.45]
   ];
   var MOTES = [];
   for (var mi = 0; mi < 22; mi++){
@@ -3234,7 +3239,7 @@
       cat:     { x: 48.2, y: 55.0, face: 1,  pose: "desk"  },
       koala:   { x: 27.4, y: 33.6, face: 1,  pose: "desk"  },
       redpanda:{ x: 57.6, y: 79.4, face: -1, pose: "stand" },
-      owl:     { x: 83.28, y: 107.15, face: 1, pose: "desk" }
+      owl:     { x: 77.0, y: 112.0, face: 1, pose: "stand" }
     },
     resting: {
       rabbit:  { x: 26.2, y: 68.4, face: 1,  pose: "sofa"  },
@@ -3245,7 +3250,7 @@
       penguin: { x: 76.1, y: 35.8, face: -1, pose: "stool" },
       koala:   { x: 49.4, y: 27.2, face: 1,  pose: "chair" },
       redpanda:{ x: 57.6, y: 79.4, face: 1,  pose: "stand" },
-      owl:     { x: 76.2, y: 116.9, face: 1,  pose: "stand" }
+      owl:     { x: 92.5, y: 114.5, face: 1, pose: "stand" }
     }
   };
 
@@ -3559,7 +3564,10 @@
   }
 
   /* ---------- 뮤즈 별관 서재 (✨ 뮤즈) ---------- */
+  /* v3.27부터 서재 가구(책상·러그·바구니)는 배경 그림에 직접 그려져 있어요.
+     캔버스에서는 램프 불빛·창밖 하늘만 얹어요. */
   function drawMuseCorner(t, stage){
+    return;
     var u = VIEW.w / 460;
     var cx = 0.83883 * VIEW.w;
     var base = 1.10953 * VIEW.h;
@@ -3643,9 +3651,7 @@
     { y: 70.6, draw: function(){ drawCropBox(CROP.bagGreen); } },
     { y: 90.0, draw: function(){ drawCropBox(CROP.bagYellow); } },
     { y: 37.2, draw: function(){ drawCropBox(CROP.foxDesk); } },
-    { y: 70.2, draw: function(){ drawCropBox(CROP.penTable); } },
-    { y: 107.15, draw: function(t){ drawMuseCorner(t, "back"); } },
-    { y: 113.95, draw: function(t){ drawMuseCorner(t, "front"); } }
+    { y: 70.2, draw: function(){ drawCropBox(CROP.penTable); } }
   ];
 
 
@@ -4182,7 +4188,7 @@
     var p;
     if (a.kind === "owl"){          // 부엉이는 자기 방 안에서만 움직여요
       if (mode === "playing"){
-        p = { x: 75.4 + Math.random() * 12.6, y: 111.0 + Math.random() * 6.4 };
+        p = { x: 73.0 + Math.random() * 19.0, y: 112.0 + Math.random() * 8.5 };
       } else {
         var os = seatFor(a, mode);
         p = { x: os.x, y: os.y };
@@ -4263,8 +4269,8 @@
     var rs = seatFor(recv, "working");
     var side = gs.x < rs.x ? -1 : 1;
     var hx = rs.x + side * 8.6, hy = rs.y + 1.8;
-    if (route[1] === "owl"){          // 뮤즈 방은 책상 앞 빈자리로 서류를 건네요
-      hx = 79.6; hy = 113.6;
+    if (route[1] === "owl"){          // 뮤즈 서재는 책상 앞 러그 자리로 서류를 건네요
+      hx = 79.5; hy = 115.5;
     }
     var fh = fitWalk(hx, hy);
     giver.errand = { to: route[1], phase: "go", timer: 0, x: fh.x, y: fh.y };
@@ -4464,9 +4470,9 @@
       { morning: [0.212, 0.208], day: [0.285, 0.112], sunset: [0.322, 0.146], r: 0.11 },
       0.04, 0.30, 0);
     paintOneWindow(t, band, MUSE_WINDOW_QUAD, MUSE_STARS,
-      { x: 0.88283, y: 0.9955, r: 0.013 },
-      { morning: [0.86083, 0.9955], day: [0.88283, 0.9875], sunset: [0.90283, 1.0095], r: 0.058 },
-      0.9455, 1.0655, 2.3);
+      { x: 0.933, y: 0.930, r: 0.011 },
+      { morning: [0.915, 0.938], day: [0.933, 0.927], sunset: [0.946, 0.948], r: 0.026 },
+      0.894, 0.968, 2.3);
   }
 
   /* 계절 소품 — 캐릭터가 다니지 않는 바닥/테이블 위에만 놓았어요 */
@@ -4530,9 +4536,9 @@
       CX.beginPath(); CX.ellipse(0, -10.4, 0.9, 2.2 * fl, 0, 0, Math.PI * 2); CX.fill();
     }
     CX.restore();
-    // 뮤즈 별관 계절 소품 (오른쪽 앞 모서리)
+    // 뮤즈 서재 계절 소품 (오른쪽 앞 바닥)
     CX.save();
-    CX.translate(0.92083 * VIEW.w, 1.12353 * VIEW.h);
+    CX.translate(0.9290 * VIEW.w, 1.1497 * VIEW.h);
     CX.scale(s * 0.68, s * 0.68);
     if (season === "winter"){
       CX.fillStyle = "#8C6239";
