@@ -1032,7 +1032,7 @@
       </div>
 
       <div class="map" id="map">
-        <img class="scene" id="scene" src="./house-bg.webp?v=4-2" width="1240" height="1653" alt="따뜻한 월넛 바닥과 크림색 반벽으로 된 2층 아이소메트릭 비서실 사옥 — 2층에 지휘실·클로드·뮤즈 서재·영상방·운동방, 1층에 라운지·회원관리·쇼핑·살림·음악 스튜디오, 두 층을 잇는 나무 계단">
+        <img class="scene" id="scene" src="./house-bg.webp?v=4-5" width="1240" height="1653" alt="따뜻한 월넛 바닥과 크림색 반벽으로 된 2층 아이소메트릭 비서실 사옥 — 2층에 지휘실·클로드·뮤즈 서재·영상방·운동방, 1층에 라운지·회원관리·쇼핑·살림·음악 스튜디오, 두 층을 잇는 나무 계단">
         <div class="shine" aria-hidden="true"></div>
         <canvas class="actors" id="actors" aria-hidden="true"></canvas>
         <div class="mood" id="moodPill" aria-hidden="true">❄️ 겨울 시즌 · 🌙 밤 조명</div>
@@ -3280,7 +3280,16 @@
     "57": { x: 58.2, y: 83.4, zone: "1f", room: "music" },    // 스튜디오 왼쪽 바닥
     "58": { x: 59.4, y: 85.8, zone: "1f", room: "music" },    // 스튜디오 러그
     "59": { x: 64.8, y: 86.6, zone: "1f", room: "music" },    // 스튜디오 스툴 앞
-    "60": { x: 72.4, y: 86.8, zone: "1f", room: "music" }     // 스튜디오 오른쪽
+    "60": { x: 72.4, y: 86.8, zone: "1f", room: "music" },    // 스튜디오 오른쪽
+    /* v4.5 — 배경 그림에 뚫은 아치문 4개. 문 안쪽/바깥쪽을 잇는 노드예요 */
+    "d1a": { x: 56.5, y: 28.6, zone: "2f", room: "claude" },  // 클로드 ↔ 뮤즈 문 (클로드 쪽)
+    "d1b": { x: 61.5, y: 27.9, zone: "2f", room: "muse" },    // 클로드 ↔ 뮤즈 문 (서재 쪽)
+    "d2a": { x: 66.9, y: 46.1, zone: "2f", room: "conor" },   // 코너 해리스 ↔ 계단 문 (영상방 쪽)
+    "d2b": { x: 71.3, y: 40.2, zone: "2f", room: "muse" },    // 코너 해리스 ↔ 계단 문 (계단참)
+    "d3":  { x: 17.3, y: 73.5, zone: "1f", room: "lounge" },  // 쇼핑·살림 ↔ 라운지 문
+    "d4s": { x: 77.4, y: 76.0, zone: "1f", room: "music" },   // 음악 스튜디오 문 앞
+    "d4a": { x: 75.2, y: 72.2, zone: "1f", room: "music" },   // 음악 스튜디오 문 안쪽
+    "d4b": { x: 75.2, y: 66.4, zone: "1f", room: "members" }  // 음악 스튜디오 문 바깥(복도)
   };
   var NAV_IDS = Object.keys(NAV);
   NAV_IDS.forEach(function(k){ NAV[k].nb = []; });
@@ -3296,19 +3305,20 @@
     ["st11","40"],["40","41"],["41","42"],["42","43"],["43","44"],["44","45"],["45","46"],
     ["46","47"],["47","48"],["48","49"],
     ["52","53"],["53","54"],["54","55"],
-    ["57","58"],["58","59"],["59","60"]
+    ["57","58"],["58","59"],["59","60"],
+    /* v4.5 — 새로 뚫은 아치문으로 9개 방이 전부 이어져요 */
+    ["c1","d1a"],["d1a","d1b"],["d1b","9"],
+    ["16","d2a"],["d2a","d2b"],["d2b","st0"],
+    ["49","d3"],["d3","55"],
+    ["d4s","60"],["d4s","d4a"],["d4a","d4b"],["d4b","40"],["d4b","41"]
   ];
   NAV_LINK.forEach(function(e){
     NAV[e[0]].nb.push(e[1]);
     NAV[e[1]].nb.push(e[0]);
   });
 
-  /* 그림에 문이 그려지지 않은 방 — 그 방 담당만 드나들어요 (벽을 뚫고 지나가지 않게) */
-  var ISLANDS = [
-    { rooms: ["jiphwi", "claude"], kinds: ["bear", "fox"] },
-    { rooms: ["shopping"],         kinds: ["penguin"] },
-    { rooms: ["music"],            kinds: ["redpanda"] }
-  ];
+  /* v4.5 — 문이 다 뚫렸으니 방 제한 없이 9마리 모두 전 층·전 방을 오가요 */
+  var ISLANDS = [];
   function roomAllowedFor(kind, room){
     for (var i = 0; i < ISLANDS.length; i++){
       if (ISLANDS[i].rooms.indexOf(room) < 0) continue;
@@ -3630,7 +3640,7 @@
 
   var CAST = [
     { kind: "bear", room: "jiphwi", name: "곰 실장",
-      say: { working: "오늘 일정 정리 중", resting: "소파에서 눈 붙이는 중", playing: "같이 놀자! 신난다" } },
+      say: { working: "오늘 일정 정리 중", resting: "지휘실 의자에서 눈 붙이는 중", playing: "같이 놀자! 신난다" } },
     { kind: "fox", room: "claude", name: "여우 연구원",
       say: { working: "노트북으로 작업 중", resting: "노란 빈백에 파묻혀 쉬는 중", playing: "새 아이디어 떠올랐어!" } },
     { kind: "shiba", room: "health", name: "시바 코치",
@@ -3656,7 +3666,7 @@
       bear:    { x: 26.6, y: 25.2, face: 1,  pose: "chair", view: "side",  nav: "1"  },  // 지휘실 가죽의자 — 의자 좌판 한가운데
       fox:     { x: 51.4, y: 26.8, face: 1,  pose: "stool", view: "back",  nav: "c1" },  // 클로드 모니터 앞 — 뒷모습
       shiba:   { x: 22.6, y: 46.4, face: 1,  pose: "mat",   view: "front", nav: "19" },  // 운동 매트
-      penguin: { x: 18.6, y: 84.8, face: 1,  pose: "stand", view: "front", nav: "55" },  // 살림 작업대 앞 빈 바닥
+      penguin: { x: 21.8, y: 80.9, face: 1,  pose: "stool", view: "back",  nav: "55" },  // 살림 작업대 왼쪽 끝 — 나무 스툴에 앉아 택배·리뷰 작업
       rabbit:  { x: 17.4, y: 63.6, face: 1,  pose: "sofa",  view: "side",  nav: "48" },  // 라운지 소파 — 기대어 앉기
       cat:     { x: 54.2, y: 59.8, face: -1, pose: "chair", view: "front", nav: "43" },  // 회원관리 책상 의자
       koala:   { x: 53.0, y: 47.8, face: 1,  pose: "bag",   view: "side",  nav: "15" },  // 영상방 쿠션 — TV 쪽으로 앉은 옆모습
@@ -3665,11 +3675,13 @@
     },
     resting: {
       rabbit:  { x: 20.8, y: 62.6, face: 1,  pose: "sofa",  view: "side",  nav: "48" },
-      bear:    { x: 15.4, y: 63.8, face: 1,  pose: "sofa",  view: "side",  nav: "49" },
+      /* v4.5 — 다들 라운지에 몰리지 않게, 곰은 지휘실 의자에서 졸아요 */
+      bear:    { x: 26.6, y: 25.2, face: 1,  pose: "chair", view: "side",  nav: "1" },
       cat:     { x: 22.6, y: 68.4, face: 1,  pose: "bag",   view: "front", nav: "48" },
       fox:     { x: 31.6, y: 64.6, face: -1, pose: "bag2",  view: "front", nav: "47" },
       shiba:   { x: 22.0, y: 46.0, face: 1,  pose: "mat",   view: "front", nav: "19" },
-      penguin: { x: 33.4, y: 69.8, face: -1, pose: "stand", view: "front", nav: "47" },
+      /* v4.5 — 펭귄은 제 작업대 스툴에서 잠깐 한숨 */
+      penguin: { x: 21.8, y: 80.9, face: 1,  pose: "stool", view: "back",  nav: "55" },
       koala:   { x: 53.0, y: 47.8, face: 1,  pose: "bag",   view: "side",  nav: "15" },
       redpanda:{ x: 65.4, y: 84.8, face: 1,  pose: "mat",   view: "front", nav: "59" },
       owl:     { x: 70.0, y: 33.6, face: 1,  pose: "stand", view: "side",  nav: "11" }
@@ -4264,8 +4276,43 @@
     { y: 49.4, draw: function(){ drawCropBox(CROP.koalaCushion); } },
     { y: 61.0, draw: function(){ drawCropBox(CROP.catDesk); } },
     { y: 65.4, draw: function(){ drawCropBox(CROP.sofaFront); } },
-    { y: 78.8, draw: function(){ drawCropBox(CROP.penBench); } }
+    { y: 78.8, draw: function(){ drawCropBox(CROP.penBench); } },
+    { y: 81.45, draw: function(){ drawWorkStool(); } }   // 살림 작업대 스툴 (펭귄 자리)
   ];
+
+  /* 살림 작업대 앞 나무 스툴 — 펭귄이 여기 앉아 일해요 */
+  function drawWorkStool(){
+    if (!VIEW.ok) return;
+    var W = VIEW.w, H = VIEW.h;
+    var cx = 0.218 * W, cy = 0.813 * H;        // 스툴 다리 끝 (발끝선)
+    var u = W / 460;
+    var w = 8.8 * u, d = 5.9 * u, seatH = 8.6 * u, th = 2.6 * u;
+    // 다리 네 개
+    var lw = Math.max(1.1, 1.9 * u);
+    var feet = [[-w * 0.62, 0.30], [w * 0.62, 0.30], [-w * 0.62, 1.32], [w * 0.62, 1.32]];
+    for (var i = 0; i < feet.length; i++){
+      var lx = cx + feet[i][0], ly = cy + feet[i][1] * d;
+      roundRect(lx - lw / 2, cy - seatH + th, lw, seatH - th + (ly - (cy - seatH + th)), lw * 0.3);
+      CX.fillStyle = i % 2 ? "#8A5A2E" : "#744822";
+      CX.fill();
+    }
+    // 상판 (아이소 사각 쿠션)
+    var topY = cy - seatH;
+    var A = [cx, topY - d], B = [cx + w, topY], C = [cx, topY + d], D = [cx - w, topY];
+    isoFace([D, C, [C[0], C[1] + th], [D[0], D[1] + th]], "#7C4F28");
+    isoFace([C, B, [B[0], B[1] + th], [C[0], C[1] + th]], "#9C6C3A");
+    isoFace([A, B, C, D], "#C08A52");
+    // 가죽 쿠션 한 겹
+    CX.beginPath();
+    CX.ellipse(cx, topY + d * 0.06, w * 0.74, d * 0.62, 0, 0, Math.PI * 2);
+    CX.fillStyle = "#6E7F5E";
+    CX.fill();
+    CX.strokeStyle = "rgba(255,246,225,.30)";
+    CX.lineWidth = Math.max(0.4, 0.7 * u);
+    CX.stroke();
+    // 바닥 그림자
+    ell(cx, cy + d * 0.5, w * 0.8, d * 0.42, "rgba(48,30,14,.18)");
+  }
 
 
   /* 화면 불빛 — 캐릭터보다 먼저 깔아요 */
@@ -4982,7 +5029,8 @@
     var st = seatFor(a, mode);
 
     /* 일하거나 쉴 때는 자기 자리로 — 계단을 밟고 갑니다 */
-    if (mode !== "playing" || a.kind === "owl"){
+    /* v4.5 — 부엉이도 노는 중엔 다른 방으로 산책해요 */
+    if (mode !== "playing"){
       a.anchor = { x: st.x, y: st.y };
       a.tx = st.x; a.ty = st.y;
       var from = nearestNavFor(a.kind, a.x, a.y);
@@ -5037,6 +5085,8 @@
         var dx = CAST[ci].tx - n.x, dy = (CAST[ci].ty - n.y) * Y_METRIC;
         sc = Math.min(sc, Math.sqrt(dx * dx + dy * dy));
       }
+      /* v4.5 — 제 방 구석만 맴돌지 않게, 다른 방 노드에 가점을 줘요 */
+      if (n.room && a.room && n.room !== a.room) sc += 9;
       if (sc > bestScore){ bestScore = sc; best = id; }
       if (bestScore > MIN_SEP * 1.5) break;
     }
@@ -5045,7 +5095,9 @@
 
   /* ============ 일할 때: 서류 심부름(협업) ============ */
   var ERRAND_ROUTES = [
-    ["fox", "bear"], ["cat", "shiba"], ["koala", "cat"], ["rabbit", "cat"], ["owl", "shiba"]
+    ["fox", "bear"], ["cat", "shiba"], ["koala", "cat"], ["rabbit", "cat"], ["owl", "shiba"],
+    /* v4.5 — 문이 뚫려 9마리 모두 다른 방으로 서류를 들고 갈 수 있어요 */
+    ["penguin", "rabbit"], ["redpanda", "penguin"], ["bear", "owl"], ["shiba", "koala"], ["cat", "redpanda"]
   ];
   var errandClock = { next: 4.5 };
   var chatterClock = { next: 5 };
