@@ -1038,7 +1038,7 @@
         <div class="mood" id="moodPill" aria-hidden="true">❄️ 겨울 시즌 · 🌙 밤 조명</div>
         <span class="floortag" style="--l:10.4%;--t:13.6%" aria-hidden="true">2F</span>
         <span class="floortag" style="--l:10.4%;--t:54.4%" aria-hidden="true">1F</span>
-        <button class="pin" type="button" data-target="jiphwi" style="--l:30.6%;--t:22.2%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
+        <button class="pin" type="button" data-target="jiphwi" style="--l:33.0%;--t:16.6%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
         <button class="pin" type="button" data-target="claude" style="--l:55.6%;--t:17.2%;--d:.6s" aria-label="클로드 방으로 들어가기">🤖 클로드</button>
         <button class="pin muse" type="button" data-target="muse" style="--l:72.6%;--t:21.0%;--d:1.5s" aria-label="뮤즈 방으로 들어가기">✨ 뮤즈</button>
         <button class="pin" type="button" data-target="conor" style="--l:69.4%;--t:45.0%;--d:3.6s" aria-label="코너 해리스 방으로 들어가기">🎬 코너 해리스</button>
@@ -3442,15 +3442,15 @@
   /* x,y = 발끝 기준 %, pose: desk(책상 뒤) · stool(의자) · sofa · bag(빈백) · bag2 · mat · chair */
   var SEAT = {
     working: {
-      bear:    { x: 20.4, y: 28.4, face: 1,  pose: "chair", view: "side"  },  // 지휘실 가죽의자 — 책상을 바라보는 3/4 옆모습
-      fox:     { x: 48.2, y: 30.2, face: 1,  pose: "stool", view: "back"  },  // 클로드 모니터 앞 — 뒷모습
+      bear:    { x: 20.6, y: 27.4, face: 1,  pose: "chair", view: "side"  },  // 지휘실 가죽의자 — 책상을 바라보는 3/4 옆모습
+      fox:     { x: 48.2, y: 28.0, face: 1,  pose: "stool", view: "back"  },  // 클로드 모니터 앞 — 뒷모습
       shiba:   { x: 20.6, y: 47.6, face: 1,  pose: "mat",   view: "front" },  // 운동 매트
       penguin: { x: 19.2, y: 78.2, face: 1,  pose: "stand", view: "front" },  // 살림 작업대 앞
       rabbit:  { x: 17.4, y: 64.9, face: 1,  pose: "sofa",  view: "side"  },  // 라운지 소파 — 기대어 앉기
-      cat:     { x: 47.4, y: 60.4, face: -1, pose: "chair", view: "front" },  // 회원관리 책상
-      koala:   { x: 47.2, y: 48.8, face: 1,  pose: "bag",   view: "back"  },  // 영상방 쿠션 — 화면을 보는 뒷모습
+      cat:     { x: 47.4, y: 59.6, face: -1, pose: "chair", view: "front" },  // 회원관리 책상
+      koala:   { x: 47.4, y: 48.4, face: 1,  pose: "bag",   view: "side"  },  // 영상방 쿠션 — TV 쪽으로 앉은 옆모습
       redpanda:{ x: 62.8, y: 81.8, face: 1,  pose: "stool", view: "back"  },  // 스튜디오 스툴 — 콘솔을 보는 뒷모습
-      owl:     { x: 63.8, y: 30.4, face: -1, pose: "chair", view: "side"  }   // 서재 가죽의자
+      owl:     { x: 63.8, y: 30.0, face: -1, pose: "chair", view: "side"  }   // 서재 가죽의자
     },
     resting: {
       rabbit:  { x: 20.8, y: 63.6, face: 1,  pose: "sofa",  view: "side"  },
@@ -3459,7 +3459,7 @@
       fox:     { x: 29.0, y: 63.0, face: -1, pose: "bag2",  view: "front" },
       shiba:   { x: 20.8, y: 47.4, face: 1,  pose: "mat",   view: "front" },
       penguin: { x: 24.8, y: 62.2, face: -1, pose: "sofa",  view: "side"  },
-      koala:   { x: 47.2, y: 48.6, face: 1,  pose: "bag",   view: "back"  },
+      koala:   { x: 47.4, y: 48.4, face: 1,  pose: "bag",   view: "side"  },
       redpanda:{ x: 65.4, y: 84.2, face: 1,  pose: "mat",   view: "front" },
       owl:     { x: 70.2, y: 33.4, face: 1,  pose: "stand", view: "side"  }
     }
@@ -3492,21 +3492,21 @@
 
   /* r: 사진에서 잘라올 영역 %, p: 실제로 가리는 다각형 % */
   var CROP = {
-    /* 지휘실 책상 앞면 — 의자에 앉은 곰 실장의 허리 아래를 책상이 덮어요 */
+    /* 지휘실 책상 앞면 — 의자에 앉은 곰 실장의 다리만 책상이 덮어요 */
     bearDesk: {
       r: [17.8, 25.4, 37.6, 33.2],
-      p: [[19.0, 26.5], [36.4, 26.9], [36.6, 31.9], [29.0, 32.5],
+      p: [[19.0, 26.9], [36.4, 27.0], [36.6, 31.9], [29.0, 32.5],
           [21.4, 31.2], [19.0, 29.6]]
     },
-    /* 클로드 의자 등받이 — 모니터를 보는 여우의 허리 아래를 등받이가 덮어요 */
+    /* 클로드 의자 등받이 — 모니터를 보는 여우의 다리만 덮어요 */
     foxChair: {
-      r: [45.4, 25.0, 51.6, 31.2],
-      p: [[46.2, 25.9], [50.8, 26.6], [50.6, 30.6], [46.2, 29.8]]
+      r: [45.4, 26.2, 51.6, 31.2],
+      p: [[46.2, 27.2], [50.8, 27.6], [50.6, 30.6], [46.2, 29.8]]
     },
-    /* 회원관리 책상 앞면 — 노트북을 보는 고양이의 허리 아래를 덮어요 */
+    /* 회원관리 책상 앞면 — 노트북을 보는 고양이의 다리만 덮어요 */
     catDesk: {
-      r: [38.0, 56.6, 52.4, 64.9],
-      p: [[38.7, 57.4], [51.3, 56.8], [51.5, 63.8], [44.0, 64.4], [38.7, 62.8]]
+      r: [38.0, 57.4, 52.4, 64.9],
+      p: [[38.7, 58.2], [51.3, 57.8], [51.5, 63.8], [44.0, 64.4], [38.7, 62.8]]
     },
     /* 라운지 소파 앞면 — 소파에 앉은 캐릭터의 다리를 덮어요 */
     sofaFront: {
@@ -3514,10 +3514,10 @@
       p: [[12.4, 62.4], [27.3, 57.8], [27.6, 62.2], [23.0, 64.2],
           [17.6, 65.8], [12.6, 67.2]]
     },
-    /* 영상방 쿠션 앞면 — TV를 보는 코알라의 아래를 덮어요 */
+    /* 영상방 쿠션 앞면 — 쿠션에 앉은 코알라의 다리만 덮어요 */
     koalaCushion: {
-      r: [44.0, 45.4, 51.0, 50.4],
-      p: [[44.8, 46.4], [50.2, 46.0], [50.4, 49.4], [47.4, 50.2], [44.8, 49.2]]
+      r: [44.0, 46.6, 51.0, 50.4],
+      p: [[44.8, 47.4], [50.2, 47.0], [50.4, 49.8], [47.4, 50.3], [44.8, 49.6]]
     },
     /* 서재 가죽의자 팔걸이 — 의자에 앉은 부엉이의 허리 아래를 덮어요 */
     owlChair: {
@@ -4198,8 +4198,8 @@
   });
 
   function applyScale(){
-    var base = VIEW.w ? VIEW.w / 530 : 1;
-    var s = Math.max(0.48, Math.min(1.0, base));
+    var base = VIEW.w ? VIEW.w / 505 : 1;
+    var s = Math.max(0.5, Math.min(1.05, base));
     CAST.forEach(function(a){
       a.scale = s;
     });
