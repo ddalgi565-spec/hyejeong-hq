@@ -1,23 +1,22 @@
-/* 혜정의 비서실 본부 — service worker
+/* 혜정의 비서실 본부 v4.0 — service worker
    network-first, cache fallback. offline에서도 마지막 화면이 열려요. */
-const CACHE = "hyejeong-hq-v3-28";
+const CACHE = "hyejeong-hq-v4-0";
 const CORE = [
   "./",
   "./index.html",
-  "./house-bg.webp?v=3-28",
+  "./house-bg.webp?v=4-0",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
-  "./sprites/bear.webp",
-  "./sprites/fox.webp",
-  "./sprites/shiba.webp",
-  "./sprites/penguin.webp",
-  "./sprites/rabbit.webp",
-  "./sprites/cat.webp",
-  "./sprites/koala.webp",
-  "./sprites/redpanda.webp",
-  "./sprites/owl.webp",
-  "./sprites/desk-muse.webp"
+  "./sprites/bear.webp","./sprites/bear-back.webp","./sprites/bear-side.webp",
+  "./sprites/fox.webp","./sprites/fox-back.webp","./sprites/fox-side.webp",
+  "./sprites/shiba.webp","./sprites/shiba-back.webp","./sprites/shiba-side.webp",
+  "./sprites/penguin.webp","./sprites/penguin-back.webp","./sprites/penguin-side.webp",
+  "./sprites/rabbit.webp","./sprites/rabbit-back.webp","./sprites/rabbit-side.webp",
+  "./sprites/cat.webp","./sprites/cat-back.webp","./sprites/cat-side.webp",
+  "./sprites/koala.webp","./sprites/koala-back.webp","./sprites/koala-side.webp",
+  "./sprites/redpanda.webp","./sprites/redpanda-back.webp","./sprites/redpanda-side.webp",
+  "./sprites/owl.webp","./sprites/owl-back.webp","./sprites/owl-side.webp"
 ];
 
 self.addEventListener("install", (e) => {
