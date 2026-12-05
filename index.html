@@ -1707,6 +1707,7 @@
     { k: "upload",   em: "⬆️", t: "업로드 + 설명·태그", s: "설명 첫 2줄에 곡 리스트 · 쇼츠 연계" }
   ];
   var UPLOAD_SEED = [
+    { d: "2026-12-05", theme: "spin", kind: "롱폼", title: "듣자마자 여기가 스피닝 클래스｜스피닝음악 132→152 BPM / 32카운트, 체지방 날리는 33분", url: "https://youtu.be/NqSfz9InZFY" },
     { d: "2026-12-04", theme: "kpop", kind: "롱폼", title: "트레이너가 직접 말아준 K-POP 클럽 리믹스｜운동할 때 듣는 노래, 첫 비트부터 텐션 터지는 30분", url: "https://youtu.be/bqNaWAv5e84" },
     { d: "2026-12-03", theme: "gym",  kind: "롱폼", title: "트레이너가 말아주는 등·어깨 펌핑 EDM｜등운동할 때 듣는 노래, 광배가 찢어지는 30분", url: "https://youtu.be/Y95hqBzmMjg" },
     { d: "2026-12-02", theme: "wgt",  kind: "롱폼", title: "트레이너가 직접 뽑아주는 묵직한 웨이트 EDM｜쇠질할 때 듣는 노래, 세트가 달라지는 32분", url: "https://youtu.be/onZbXg5XSpU" },
@@ -1762,7 +1763,10 @@
     // 2026-12-02 제목 리뉴얼(검색어 포함 최종 제목) — 옛 제목은 새 제목으로, 빠진 기록(12/02 웨이트)은 한 번만 더해요
     var RENAME_TAG = "2026-12-02-final.v3";
     if (m.rtag !== RENAME_TAG){
-      [UPLOAD_SEED[1], UPLOAD_SEED[2]].forEach(function(p){
+      ["https://youtu.be/z-r5gTzL98E", "https://youtu.be/onZbXg5XSpU"].forEach(function(url){
+        var p = null;
+        UPLOAD_SEED.forEach(function(s){ if (s.url === url) p = s; });
+        if (!p) return;
         var hit = null;
         m.uploads.forEach(function(u){ if (u && u.url === p.url) hit = u; });
         if (hit) hit.title = p.title;
