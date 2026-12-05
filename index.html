@@ -3299,6 +3299,40 @@
     NAV[e[1]].nb.push(e[0]);
   });
 
+  /* 그림에 문이 그려지지 않은 방 — 그 방 담당만 드나들어요 (벽을 뚫고 지나가지 않게) */
+  var ISLANDS = [
+    { rooms: ["jiphwi", "claude"], kinds: ["bear", "fox"] },
+    { rooms: ["shopping"],         kinds: ["penguin"] },
+    { rooms: ["music"],            kinds: ["redpanda"] }
+  ];
+  function roomAllowedFor(kind, room){
+    for (var i = 0; i < ISLANDS.length; i++){
+      if (ISLANDS[i].rooms.indexOf(room) < 0) continue;
+      return ISLANDS[i].kinds.indexOf(kind) >= 0;
+    }
+    return true;
+  }
+  /* 그 캐릭터가 서 있어도 되는 방인지 — 문이 없는 방 담당은 자기 방 안 좌석만 써요 */
+  function seatInIsland(kind, st){
+    var mine = null;
+    for (var i = 0; i < ISLANDS.length; i++){
+      if (ISLANDS[i].kinds.indexOf(kind) >= 0){ mine = ISLANDS[i]; break; }
+    }
+    if (!mine) return true;
+    var id = st.nav || nearestNav(st.x, st.y);
+    var n = NAV[id];
+    return !!(n && mine.rooms.indexOf(n.room) >= 0);
+  }
+
+  function islandPool(kind, ids){
+    var mine = null;
+    for (var i = 0; i < ISLANDS.length; i++){
+      if (ISLANDS[i].kinds.indexOf(kind) >= 0){ mine = ISLANDS[i]; break; }
+    }
+    if (mine) return ids.filter(function(id){ return mine.rooms.indexOf(NAV[id].room) >= 0; });
+    return ids.filter(function(id){ return roomAllowedFor(kind, NAV[id].room); });
+  }
+
   /* 계단 디딤판 폴리라인 — 한 단씩 오르내리는 바운스에 써요 */
   var STAIR_KEYS = ["st0","st1","st2","st3","st4","st5","st6","st7","st8","st9","st10","st11"];
   var STAIR_PTS = STAIR_KEYS.map(function(k){ return { x: NAV[k].x, y: NAV[k].y }; });
@@ -4351,6 +4385,8 @@
   CAST.forEach(function(a, idx){
     a.slot = idx;
     var st0 = seatFor(a, activeMode());
+    /* 쉬는 자리가 방 밖이면(라운지 소파 등) 문이 없는 방 담당은 제 방 자리에서 시작해요 */
+    if (!seatInIsland(a.kind, st0)) st0 = seatFor(a, "working");
     a.x = st0.x; a.y = st0.y;
     a.tx = st0.x; a.ty = st0.y;
     a.px = 0; a.py = 0; a.ps = 1; a.depth = 1;
@@ -4917,27 +4953,6 @@
     music: ["57", "58", "59", "60"]
   };
 
-  /* 그림에 문이 그려지지 않은 방 — 그 방 담당만 드나들어요 (벽을 뚫고 지나가지 않게) */
-  var ISLANDS = [
-    { rooms: ["jiphwi", "claude"], kinds: ["bear", "fox"] },
-    { rooms: ["shopping"],         kinds: ["penguin"] },
-    { rooms: ["music"],            kinds: ["redpanda"] }
-  ];
-  function roomAllowedFor(kind, room){
-    for (var i = 0; i < ISLANDS.length; i++){
-      if (ISLANDS[i].rooms.indexOf(room) < 0) continue;
-      return ISLANDS[i].kinds.indexOf(kind) >= 0;
-    }
-    return true;
-  }
-  function islandPool(kind, ids){
-    var mine = null;
-    for (var i = 0; i < ISLANDS.length; i++){
-      if (ISLANDS[i].kinds.indexOf(kind) >= 0){ mine = ISLANDS[i]; break; }
-    }
-    if (mine) return ids.filter(function(id){ return mine.rooms.indexOf(NAV[id].room) >= 0; });
-    return ids.filter(function(id){ return roomAllowedFor(kind, NAV[id].room); });
-  }
 
   /* 목적지 노드를 고르고, 그 노드까지 계단을 밟는 경로를 넣어요 */
   function goTo(a, nodeId){
@@ -4969,8 +4984,14 @@
       var from = nearestNavFor(a.kind, a.x, a.y);
       var want = st.nav || nearestNavFor(a.kind, st.x, st.y);
       a.wp = pathTo(from, want);
-      if (from === want && a.wp.length === 0){
-        a.wp = [];
+      /* 문이 없는 방 담당은 그 방 밖 좌석(라운지 등)으로 벽을 뚫고 가지 않아요 — 제 방에 머물러요 */
+      if (from !== want && !a.wp.length){
+        var home = seatFor(a, "working");
+        var hn2 = home.nav || nearestNavFor(a.kind, home.x, home.y);
+        a.anchor = { x: home.x, y: home.y };
+        a.tx = home.x; a.ty = home.y;
+        a.wp = pathTo(from, hn2);
+        want = hn2;
       }
       a.routeId = want;
       return;
@@ -5099,6 +5120,8 @@
   /* 제자리에 앉아 일하거나 쉬어요 */
   function stepAtSeat(a, dt, t, mode){
     var st = seatFor(a, mode);
+    /* 문이 없는 방 담당은 방 밖 좌석으로 걸어가지 않고 제 방 자리에 머물러요 */
+    if (!seatInIsland(a.kind, st)) st = seatFor(a, "working");
     a.pose = st.pose;
     a.seatView = st.view || "front";
     var d = stepMove(a, st.x, st.y, mode === "working" ? 6.2 : 5.2, dt, t);
