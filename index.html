@@ -1032,7 +1032,7 @@
       </div>
 
       <div class="map" id="map">
-        <img class="scene" id="scene" src="./house-bg.webp?v=4-5" width="1240" height="1653" alt="따뜻한 월넛 바닥과 크림색 반벽으로 된 2층 아이소메트릭 비서실 사옥 — 2층에 지휘실·클로드·뮤즈 서재·영상방·운동방, 1층에 라운지·회원관리·쇼핑·살림·음악 스튜디오, 두 층을 잇는 나무 계단">
+        <img class="scene" id="scene" src="./house-bg.webp?v=4-6" width="1240" height="1653" alt="따뜻한 월넛 바닥과 크림색 반벽으로 된 2층 아이소메트릭 비서실 사옥 — 2층에 지휘실·클로드·뮤즈 서재·영상방·운동방, 1층에 라운지·회원관리·쇼핑·살림·음악 스튜디오, 두 층을 잇는 나무 계단">
         <div class="shine" aria-hidden="true"></div>
         <canvas class="actors" id="actors" aria-hidden="true"></canvas>
         <div class="mood" id="moodPill" aria-hidden="true">❄️ 겨울 시즌 · 🌙 밤 조명</div>
@@ -1047,7 +1047,6 @@
         <button class="pin" type="button" data-target="members" style="--l:52.2%;--t:68.8%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
         <button class="pin" type="button" data-target="shopping" style="--l:30.8%;--t:84.0%;--d:1.8s" aria-label="쇼핑·살림 방으로 들어가기">🛍️ 쇼핑·살림</button>
         <button class="pin music" type="button" data-target="music" style="--l:76.2%;--t:85.6%;--d:4.2s" aria-label="음악·유튜브 방으로 들어가기">🎧 음악</button>
-        <button class="pin moodbtn" type="button" id="studioMoodPin" style="--l:79.2%;--t:76.0%;--d:2.7s" aria-pressed="false" aria-label="음악 스튜디오 무드등 켜기" title="스튜디오 무드등">🌙</button>
       </div>
       <p class="maphint">🖐️ 방 배지를 누르면 그 방으로 · 캐릭터를 누르면 근황을 알려줘요</p>
 
@@ -1800,10 +1799,9 @@
 
   function musicHTML(room){
     return '<div class="card" id="studio-mood-card">' +
-        '<div class="card-head"><h3>🎧 스튜디오 무드등</h3><span class="count" id="studioMoodState">꺼짐</span></div>' +
-        '<p class="studio-cap">왼쪽 아래 <b>음악 스튜디오</b> 방만 따로 어둡게 내려가는 조명이에요. 켜면 무드 스탠드 램프와 아치 복도 불빛, 스피커 <b>우퍼 진동 링</b>·장비 <b>LED</b>·<b>이퀄라이저 스펙트럼</b>이 훨씬 또렷하게 빛나요.</p>' +
-        '<button class="moodbtn" type="button" id="studioMoodBtn" aria-pressed="false">🌙 스튜디오 무드등 켜기</button>' +
-        '<p class="mg-note">지도 위 스튜디오 앞 <b>🌙</b> 배지로도 바로 켜고 끌 수 있어요. 설정은 이 브라우저에 저장돼요.</p>' +
+        '<div class="card-head"><h3>🎧 스튜디오 조명</h3><span class="count" id="studioMoodState">자동</span></div>' +
+        '<p class="studio-cap"><b>일할 때</b> 모드가 되면 왼쪽 아래 <b>음악 스튜디오</b> 방만 자동으로 어두워지고, 스탠드 램프·스피커 <b>우퍼 진동 링</b>·장비 <b>LED</b>·<b>이퀄라이저</b> 불빛만 살아나요. <b>쉴 때·놀 때</b>는 다른 방과 같은 밝기로 돌아와요.</p>' +
+        '<p class="mg-note">따로 켜고 끄는 버튼 없이 캐릭터 모드를 따라가요.</p>' +
       '</div>' +
       '<div class="card" id="music-daily">' +
         '<div class="card-head"><h3>📅 데일리 플레이리스트</h3><span class="count" id="plCount">0/4</span></div>' +
@@ -2606,42 +2604,12 @@
   byId("rooms").innerHTML = ROOMS.map(roomHTML).join("");
   initMusic();
 
-  /* ================= 🎧 스튜디오 무드등 ================= */
+  /* ================= 🎧 스튜디오 조명 (일할 때 자동) ================= */
   function paintStudioMood(){
     var on = studioMoodOn();
-    var card = byId("studioMoodBtn");
-    if (card){
-      card.setAttribute("aria-pressed", on ? "true" : "false");
-      card.textContent = on ? "🌙 스튜디오 무드등 끄기" : "🌙 스튜디오 무드등 켜기";
-    }
     var st = byId("studioMoodState");
-    if (st) st.textContent = on ? "켜짐" : "꺼짐";
-    var pin = byId("studioMoodPin");
-    if (pin){
-      pin.setAttribute("aria-pressed", on ? "true" : "false");
-      pin.setAttribute("aria-label", on ? "음악 스튜디오 무드등 끄기" : "음악 스튜디오 무드등 켜기");
-      pin.textContent = "🌙";
-    }
+    if (st) st.textContent = on ? "일할 때 · 어둑하게" : "다른 방과 같은 밝기";
   }
-  function toggleStudioMood(){
-    state.studioMood = !state.studioMood;
-    save();
-    paintStudioMood();
-    if (!rafId) renderOnce();
-    toast(state.studioMood ? "스튜디오 무드등을 켰어요 🌙" : "스튜디오 무드등을 껐어요 ☀️");
-  }
-  (function bindStudioMood(){
-    ['studioMoodBtn', 'studioMoodPin'].forEach(function(id){
-      var b = byId(id);
-      if (!b) return;
-      b.addEventListener("click", function(e){
-        e.preventDefault();
-        e.stopPropagation();
-        toggleStudioMood();
-      });
-    });
-    paintStudioMood();
-  })();
 
   if (!storageOK) {
     var warn = document.createElement("p");
@@ -3160,6 +3128,7 @@
     if (chip) chip.textContent = "🎭 " + (MODE_EMOJI[active] + " " + MODE_NAME[active]);
     var now = byId("modeNow");
     if (now) now.textContent = MODE_NAME[active];
+    if (typeof paintStudioMood === "function") paintStudioMood();
 
     var cap = byId("modeCap");
     if (!cap) return;
@@ -3282,14 +3251,15 @@
     "59": { x: 64.8, y: 86.6, zone: "1f", room: "music" },    // 스튜디오 스툴 앞
     "60": { x: 72.4, y: 86.8, zone: "1f", room: "music" },    // 스튜디오 오른쪽
     /* v4.5 — 배경 그림에 뚫은 아치문 4개. 문 안쪽/바깥쪽을 잇는 노드예요 */
-    "d1a": { x: 56.5, y: 28.6, zone: "2f", room: "claude" },  // 클로드 ↔ 뮤즈 문 (클로드 쪽)
-    "d1b": { x: 61.5, y: 27.9, zone: "2f", room: "muse" },    // 클로드 ↔ 뮤즈 문 (서재 쪽)
+    "d1a": { x: 57.8, y: 28.6, zone: "2f", room: "claude" },  // v4.6 넓은 아치 (클로드 쪽 문턱)
+    "d1b": { x: 61.8, y: 28.4, zone: "2f", room: "muse" },    // v4.6 넓은 아치 (서재 쪽 문턱)
     "d2a": { x: 66.9, y: 46.1, zone: "2f", room: "conor" },   // 코너 해리스 ↔ 계단 문 (영상방 쪽)
     "d2b": { x: 71.3, y: 40.2, zone: "2f", room: "muse" },    // 코너 해리스 ↔ 계단 문 (계단참)
-    "d3":  { x: 17.3, y: 73.5, zone: "1f", room: "lounge" },  // 쇼핑·살림 ↔ 라운지 문
-    "d4s": { x: 77.4, y: 76.0, zone: "1f", room: "music" },   // 음악 스튜디오 문 앞
-    "d4a": { x: 75.2, y: 72.2, zone: "1f", room: "music" },   // 음악 스튜디오 문 안쪽
-    "d4b": { x: 75.2, y: 66.4, zone: "1f", room: "members" }  // 음악 스튜디오 문 바깥(복도)
+    "d3":  { x: 19.4, y: 74.4, zone: "1f", room: "lounge" },  // v4.6 쇼핑·살림 ↔ 라운지 안쪽 넓은 아치
+    "d3b": { x: 17.9, y: 81.0, zone: "1f", room: "shopping" }, // v4.6 아치 문턱(살림 쪽)
+    "d4s": { x: 81.5, y: 80.0, zone: "1f", room: "music" },   // v4.6 스튜디오 안 문 앞
+    "d4a": { x: 81.5, y: 76.5, zone: "1f", room: "music" },   // v4.6 넓은 아치 안쪽
+    "d4b": { x: 81.5, y: 71.2, zone: "1f", room: "members" }  // v4.6 계단 아래 복도
   };
   var NAV_IDS = Object.keys(NAV);
   NAV_IDS.forEach(function(k){ NAV[k].nb = []; });
@@ -3309,7 +3279,7 @@
     /* v4.5 — 새로 뚫은 아치문으로 9개 방이 전부 이어져요 */
     ["c1","d1a"],["d1a","d1b"],["d1b","9"],
     ["16","d2a"],["d2a","d2b"],["d2b","st0"],
-    ["49","d3"],["d3","55"],
+    ["49","d3"],["d3","d3b"],["d3b","55"],
     ["d4s","60"],["d4s","d4a"],["d4a","d4b"],["d4b","40"],["d4b","41"]
   ];
   NAV_LINK.forEach(function(e){
@@ -4087,7 +4057,7 @@
     pad:    { x: 54.6, y: 77.4 },
     eq:     { x0: 55.6, x1: 61.2, y: 71.2, h: 2.6 }
   };
-  function studioMoodOn(){ return !!state.studioMood; }
+  function studioMoodOn(){ return activeMode() === "working"; }
 
   function studioPath(){
     var p = STUDIO.poly;
@@ -4121,10 +4091,6 @@
       g.addColorStop(0.55, "rgba(11,13,32,0.62)");
       g.addColorStop(1, "rgba(16,18,40,0.40)");
       CX.fillStyle = g;
-      CX.fillRect(0, 0, VIEW.w, fullH);
-    } else {
-      var dk = th.band === "night" ? 0.10 : 0.05;
-      CX.fillStyle = "rgba(24,22,46," + dk.toFixed(3) + ")";
       CX.fillRect(0, 0, VIEW.w, fullH);
     }
 
