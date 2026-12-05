@@ -3646,7 +3646,7 @@
       koala:   { x: 53.0, y: 47.8, face: 1,  pose: "bag",   view: "side",  nav: "15" },  // 영상방 쿠션 — TV 쪽으로 앉은 옆모습
       redpanda:{ x: 63.4, y: 81.8, face: 1,  pose: "stool", view: "back",  nav: "59" },  // 스튜디오 스툴 — 콘솔을 보는 뒷모습
       owl:     { x: 66.6, y: 29.6, face: -1, pose: "chair", view: "side",  nav: "10" },  // 서재 가죽의자 좌판
-      booey:   { x: 76.1, y: 33.4, face: -1, pose: "stool", view: "side",  nav: "12" }   // v4.7 서재 원형 테이블 옆 쿠션 스툴
+      booey:   { x: 76.0, y: 33.5, face: -1, pose: "stool", view: "side",  nav: "12" }   // v4.8 서재 원형 테이블 옆 쿠션 스툴(착석)
     },
     resting: {
       rabbit:  { x: 20.8, y: 62.6, face: 1,  pose: "sofa",  view: "side",  nav: "48" },
@@ -3659,8 +3659,8 @@
       penguin: { x: 21.8, y: 80.9, face: 1,  pose: "stool", view: "back",  nav: "55" },
       koala:   { x: 53.0, y: 47.8, face: 1,  pose: "bag",   view: "side",  nav: "15" },
       redpanda:{ x: 65.4, y: 84.8, face: 1,  pose: "mat",   view: "front", nav: "59" },
-      owl:     { x: 70.0, y: 33.6, face: 1,  pose: "stand", view: "side",  nav: "11" },
-      booey:   { x: 76.1, y: 33.4, face: -1, pose: "stool", view: "side",  nav: "12" }   // 제 스툴에서 잠깐 쉬기
+      owl:     { x: 66.6, y: 29.6, face: -1, pose: "chair", view: "side",  nav: "10" },  // 가죽의자에 기대어 쉬기
+      booey:   { x: 76.0, y: 33.5, face: -1, pose: "stool", view: "side",  nav: "12" }   // 제 스툴에 앉아 잠깐 쉬기
     }
   };
 
@@ -4604,17 +4604,23 @@
     if (!img || !img.complete || !img.naturalWidth) return;
 
     var flip = (view === "side") ? -dirSign : dirSign;
+    var sitCrop = (a.kind === "booey" && seated > 0.35) ? 0.83 : 1;
     CX.save();
     CX.translate(x, y - bob - hop);
     CX.rotate(tilt);
     CX.scale(flip * sx * breathe, sy * breathe);
-    CX.drawImage(img, -ww / 2, -hh, ww, hh);
+    if (sitCrop < 1){
+      CX.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight * sitCrop,
+        -ww / 2, -hh * sitCrop, ww, hh * sitCrop);
+    } else {
+      CX.drawImage(img, -ww / 2, -hh, ww, hh);
+    }
 
     // 머리 부분만 따로 조금 돌려서 끄덕임·갸우뚱을 만들어요
     var headFrac = 0.47;
     var hhHead = hh * headFrac;
     CX.save();
-    CX.translate(0, -hh + hhHead + Math.cos(nod) * 0.4);
+    CX.translate(0, -hh * sitCrop + hhHead + Math.cos(nod) * 0.4);
     CX.rotate(nod);
     CX.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight * headFrac,
       -ww / 2, -hhHead, ww, hhHead);
