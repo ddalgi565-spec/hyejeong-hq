@@ -4024,14 +4024,14 @@
     CX.globalCompositeOperation = "source-over";
 
     /* 5) 작은 음표 입자 */
-    CX.font = '700 ' + (3.4 * s) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif';
+    CX.font = '700 ' + (4.2 * s) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif';
     CX.textAlign = "center";
     for (var m = 0; m < 7; m++){
       var src = STUDIO.speakers[m % 2];
       var tt = (t * 0.42 + m * 0.37) % 1;
       var nx = src.x / 100 * W + Math.sin((t * 0.9 + m) * 1.4) * 3.4 * s + (m - 3) * 1.2 * s;
       var ny = src.y / 100 * H - tt * 15 * s - 1.5 * s;
-      CX.globalAlpha = (1 - tt) * 0.55 * k;
+      CX.globalAlpha = (1 - tt) * 0.72 * k;
       CX.fillStyle = m % 2 ? "#FFE2A8" : "#BFE6FF";
       CX.fillText(m % 3 === 0 ? "♪" : "♫", nx, ny);
     }
@@ -4983,7 +4983,7 @@
 
     /* 음악 스튜디오 계절 소품 (왼쪽 앞 바닥) */
     CX.save();
-    CX.translate(0.0680 * VIEW.w, 1.0960 * VIEW.h);
+    CX.translate(0.1050 * VIEW.w, 1.1060 * VIEW.h);
     CX.scale(s * 0.62, s * 0.62);
     drawMiniSeasonProp(t, season);
     CX.restore();
