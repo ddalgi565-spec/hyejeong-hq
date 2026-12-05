@@ -218,7 +218,7 @@
 
   /* ---------- 3D map ---------- */
   .map{
-    position:relative;aspect-ratio:1240 / 1653;border-radius:24px;overflow:hidden;
+    position:relative;aspect-ratio:1240 / 1240;border-radius:24px;overflow:hidden;
     border:1px solid var(--line);background:#EFE6D7;
     box-shadow:0 22px 44px -30px rgba(80,52,26,.85);
     isolation:isolate;
@@ -241,11 +241,11 @@
     transform:translate(-50%,-50%);
     appearance:none;-webkit-appearance:none;
     display:inline-flex;align-items:center;gap:4px;
-    padding:4px 8px 4px 7px;border-radius:999px;
+    padding:2.8px 6px 2.8px 5px;border-radius:999px;
     border:1px solid rgba(255,240,214,.20);
     background:rgba(34,28,22,.68);
     -webkit-backdrop-filter:blur(7px) saturate(1.1);backdrop-filter:blur(7px) saturate(1.1);
-    color:#F7EEDF;font-size:10.2px;font-weight:800;letter-spacing:-.35px;line-height:1;
+    color:#F7EEDF;font-size:8.6px;font-weight:800;letter-spacing:-.4px;line-height:1;
     white-space:nowrap;cursor:pointer;
     text-shadow:0 1px 2px rgba(0,0,0,.45);
     box-shadow:0 8px 18px -8px rgba(24,14,6,.85), inset 0 1px 0 rgba(255,255,255,.16);
@@ -258,7 +258,7 @@
   .pin::after{content:"";position:absolute;inset:-8px -4px;border-radius:999px}
   .pin:active{background:rgba(26,20,15,.85);transform:translate(-50%,-50%) scale(.97)}
   .pin:focus-visible{outline:2px solid rgba(255,226,170,.9);outline-offset:2px}
-  @media (max-width:380px){.pin{font-size:9.2px;padding:3.5px 7px;gap:3px;letter-spacing:-.5px}}
+  @media (max-width:380px){.pin{font-size:8.1px;padding:2.6px 5.4px;gap:2.4px;letter-spacing:-.5px}}
   .pin.muse{
     background:rgba(46,34,26,.72);
     border-color:rgba(255,210,140,.30);color:#FFEBC8;
@@ -1032,21 +1032,19 @@
       </div>
 
       <div class="map" id="map">
-        <img class="scene" id="scene" src="./house-bg.webp?v=4-7" width="1240" height="1653" alt="따뜻한 월넛 바닥과 크림색 반벽으로 된 2층 아이소메트릭 비서실 사옥 — 2층에 지휘실·클로드·뮤즈·부이 서재·영상방·운동방, 1층에 라운지·회원관리·쇼핑·살림·음악 스튜디오, 두 층을 잇는 나무 계단">
+        <img class="scene" id="scene" src="./house-bg.webp?v=5-0" width="1240" height="1240" alt="따뜻한 월넛 마루와 크림색 반벽으로 된 단층 팔각 오픈형 아이소메트릭 비서실 사옥 — 가운데 원형 라운지 소파를 둘레로 지휘실·클로드·뮤즈·부이 서재·영상방·운동방·회원관리·쇼핑·살림·음악 스튜디오가 한 바닥에 이어져 있어요">
         <div class="shine" aria-hidden="true"></div>
         <canvas class="actors" id="actors" aria-hidden="true"></canvas>
         <div class="mood" id="moodPill" aria-hidden="true">❄️ 겨울 시즌 · 🌙 밤 조명</div>
-        <span class="floortag" style="--l:10.4%;--t:13.6%" aria-hidden="true">2F</span>
-        <span class="floortag" style="--l:10.4%;--t:54.4%" aria-hidden="true">1F</span>
-        <button class="pin" type="button" data-target="jiphwi" style="--l:33.0%;--t:16.6%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
-        <button class="pin" type="button" data-target="claude" style="--l:55.6%;--t:17.2%;--d:.6s" aria-label="클로드 방으로 들어가기">🤖 클로드</button>
-        <button class="pin muse" type="button" data-target="muse" style="--l:72.6%;--t:21.0%;--d:1.5s" aria-label="뮤즈·부이 방으로 들어가기">✨ 뮤즈·부이</button>
-        <button class="pin" type="button" data-target="conor" style="--l:66.0%;--t:42.6%;--d:3.6s" aria-label="코너 해리스 방으로 들어가기">🎬 코너 해리스</button>
-        <button class="pin" type="button" data-target="health" style="--l:23.2%;--t:36.0%;--d:1.2s" aria-label="건강·운동 방으로 들어가기">💪 건강·운동</button>
-        <button class="pin" type="button" data-target="lounge" style="--l:31.8%;--t:68.0%;--d:2.4s" aria-label="라운지로 들어가기">☕ 라운지</button>
-        <button class="pin" type="button" data-target="members" style="--l:52.2%;--t:68.8%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
-        <button class="pin" type="button" data-target="shopping" style="--l:30.8%;--t:84.0%;--d:1.8s" aria-label="쇼핑·살림 방으로 들어가기">🛍️ 쇼핑·살림</button>
-        <button class="pin music" type="button" data-target="music" style="--l:76.2%;--t:85.6%;--d:4.2s" aria-label="음악·유튜브 방으로 들어가기">🎧 음악</button>
+        <button class="pin" type="button" data-target="jiphwi" style="--l:47.0%;--t:8.6%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
+        <button class="pin" type="button" data-target="claude" style="--l:73.0%;--t:13.4%;--d:.6s" aria-label="클로드 방으로 들어가기">🤖 클로드</button>
+        <button class="pin muse" type="button" data-target="muse" style="--l:86.0%;--t:32.4%;--d:1.5s" aria-label="뮤즈·부이 방으로 들어가기">✨ 뮤즈·부이</button>
+        <button class="pin" type="button" data-target="conor" style="--l:21.5%;--t:39.0%;--d:3.6s" aria-label="코너 해리스 방으로 들어가기">🎬 코너 해리스</button>
+        <button class="pin" type="button" data-target="health" style="--l:25.0%;--t:17.0%;--d:1.2s" aria-label="건강·운동 방으로 들어가기">💪 건강·운동</button>
+        <button class="pin" type="button" data-target="lounge" style="--l:48.0%;--t:34.6%;--d:2.4s" aria-label="라운지로 들어가기">☕ 라운지</button>
+        <button class="pin" type="button" data-target="members" style="--l:62.5%;--t:82.6%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
+        <button class="pin" type="button" data-target="shopping" style="--l:25.0%;--t:57.6%;--d:1.8s" aria-label="쇼핑·살림 방으로 들어가기">🛍️ 쇼핑·살림</button>
+        <button class="pin music" type="button" data-target="music" style="--l:86.5%;--t:52.0%;--d:4.2s" aria-label="음악·유튜브 방으로 들어가기">🎧 음악</button>
       </div>
       <p class="maphint">🖐️ 방 배지를 누르면 그 방으로 · 캐릭터를 누르면 근황을 알려줘요</p>
 
@@ -3185,7 +3183,7 @@
   var particles = [];
 
   /* ============ 3D 아이소메트릭 깊이 ============ */
-  var DEPTH_TOP = 0.16, DEPTH_BOTTOM = 0.90;   // 화면 맨 뒤(2층 창가) ~ 맨 앞(1층 살림방)
+  var DEPTH_TOP = 0.16, DEPTH_BOTTOM = 0.90;   // 화면 맨 뒤(팔각 뒤 창가) ~ 맨 앞(회원관리 책상)
   var Y_METRIC = 1.47;                          // 세로 이동은 가로의 0.68배 — 아이소메트릭 바닥
   var MIN_SEP = 11.6;                            // 캐릭터끼리 지키는 최소 간격
 
@@ -3197,91 +3195,113 @@
     return clampNum(0.78 + k * 0.34, 0.76, 1.14);
   }
 
-  /* ---- 바닥 복도 그래프: 2층 · 나무 계단 · 1층 ---- */
-  /* x, y = 발끝 기준 %, zone = 2f·stair·1f, room = 배회 범위 */
+  /* ---- 바닥 복도 그래프 (v5.0 단층 팔각 오픈형) ---- */
+  /* x, y = 발끝 기준 %, zone = 1f. 가운데 라운지 원형 러그를 빙 도는 링 복도 + 방마다 들어가는 곁길 */
   var NAV = {
-    "0":  { x: 17.4, y: 32.4, zone: "2f", room: "jiphwi" },   // 지휘실 왼쪽
-    "1":  { x: 22.8, y: 33.5, zone: "2f", room: "jiphwi" },   // 지휘실 의자 앞
-    "2":  { x: 28.8, y: 32.9, zone: "2f", room: "jiphwi" },   // 지휘실 러그
-    "3":  { x: 35.0, y: 33.1, zone: "2f", room: "jiphwi" },   // 지휘실 오른쪽
-    "4":  { x: 38.8, y: 36.2, zone: "2f", room: "claude" },   // 클로드 문턱
-    "5":  { x: 44.8, y: 38.4, zone: "2f", room: "claude" },   // 복도 (벽 끝 아래)
-    "6":  { x: 48.6, y: 37.6, zone: "2f", room: "claude" },   // 복도 (클로드 벽 아래)
-    "8":  { x: 57.0, y: 33.2, zone: "2f", room: "muse" },     // 복도 (서재 앞)
-    "9":  { x: 61.4, y: 33.7, zone: "2f", room: "muse" },     // 서재 입구
-    "10": { x: 66.4, y: 34.3, zone: "2f", room: "muse" },     // 서재 앞
-    "11": { x: 71.4, y: 34.9, zone: "2f", room: "muse" },     // 서재 오른쪽
-    "12": { x: 75.2, y: 36.6, zone: "2f", room: "muse" },     // 계단 앞
-    "c1": { x: 45.4, y: 33.2, zone: "2f", room: "claude" },   // 클로드 의자 앞
-    "13": { x: 44.8, y: 50.4, zone: "2f", room: "conor" },    // 운동방↔영상방 통로
-    "14": { x: 47.2, y: 46.4, zone: "2f", room: "conor" },    // 영상방 러그 왼쪽
-    "15": { x: 52.8, y: 49.4, zone: "2f", room: "conor" },    // 영상방 러그
-    "16": { x: 60.8, y: 49.0, zone: "2f", room: "conor" },    // 영상방 오른쪽
-    "17": { x: 38.6, y: 50.6, zone: "2f", room: "health" },   // 운동방 문턱
-    "18": { x: 31.0, y: 50.0, zone: "2f", room: "health" },   // 운동방 앞 복도
-    "19": { x: 24.6, y: 47.2, zone: "2f", room: "health" },   // 운동 매트
-    "20": { x: 16.4, y: 45.4, zone: "2f", room: "health" },   // 운동방 왼쪽
-    "st0": { x: 76.9, y: 40.9, zone: "stair", room: "stair" },
-    "st1": { x: 75.2, y: 43.9, zone: "stair", room: "stair" },
-    "st2": { x: 73.6, y: 46.9, zone: "stair", room: "stair" },
-    "st3": { x: 72.0, y: 49.9, zone: "stair", room: "stair" },
-    "st4": { x: 70.5, y: 52.9, zone: "stair", room: "stair" },
-    "st5": { x: 73.4, y: 56.4, zone: "stair", room: "stair" },
-    "st6": { x: 74.9, y: 57.4, zone: "stair", room: "stair" },
-    "st7": { x: 76.9, y: 59.1, zone: "stair", room: "stair" },
-    "st8": { x: 78.9, y: 60.8, zone: "stair", room: "stair" },
-    "st9": { x: 80.9, y: 62.5, zone: "stair", room: "stair" },
-    "st10": { x: 82.7, y: 64.9, zone: "stair", room: "stair" },
-    "st11": { x: 83.8, y: 67.6, zone: "stair", room: "stair" },
-    "40": { x: 80.4, y: 69.8, zone: "1f", room: "members" },  // 1층 계단 착지(계단 아래 바닥)
-    "41": { x: 68.6, y: 65.4, zone: "1f", room: "members" },  // 회원관리 뒤 복도
-    "42": { x: 62.2, y: 65.6, zone: "1f", room: "members" },  // 회원관리 오른쪽
-    "43": { x: 56.4, y: 67.2, zone: "1f", room: "members" },  // 회원관리 러그 오른쪽
-    "44": { x: 48.6, y: 67.2, zone: "1f", room: "members" },  // 회원관리 러그
-    "45": { x: 43.4, y: 67.8, zone: "1f", room: "members" },  // 회원관리 왼쪽
-    "46": { x: 38.4, y: 68.6, zone: "1f", room: "lounge" },   // 라운지 오른쪽
-    "47": { x: 32.4, y: 69.2, zone: "1f", room: "lounge" },   // 라운지 테이블 앞
-    "48": { x: 24.6, y: 69.4, zone: "1f", room: "lounge" },   // 라운지 소파 앞
-    "49": { x: 18.4, y: 69.4, zone: "1f", room: "lounge" },   // 라운지 왼쪽
-    "52": { x: 32.6, y: 84.2, zone: "1f", room: "shopping" }, // 살림 러그 오른쪽
-    "53": { x: 28.0, y: 85.2, zone: "1f", room: "shopping" }, // 살림 러그
-    "54": { x: 23.6, y: 85.8, zone: "1f", room: "shopping" }, // 살림 러그 왼쪽
-    "55": { x: 18.8, y: 84.9, zone: "1f", room: "shopping" }, // 살림 바닥 왼쪽
-    "57": { x: 58.2, y: 83.4, zone: "1f", room: "music" },    // 스튜디오 왼쪽 바닥
-    "58": { x: 59.4, y: 85.8, zone: "1f", room: "music" },    // 스튜디오 러그
-    "59": { x: 64.8, y: 86.6, zone: "1f", room: "music" },    // 스튜디오 스툴 앞
-    "60": { x: 72.4, y: 86.8, zone: "1f", room: "music" },    // 스튜디오 오른쪽
-    /* v4.5 — 배경 그림에 뚫은 아치문 4개. 문 안쪽/바깥쪽을 잇는 노드예요 */
-    "d1a": { x: 57.8, y: 28.6, zone: "2f", room: "claude" },  // v4.6 넓은 아치 (클로드 쪽 문턱)
-    "d1b": { x: 61.8, y: 28.4, zone: "2f", room: "muse" },    // v4.6 넓은 아치 (서재 쪽 문턱)
-    "d2a": { x: 66.9, y: 46.1, zone: "2f", room: "conor" },   // 코너 해리스 ↔ 계단 문 (영상방 쪽)
-    "d2b": { x: 71.3, y: 40.2, zone: "2f", room: "muse" },    // 코너 해리스 ↔ 계단 문 (계단참)
-    "d3":  { x: 19.4, y: 74.4, zone: "1f", room: "lounge" },  // v4.6 쇼핑·살림 ↔ 라운지 안쪽 넓은 아치
-    "d3b": { x: 17.9, y: 81.0, zone: "1f", room: "shopping" }, // v4.6 아치 문턱(살림 쪽)
-    "d4s": { x: 81.5, y: 80.0, zone: "1f", room: "music" },   // v4.6 스튜디오 안 문 앞
-    "d4a": { x: 81.5, y: 76.5, zone: "1f", room: "music" },   // v4.6 넓은 아치 안쪽
-    "d4b": { x: 81.5, y: 71.2, zone: "1f", room: "members" }  // v4.6 계단 아래 복도
+    /* --- 링 복도: 북 --- */
+    "n1": { x: 30.5, y: 34.0, zone: "1f", room: "health" },
+    "n2": { x: 36.5, y: 32.8, zone: "1f", room: "jiphwi" },
+    "n3": { x: 43.0, y: 32.0, zone: "1f", room: "jiphwi" },
+    "n4": { x: 50.0, y: 31.6, zone: "1f", room: "jiphwi" },
+    "n5": { x: 57.0, y: 31.8, zone: "1f", room: "claude" },
+    "n6": { x: 64.0, y: 32.8, zone: "1f", room: "claude" },
+    "n7": { x: 69.5, y: 35.5, zone: "1f", room: "muse" },
+    /* --- 링 복도: 동 --- */
+    "e1": { x: 70.0, y: 40.5, zone: "1f", room: "muse" },
+    "e2": { x: 69.5, y: 45.5, zone: "1f", room: "muse" },
+    "e3": { x: 68.5, y: 50.5, zone: "1f", room: "lounge" },
+    "e4": { x: 67.0, y: 55.0, zone: "1f", room: "music" },
+    /* --- 링 복도: 남 --- */
+    "s1": { x: 62.5, y: 59.5, zone: "1f", room: "music" },
+    "s2": { x: 56.5, y: 60.5, zone: "1f", room: "members" },
+    "s3": { x: 49.5, y: 61.0, zone: "1f", room: "members" },
+    "s4": { x: 42.5, y: 61.5, zone: "1f", room: "members" },
+    "s5": { x: 35.5, y: 62.0, zone: "1f", room: "shopping" },
+    "s6": { x: 29.5, y: 60.5, zone: "1f", room: "shopping" },
+    /* --- 링 복도: 서 --- */
+    "w1": { x: 30.0, y: 55.0, zone: "1f", room: "lounge" },
+    "w2": { x: 30.8, y: 49.0, zone: "1f", room: "lounge" },
+    "w3": { x: 31.5, y: 43.0, zone: "1f", room: "conor" },
+    "w4": { x: 31.5, y: 37.0, zone: "1f", room: "health" },
+    /* --- 🎯 지휘실 (12시) --- */
+    "j1": { x: 40.0, y: 29.0, zone: "1f", room: "jiphwi" },
+    "j2": { x: 47.5, y: 28.4, zone: "1f", room: "jiphwi" },
+    "j3": { x: 56.5, y: 27.6, zone: "1f", room: "jiphwi" },
+    "j4": { x: 58.0, y: 21.5, zone: "1f", room: "jiphwi" },
+    "jL": { x: 35.0, y: 22.4, zone: "1f", room: "jiphwi" },
+    "j6": { x: 38.2, y: 17.8, zone: "1f", room: "jiphwi" },
+    "j0": { x: 43.8, y: 17.0, zone: "1f", room: "jiphwi" },
+    /* --- 🤖 클로드 (1~2시) --- */
+    "c2": { x: 66.8, y: 32.2, zone: "1f", room: "claude" },
+    "c3": { x: 75.0, y: 29.8, zone: "1f", room: "claude" },
+    "c4": { x: 81.0, y: 27.6, zone: "1f", room: "claude" },
+    /* --- ✨ 뮤즈·부이 (3시) --- */
+    "m1": { x: 73.0, y: 35.5, zone: "1f", room: "muse" },
+    "m2": { x: 72.5, y: 41.0, zone: "1f", room: "muse" },
+    "m3": { x: 73.8, y: 47.6, zone: "1f", room: "muse" },
+    "m4": { x: 77.5, y: 51.0, zone: "1f", room: "muse" },
+    "m5": { x: 84.5, y: 55.8, zone: "1f", room: "muse" },
+    /* --- 🎧 음악 (4~5시) --- */
+    "u0": { x: 64.6, y: 68.4, zone: "1f", room: "music" },
+    "u1": { x: 70.0, y: 55.4, zone: "1f", room: "music" },
+    "u2": { x: 79.0, y: 53.5, zone: "1f", room: "music" },
+    "u3": { x: 69.5, y: 72.5, zone: "1f", room: "music" },
+    "u4": { x: 76.0, y: 76.5, zone: "1f", room: "music" },
+    /* --- 🏋️ 회원관리 (6시) --- */
+    "b1": { x: 42.5, y: 67.0, zone: "1f", room: "members" },
+    "b2": { x: 51.0, y: 67.0, zone: "1f", room: "members" },
+    "b3": { x: 59.0, y: 67.4, zone: "1f", room: "members" },
+    "b4": { x: 62.6, y: 72.0, zone: "1f", room: "members" },
+    "b7": { x: 38.0, y: 86.0, zone: "1f", room: "members" },
+    "b8": { x: 62.4, y: 86.4, zone: "1f", room: "members" },
+    "b5": { x: 51.0, y: 86.6, zone: "1f", room: "members" },
+    /* --- 🛍️ 쇼핑·살림 (7~8시) --- */
+    "h1": { x: 28.0, y: 63.5, zone: "1f", room: "shopping" },
+    "h2": { x: 29.0, y: 69.5, zone: "1f", room: "shopping" },
+    "h3": { x: 26.5, y: 75.5, zone: "1f", room: "shopping" },
+    "h4": { x: 21.0, y: 76.5, zone: "1f", room: "shopping" },
+    /* --- 🎬 코너 해리스 (9시) --- */
+    "t1": { x: 26.0, y: 41.5, zone: "1f", room: "conor" },
+    "t2": { x: 25.0, y: 47.0, zone: "1f", room: "conor" },
+    "t3": { x: 23.0, y: 51.5, zone: "1f", room: "conor" },
+    /* --- 💪 건강·운동 (10~11시) --- */
+    "f1": { x: 27.5, y: 36.0, zone: "1f", room: "health" },
+    "f2": { x: 29.0, y: 31.0, zone: "1f", room: "health" },
+    "f3": { x: 28.5, y: 25.5, zone: "1f", room: "health" },
+    "f4": { x: 21.0, y: 37.0, zone: "1f", room: "health" },
+    /* --- ☕ 라운지 (가운데) --- */
+    "l1": { x: 37.5, y: 49.5, zone: "1f", room: "lounge" },
+    "l2": { x: 57.5, y: 49.5, zone: "1f", room: "lounge" },
+    "l3": { x: 46.5, y: 56.5, zone: "1f", room: "lounge" },
+    "l4": { x: 57.2, y: 55.5, zone: "1f", room: "lounge" }
   };
   var NAV_IDS = Object.keys(NAV);
   NAV_IDS.forEach(function(k){ NAV[k].nb = []; });
 
-  /* 층간 이동은 오른쪽 나무 계단(st0~st10)으로만 이어져요 */
   var NAV_LINK = [
-    ["0","1"],["1","2"],["2","3"],["3","4"],
-    ["4","5"],["5","6"],["4","c1"],["8","9"],["9","10"],["10","11"],["11","12"],
-    ["13","14"],["14","15"],["15","16"],
-    ["13","17"],["17","18"],["18","19"],["19","20"],
-    ["12","st0"],["st0","st1"],["st1","st2"],["st2","st3"],["st3","st4"],["st4","st5"],["st5","st6"],
-    ["st6","st7"],["st7","st8"],["st8","st9"],["st9","st10"],["st10","st11"],
-    ["st11","40"],["40","41"],["41","42"],["42","43"],["43","44"],["44","45"],["45","46"],
-    ["46","47"],["47","48"],["48","49"],
-    ["52","53"],["53","54"],["54","55"],
-    ["57","58"],["58","59"],["59","60"],
-    /* v4.5 — 새로 뚫은 아치문으로 9개 방이 전부 이어져요 */
-    ["c1","d1a"],["d1a","d1b"],["d1b","9"],
-    ["16","d2a"],["d2a","d2b"],["d2b","st0"],
-    ["49","d3"],["d3","d3b"],["d3b","55"],
-    ["d4s","60"],["d4s","d4a"],["d4a","d4b"],["d4b","40"],["d4b","41"]
+    /* 가운데 라운지를 빙 도는 링 복도 */
+    ["n1","n2"],["n2","n3"],["n3","n4"],["n4","n5"],["n5","n6"],["n6","n7"],
+    ["n7","e1"],["e1","e2"],["e2","e3"],["e3","e4"],
+    ["e4","s1"],["s1","s2"],["s2","s3"],["s3","s4"],["s4","s5"],["s5","s6"],
+    ["s6","w1"],["w1","w2"],["w2","w3"],["w3","w4"],["w4","n1"],
+    /* 🎯 지휘실 */
+    ["n3","j1"],["n4","j2"],["n5","j3"],["j1","j2"],["j2","j3"],["j3","j4"],["j1","jL"],["jL","j6"],["j6","j0"],
+    /* 🤖 클로드 */
+    ["n6","c2"],["n7","c2"],["c2","c3"],["c3","c4"],
+    /* ✨ 뮤즈·부이 */
+    ["n7","m1"],["m1","m2"],["m2","m3"],["m3","m4"],["m4","m5"],["e1","m2"],
+    /* 🎧 음악 */
+    ["e4","u1"],["u1","u2"],["u3","u4"],["s1","u0"],["u0","u3"],
+    /* 🏋️ 회원관리 */
+    ["s2","b2"],["s3","b1"],["b1","b2"],["b2","b3"],["b3","b4"],["b7","b5"],["b5","b8"],["b8","b4"],
+    /* 🛍️ 쇼핑·살림 */
+    ["s6","h1"],["s5","h1"],["h1","h2"],["h2","h3"],["h3","h4"],
+    /* 🎬 코너 해리스 */
+    ["w3","t1"],["w2","t2"],["t1","t2"],["t2","t3"],
+    /* 💪 건강·운동 */
+    ["w4","f1"],["n1","f2"],["f1","f2"],["f2","f3"],["f1","f4"],["n2","f1"],
+    /* ☕ 라운지 */
+    ["w2","l1"],["e3","l2"],["s2","l3"],["l1","l3"],["l3","l4"],["l4","l2"]
   ];
   NAV_LINK.forEach(function(e){
     NAV[e[0]].nb.push(e[1]);
@@ -3318,65 +3338,17 @@
     return ids.filter(function(id){ return roomAllowedFor(kind, NAV[id].room); });
   }
 
-  /* 계단 디딤판 폴리라인 — 한 단씩 오르내리는 바운스에 써요 */
-  var STAIR_KEYS = ["st0","st1","st2","st3","st4","st5","st6","st7","st8","st9","st10","st11"];
-  var STAIR_PTS = STAIR_KEYS.map(function(k){ return { x: NAV[k].x, y: NAV[k].y }; });
-  var STAIR_SEG = [], STAIR_LEN = 0;
-  (function(){
-    for (var i = 0; i < STAIR_PTS.length - 1; i++){
-      var a = STAIR_PTS[i], b = STAIR_PTS[i + 1];
-      var dx = b.x - a.x, dy = (b.y - a.y) * Y_METRIC;
-      var L = Math.sqrt(dx * dx + dy * dy);
-      STAIR_SEG.push({ i: i, L: L, at: STAIR_LEN });
-      STAIR_LEN += L;
-    }
-  })();
-
-  /* 계단 위면 진행도(0~1)와 계단 폴리라인 위의 가장 가까운 점을 돌려줘요 */
+  /* v5.0 — 계단이 없는 단층이라 계단 관련 계산은 전부 꺼 두었어요 (다른 코드가 그대로 돌도록 자리만 남겨요) */
+  var STAIR_KEYS = [];
+  var STAIR_PTS = [], STAIR_SEG = [], STAIR_LEN = 0;
   function stairInfo(x, y){
-    var best = 1e9, bestT = 0, bestSeg = 0;
-    for (var i = 0; i < STAIR_SEG.length; i++){
-      var a = STAIR_PTS[i], b = STAIR_PTS[i + 1];
-      var ax = a.x, ay = a.y * Y_METRIC, bx = b.x, by = b.y * Y_METRIC;
-      var px = x, py = y * Y_METRIC;
-      var vx = bx - ax, vy = by - ay;
-      var t = ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy || 1);
-      t = clampNum(t, 0, 1);
-      var qx = ax + vx * t, qy = ay + vy * t;
-      var d = Math.sqrt((px - qx) * (px - qx) + (py - qy) * (py - qy));
-      if (d < best){ best = d; bestT = t; bestSeg = i; }
-    }
-    var k = (STAIR_SEG[bestSeg].at + STAIR_SEG[bestSeg].L * bestT) / (STAIR_LEN || 1);
-    var A = STAIR_PTS[bestSeg], B = STAIR_PTS[bestSeg + 1] || STAIR_PTS[bestSeg];
-    var atEnd = (bestSeg === 0 && bestT <= 0.02) ||
-                (bestSeg === STAIR_SEG.length - 1 && bestT >= 0.98);
-    var sdx = B.x - A.x, sdy = (B.y - A.y) * Y_METRIC;
-    var sl = Math.sqrt(sdx * sdx + sdy * sdy) || 1;
-    return { on: best < 2.4, d: best, k: k, end: atEnd,
-             cx: A.x + (B.x - A.x) * bestT, cy: A.y + (B.y - A.y) * bestT,
-             dx: sdx / sl, dy: sdy / sl };
+    return { on: false, d: 99, k: 0, end: true, cx: x, cy: y, dx: 0, dy: 1 };
   }
 
-  /* 걷기 범위 — 층별 바닥 상자 안으로만 (벽·층 경계를 넘지 않아요) */
-  /* 두 층 상자를 조금 겹쳐 층 경계(y 52~53)에서 몸이 튀지 않게 했어요 */
-  var FLOOR_BOX = {
-    "2f": { x0: 11.6, y0: 21.6, x1: 90.8, y1: 52.9 },
-    "1f": { x0: 8.6, y0: 52.2, x1: 89.2, y1: 90.6 }
-  };
-  /* 집 밖 허공 — 어떤 경우에도 여기로는 나가지 않아요 */
-  var VOID = [
-    [81.4, 16.0, 97.0, 39.0],   // 2층 오른쪽(뮤즈 벽 바깥)
-    [86.2, 39.0, 97.0, 56.0],   // 계단참 오른쪽 벽 바깥
-    [90.0, 56.0, 97.0, 93.0],   // 1층 오른쪽 바깥
-    [4.0, 16.0, 11.2, 93.0],    // 왼쪽 벽 바깥
-    [4.0, 90.4, 97.0, 100.0],   // 1층 앞 바깥
-    [4.0, 4.0, 97.0, 19.4]      // 2층 뒤 바깥
-  ];
-  function zoneOf(x, y){
-    if (stairInfo(x, y).on) return "stair";
-    if (y <= 52.4) return "2f";
-    return "1f";
-  }
+  /* 걷기 범위 — 단층 팔각 바닥 안으로만 (벽 밖으로는 나가지 않아요) */
+  var FLOOR_BOX = { x0: 13.0, y0: 18.0, x1: 86.0, y1: 83.0 };
+  var VOID = [];
+  function zoneOf(x, y){ return "1f"; }
   function keepInHouse(p){
     for (var i = 0; i < VOID.length; i++){
       var o = VOID[i];
@@ -3392,44 +3364,34 @@
     return p;
   }
   function fitWalk(x, y, who){
-    var si = stairInfo(x, y);
-    /* 마지막 목적지가 계단 밖이면 계단 복도에서 벗어나도 돼요 */
-    var leaving = !!(who && who.wp && who.wp.length === 0 && who.tx !== undefined &&
-                     !stairInfo(who.tx, who.ty).on);
-    if (si.on && si.d < 2.4 && !si.end && !leaving){
-      return keepInHouse({ x: clampNum(x, si.cx - 1.8, si.cx + 1.8), y: clampNum(y, si.cy - 1.1, si.cy + 1.1) });
-    }
-    var z = zoneOf(x, y);
-    if (z === "stair") z = (y >= NAV.st6.y - 0.4) ? "1f" : "2f";   // 계단 반환(중간) 아래는 1층 자리
-    /* 층이 다른 자리로는 계단 위·아래 끝에서만 오갈 수 있어요 */
-    if (who && who.floor && who.floor !== "stair" && who.floor !== z){
-      var nearTop = Math.abs(y - NAV.st0.y) < 2.4 && Math.abs(x - NAV.st0.x) < 6.0;
-      var nearBot = Math.abs(y - NAV.st11.y) < 2.6 && x > NAV.st11.x - 6.0;
-      if (!nearTop && !nearBot) z = who.floor;
-    }
-    var b2 = FLOOR_BOX[z] || FLOOR_BOX["1f"];
+    var b2 = FLOOR_BOX;
     return keepInHouse({ x: clampNum(x, b2.x0, b2.x1), y: clampNum(y, b2.y0, b2.y1) });
   }
-  function floorOfPos(x, y){
-    if (stairInfo(x, y).on) return "stair";
-    return y <= 53.0 ? "2f" : "1f";
-  }
+  function floorOfPos(x, y){ return "1f"; }
 
   /* 가구·집기 앞면 사각형 — 배회 중인 캐릭터가 밟고 지나가지 않는 자리 */
   var OBSTACLE = [
-    [23.4, 40.2, 28.0, 45.6],   // 운동방 덤벨 랙(왼쪽)
-    [28.0, 40.2, 33.8, 47.2],   // 운동방 덤벨 랙(오른쪽)
-    [33.2, 41.4, 37.4, 48.4],   // 운동방 샌드백
-    [14.4, 73.2, 33.6, 80.2],   // 살림 작업대
-    [34.8, 70.0, 41.0, 83.4],   // 살림 수납장
-    [27.0, 76.4, 32.2, 83.0],   // 살림 바닥 택배 상자
-    [34.6, 77.4, 41.0, 84.8],   // 살림 카트
-    [43.6, 56.4, 61.4, 64.2],   // 회원관리 책상
-    [11.2, 59.6, 29.2, 66.6],   // 라운지 소파
-    [25.6, 62.6, 33.4, 68.4],   // 라운지 테이블
-    [21.8, 23.6, 40.2, 32.2],   // 지휘실 책상
-    [38.4, 17.2, 56.8, 27.4],   // 클로드 책상
-    [39.9, 43.4, 44.4, 50.0]    // 운동방·영상방 칸막이 벽
+    [38.6, 19.4, 55.6, 26.6],   // 🎯 지휘실 책상
+    [45.2, 12.6, 54.8, 20.4],   // 🎯 지휘실 가죽의자
+    [61.4, 20.6, 82.4, 26.6],   // 🤖 클로드 책상
+    [62.2, 25.2, 69.2, 31.4],   // 🤖 클로드 사무의자
+    [74.8, 35.4, 84.8, 47.2],   // ✨ 뮤즈 가죽 안락의자
+    [82.6, 45.4, 87.8, 51.4],   // ✨ 뮤즈 원형 사이드 테이블
+    [83.6, 29.4, 92.0, 51.4],   // ✨ 뮤즈 책장
+    [67.0, 56.4, 89.4, 63.4],   // 🎧 음악 콘솔 뒤쪽(스피커·믹서)
+    [66.4, 62.0, 76.0, 68.0],   // 🎧 음악 콘솔 왼쪽
+    [74.0, 62.0, 87.4, 74.2],   // 🎧 음악 콘솔 오른쪽(건반)
+    [38.4, 68.6, 58.2, 77.6],   // 🏋️ 회원관리 책상
+    [45.8, 76.8, 56.2, 84.4],   // 🏋️ 회원관리 가죽의자
+    [55.6, 76.5, 62.0, 85.6],   // 🏋️ 회원관리 서류 캐비닛
+    [36.5, 74.5, 40.5, 84.5],   // 🏋️ 화분
+    [13.8, 60.6, 26.4, 69.4],   // 🛍️ 살림 작업대
+    [7.6, 55.4, 16.2, 75.2],    // 🛍️ 살림 나무 상자 더미
+    [9.8, 71.2, 19.4, 78.4],    // 🛍️ 살림 바닥 택배 상자
+    [5.2, 35.2, 14.4, 50.2],    // 🎬 TV·수납장
+    [12.8, 18.8, 24.4, 27.4],   // 💪 덤벨 랙
+    [33.8, 35.6, 58.2, 47.4],   // ☕ 라운지 소파
+    [43.2, 45.8, 53.2, 53.2]    // ☕ 라운지 커피 테이블
   ];
 
   /* 가구 안으로 밀려 들어가면 가장 가까운 바닥 쪽으로 비켜 세워요 */
@@ -3454,11 +3416,8 @@
     }
     return { x: x, y: y };
   }
-  /* 2층은 조금 멀어서 살짝 작게 — 계단을 내려오면 커져요 */
-  function zoneScaleFor(x, y){
-    if (stairInfo(x, y).on) return 0.975;
-    return y <= 52.4 ? 0.95 : 1;
-  }
+  /* 단층이라 방마다 키를 따로 줄 필요가 없어요 */
+  function zoneScaleFor(x, y){ return 1; }
 
   /* 같은 방(문이 있는 쪽) 안에서 가장 가까운 노드 — 벽 너머 노드로는 가지 않아요 */
   function nearestNavFor(kind, x, y){
@@ -3558,25 +3517,24 @@
 
   /* 조명이 켜지는 자리 (월넛 책상 스탠드·그린 뱅커스 램프·벽 램프) */
   var LAMPS = [
-    { x: 28.7, y: 24.3, r: 26 },   // 지휘실 그린 뱅커스 램프
-    { x: 40.3, y: 20.0, r: 20 },   // 클로드 왼쪽 책상 스탠드
-    { x: 48.8, y: 20.4, r: 22 },   // 클로드 오른쪽 책상 스탠드
-    { x: 71.1, y: 27.2, r: 18 },   // 뮤즈 서재 테이블 램프
-    { x: 14.6, y: 37.0, r: 20 },   // 운동방 벽 램프
-    { x: 64.4, y: 40.6, r: 20 },   // 영상방 벽 램프
-    { x: 24.2, y: 56.8, r: 18 },   // 라운지 벽 램프
-    { x: 40.2, y: 55.6, r: 24 },   // 회원관리 책상 스탠드
-    { x: 16.6, y: 73.4, r: 22 },   // 살림 작업대 램프
-    { x: 82.3, y: 75.6, r: 20 },   // 음악 스튜디오 무드 램프
-    { x: 64.2, y: 61.2, r: 16 }    // 1층 복도 벽 램프
+    { x: 44.0, y: 20.0, r: 24 },   // 🎯 지휘실 그린 뱅커스 램프
+    { x: 57.6, y: 13.4, r: 22 },   // 🎯 지휘실 창가 플로어 램프
+    { x: 63.2, y: 19.4, r: 20 },   // 🤖 클로드 왼쪽 책상 스탠드
+    { x: 78.4, y: 22.0, r: 18 },   // 🤖 클로드 오른쪽 책상 스탠드
+    { x: 82.6, y: 44.8, r: 20 },   // ✨ 뮤즈 서재 테이블 램프
+    { x: 10.2, y: 38.6, r: 18 },   // 🎬 코너 해리스 수납장 촛불
+    { x: 19.2, y: 60.6, r: 20 },   // 🛍️ 살림 작업대 램프
+    { x: 41.6, y: 70.4, r: 24 },   // 🏋️ 회원관리 책상 뱅커스 램프
+    { x: 88.6, y: 62.8, r: 18 }    // 🎧 음악 스튜디오 모니터 스피커 불빛
   ];
 
-  /* 2층 지휘실의 큰 창문 (house-bg.webp 안에서 직접 잰 좌표) */
-  var WINDOW_QUAD = [[15.15, 20.4], [22.85, 19.0], [22.85, 26.5], [15.15, 28.6]];
+  /* 지휘실 뒤 큰 아치 창문 (house-bg.webp 안에서 직접 잰 좌표) */
+  var WINDOW_QUAD = [[44.9, 15.0], [44.9, 11.4], [45.7, 9.9], [47.2, 8.9],
+                     [49.4, 8.5], [51.6, 8.9], [53.1, 9.9], [53.7, 11.4], [53.7, 15.0]];
   var STARS = [
-    [16.2, 22.6, 0.8], [17.4, 21.2, 0.6], [18.6, 22.0, 0.9], [19.8, 20.4, 0.7],
-    [21.0, 21.6, 0.8], [22.0, 20.6, 0.6], [16.9, 24.6, 0.7], [18.2, 25.4, 0.6],
-    [20.2, 23.8, 0.7], [21.6, 24.6, 0.6], [19.0, 27.0, 0.6], [22.2, 22.8, 0.5]
+    [46.0, 10.6, 0.7], [47.4, 12.4, 0.6], [48.6, 10.0, 0.8], [50.2, 9.6, 0.6],
+    [51.4, 11.6, 0.7], [52.6, 13.0, 0.6], [45.8, 13.4, 0.6], [49.6, 13.8, 0.7],
+    [52.0, 14.6, 0.5], [47.0, 14.4, 0.5], [50.8, 12.6, 0.6], [46.6, 9.6, 0.5]
   ];
   var MOTES = [];
   for (var mi = 0; mi < 22; mi++){
@@ -3637,30 +3595,28 @@
   /* x,y = 발끝 기준 %, pose: desk(책상 뒤) · stool(의자) · sofa · bag(빈백) · bag2 · mat · chair */
   var SEAT = {
     working: {
-      bear:    { x: 26.6, y: 25.2, face: 1,  pose: "chair", view: "side",  nav: "1"  },  // 지휘실 가죽의자 — 의자 좌판 한가운데
-      fox:     { x: 51.4, y: 26.8, face: 1,  pose: "stool", view: "back",  nav: "c1" },  // 클로드 모니터 앞 — 뒷모습
-      shiba:   { x: 22.6, y: 46.4, face: 1,  pose: "mat",   view: "front", nav: "19" },  // 운동 매트
-      penguin: { x: 21.8, y: 80.9, face: 1,  pose: "stool", view: "back",  nav: "55" },  // 살림 작업대 왼쪽 끝 — 나무 스툴에 앉아 택배·리뷰 작업
-      rabbit:  { x: 17.4, y: 63.6, face: 1,  pose: "sofa",  view: "side",  nav: "48" },  // 라운지 소파 — 기대어 앉기
-      cat:     { x: 54.2, y: 59.8, face: -1, pose: "chair", view: "front", nav: "43" },  // 회원관리 책상 의자
-      koala:   { x: 53.0, y: 47.8, face: 1,  pose: "bag",   view: "side",  nav: "15" },  // 영상방 쿠션 — TV 쪽으로 앉은 옆모습
-      redpanda:{ x: 63.4, y: 81.8, face: 1,  pose: "stool", view: "back",  nav: "59" },  // 스튜디오 스툴 — 콘솔을 보는 뒷모습
-      owl:     { x: 66.6, y: 29.6, face: -1, pose: "chair", view: "side",  nav: "10" },  // 서재 가죽의자 좌판
-      booey:   { x: 76.0, y: 33.5, face: -1, pose: "stool", view: "side",  nav: "12" }   // v4.8 서재 원형 테이블 옆 쿠션 스툴(착석)
+      bear:    { x: 49.8, y: 19.7, face: 1,  pose: "chair", view: "front", nav: "j0" },  // 지휘실 가죽의자 — 책상을 마주 앉은 모습
+      fox:     { x: 66.3, y: 28.2, face: 1,  pose: "stool", view: "back",  nav: "c2" },  // 클로드 모니터 앞 사무의자 — 뒷모습
+      shiba:   { x: 21.6, y: 33.6, face: 1,  pose: "mat",   view: "front", nav: "f4" },  // 운동 요가 매트
+      penguin: { x: 17.7, y: 70.4, face: 1,  pose: "stool", view: "back",  nav: "h2" },  // 살림 작업대 나무 스툴 — 택배·리뷰 작업
+      rabbit:  { x: 44.2, y: 45.0, face: 1,  pose: "sofa",  view: "front", nav: "l1" },  // 라운지 곡선 소파 왼쪽
+      cat:     { x: 51.0, y: 83.4, face: 1,  pose: "chair", view: "back",  nav: "b5" },  // 회원관리 책상 가죽의자 — 루틴 짜는 뒷모습
+      koala:   { x: 17.8, y: 46.2, face: -1, pose: "bag",   view: "side",  nav: "t2" },  // 코너 해리스 초록 쿠션 — TV 보는 옆모습
+      redpanda:{ x: 73.0, y: 72.2, face: 1,  pose: "stool", view: "back",  nav: "u3" },  // 음악 스튜디오 원형 스툴 — 콘솔 보는 뒷모습
+      owl:     { x: 79.6, y: 44.6, face: -1, pose: "chair", view: "side",  nav: "m3" },  // 뮤즈 서재 가죽 안락의자
+      booey:   { x: 84.2, y: 53.4, face: -1, pose: "stool", view: "side",  nav: "m4" }   // 뮤즈 서재 쿠션 스툴
     },
     resting: {
-      rabbit:  { x: 20.8, y: 62.6, face: 1,  pose: "sofa",  view: "side",  nav: "48" },
-      /* v4.5 — 다들 라운지에 몰리지 않게, 곰은 지휘실 의자에서 졸아요 */
-      bear:    { x: 26.6, y: 25.2, face: 1,  pose: "chair", view: "side",  nav: "1" },
-      cat:     { x: 22.6, y: 68.4, face: 1,  pose: "bag",   view: "front", nav: "48" },
-      fox:     { x: 31.6, y: 64.6, face: -1, pose: "bag2",  view: "front", nav: "47" },
-      shiba:   { x: 22.0, y: 46.0, face: 1,  pose: "mat",   view: "front", nav: "19" },
-      /* v4.5 — 펭귄은 제 작업대 스툴에서 잠깐 한숨 */
-      penguin: { x: 21.8, y: 80.9, face: 1,  pose: "stool", view: "back",  nav: "55" },
-      koala:   { x: 53.0, y: 47.8, face: 1,  pose: "bag",   view: "side",  nav: "15" },
-      redpanda:{ x: 65.4, y: 84.8, face: 1,  pose: "mat",   view: "front", nav: "59" },
-      owl:     { x: 66.6, y: 29.6, face: -1, pose: "chair", view: "side",  nav: "10" },  // 가죽의자에 기대어 쉬기
-      booey:   { x: 76.0, y: 33.5, face: -1, pose: "stool", view: "side",  nav: "12" }   // 제 스툴에 앉아 잠깐 쉬기
+      bear:    { x: 49.8, y: 19.7, face: 1,  pose: "chair", view: "front", nav: "j0" },  // 제 의자에서 눈 붙이기
+      fox:     { x: 54.9, y: 57.2, face: 1,  pose: "bag",   view: "front", nav: "l2" },  // 라운지 베이지 쿠션
+      shiba:   { x: 21.6, y: 33.6, face: 1,  pose: "mat",   view: "front", nav: "f4" },  // 매트에 누워 숨 고르기
+      penguin: { x: 17.7, y: 70.4, face: 1,  pose: "stool", view: "back",  nav: "h2" },  // 제 스툴에서 잠깐 한숨
+      rabbit:  { x: 44.2, y: 45.0, face: 1,  pose: "sofa",  view: "front", nav: "l1" },  // 소파에서 따뜻한 차
+      cat:     { x: 41.0, y: 52.8, face: 1,  pose: "bag",   view: "front", nav: "l1" },  // 라운지 초록 쿠션
+      koala:   { x: 17.8, y: 46.2, face: -1, pose: "bag",   view: "side",  nav: "t2" },  // 쿠션에 기대어 영상 보기
+      redpanda:{ x: 73.0, y: 72.2, face: 1,  pose: "stool", view: "back",  nav: "u3" },  // 스툴에서 헤드폰 끼고 한숨
+      owl:     { x: 79.6, y: 44.6, face: -1, pose: "chair", view: "side",  nav: "m3" },  // 안락의자에 기대어 졸기
+      booey:   { x: 84.2, y: 53.4, face: -1, pose: "stool", view: "side",  nav: "m4" }   // 제 쿠션 스툴에서 한숨
     }
   };
 
@@ -3686,48 +3642,12 @@
   }
 
   /* ============ 사진에서 그대로 오려 쓰는 가구 가림막 ============ */
-  var IMG_W = 1240, IMG_H = 1653;
+  var IMG_W = 1240, IMG_H = 1240;
   var BGIMG = byId("scene");
 
   /* r: 사진에서 잘라올 영역 %, p: 실제로 가리는 다각형 % */
-  var CROP = {
-    /* 지휘실 책상 앞면 — 의자에 앉은 곰 실장의 다리만 책상이 덮어요 */
-    bearDesk: {
-      r: [23.0, 24.0, 39.6, 31.8],
-      p: [[23.6, 26.8], [38.6, 24.6], [39.0, 28.6], [24.2, 31.0]]
-    },
-    /* 클로드 의자 등받이 — 모니터를 보는 여우의 다리만 덮어요 */
-    foxChair: {
-      r: [48.6, 24.8, 54.8, 28.6],
-      p: [[49.2, 25.4], [54.2, 25.2], [54.2, 27.2], [49.2, 27.4]]
-    },
-    /* 회원관리 책상 앞면 — 노트북을 보는 고양이의 다리만 덮어요 */
-    catDesk: {
-      r: [43.6, 57.0, 61.0, 64.0],
-      p: [[44.2, 60.6], [60.2, 57.6], [60.6, 62.4], [45.2, 63.6]]
-    },
-    /* 라운지 소파 앞면 — 소파에 앉은 캐릭터의 다리만 덮어요 */
-    sofaFront: {
-      r: [11.6, 60.4, 28.2, 68.4],
-      p: [[12.2, 64.6], [17.5, 63.4], [23.0, 62.2], [27.4, 61.4],
-          [27.6, 63.4], [23.2, 65.6], [17.8, 67.4], [12.6, 68.4]]
-    },
-    /* 영상방 왼쪽 쿠션 앞면 — TV를 보는 코알라의 다리만 덮어요 */
-    koalaCushion: {
-      r: [49.8, 46.0, 56.8, 50.6],
-      p: [[50.3, 46.6], [56.2, 46.2], [56.4, 49.6], [53.2, 50.4], [50.3, 49.4]]
-    },
-    /* 서재 가죽의자 앞 턱 — 의자에 앉은 부엉이의 다리만 덮어요 */
-    owlChair: {
-      r: [62.2, 29.0, 70.2, 31.8],
-      p: [[62.6, 29.9], [69.9, 29.6], [69.9, 30.9], [66.4, 31.5], [62.6, 31.0]]
-    },
-    /* 살림 작업대 앞면 — 작업대 앞에 선 펭귄의 다리를 덮어요 */
-    penBench: {
-      r: [13.2, 72.6, 24.8, 80.9],
-      p: [[13.9, 75.2], [24.1, 73.4], [24.3, 78.4], [18.0, 80.4], [13.9, 78.6]]
-    }
-  };
+  /* v5.0 — 의자·소파가 모두 카메라 쪽에 있어 가구 가림막을 다시 그릴 필요가 없어요 */
+  var CROP = {};
 
   function drawCropBox(c){
     if (!BGIMG || !BGIMG.complete || !BGIMG.naturalWidth || !VIEW.ok) return;
@@ -4054,14 +3974,14 @@
   /* 방·장비·무드 스탠드 램프는 배경 그림에 직접 그려져 있어요.
      캔버스에서는 단독 무드 조명과 장비 발광(우퍼 링·LED·이퀄라이저·음표)만 얹어요. */
   var STUDIO = {
-    poly: [[50.0, 71.6], [67.2, 67.4], [85.2, 77.0], [84.0, 85.8], [49.8, 88.8], [47.6, 84.4]],
-    center: { x: 63.2, y: 79.8 },
-    arch:   { x: 70.4, y: 69.8 },   // 스튜디오 입구
-    lamp:   { x: 82.3, y: 75.6 },
-    speakers: [ { x: 51.2, y: 70.8, r: 2.6 }, { x: 67.4, y: 69.8, r: 2.4 } ],
-    iface:  { x: 56.4, y: 73.2 },
-    pad:    { x: 54.6, y: 77.4 },
-    eq:     { x0: 55.6, x1: 61.2, y: 71.2, h: 2.6 }
+    poly: [[65.0, 53.0], [89.2, 57.2], [88.6, 74.6], [74.2, 78.6], [65.2, 77.2], [63.6, 66.0]],
+    center: { x: 77.0, y: 66.0 },
+    arch:   { x: 67.0, y: 55.0 },   // 스튜디오 입구 (라운지 쪽)
+    lamp:   { x: 86.6, y: 60.0 },
+    speakers: [ { x: 74.3, y: 58.4, r: 1.15 }, { x: 88.9, y: 63.4, r: 1.15 } ],
+    iface:  { x: 77.2, y: 64.6 },
+    pad:    { x: 69.9, y: 63.4 },
+    eq:     { x0: 74.4, x1: 82.2, y: 71.2, h: 2.0 }
   };
   function studioMoodOn(){ return activeMode() === "working"; }
 
@@ -4075,7 +3995,7 @@
     CX.closePath();
   }
 
-  /* 스튜디오만 따로 내려앉은 무드 조명 */
+  /* 스튜디오만 따로 내려앉은 무드 조명 — 오픈형이라 경계가 보이지 않게 부드럽게 번져요 */
   function drawStudioMood(t, th){
     if (!VIEW.ok) return;
     var on = studioMoodOn();
@@ -4087,36 +4007,34 @@
     var fullH = VIEW.mapH || VIEW.h;
 
     CX.save();
-    studioPath();
-    CX.clip();
-
     if (on){
-      var rr = VIEW.w * 0.19;
-      var g = CX.createRadialGradient(cx, cy - rr * 0.2, rr * 0.10, cx, cy + rr * 0.1, rr * 1.25);
-      g.addColorStop(0, "rgba(18,16,38,0.44)");
-      g.addColorStop(0.55, "rgba(11,13,32,0.62)");
-      g.addColorStop(1, "rgba(16,18,40,0.40)");
+      var rr = VIEW.w * 0.30;
+      var g = CX.createRadialGradient(cx, cy - rr * 0.18, rr * 0.04, cx, cy, rr);
+      g.addColorStop(0, "rgba(16,16,40,0.46)");
+      g.addColorStop(0.45, "rgba(12,14,34,0.30)");
+      g.addColorStop(0.78, "rgba(14,16,36,0.10)");
+      g.addColorStop(1, "rgba(16,18,40,0)");
       CX.fillStyle = g;
       CX.fillRect(0, 0, VIEW.w, fullH);
     }
 
     /* 무드 스탠드 램프 불빛 — 켜면 더 진하게 */
     CX.globalCompositeOperation = "lighter";
-    var lr = 30 * s * (on ? 1.18 : 0.9);
+    var lr = 26 * s * (on ? 1.18 : 0.9);
     var lg = CX.createRadialGradient(lx, ly, 0, lx, ly, lr);
-    lg.addColorStop(0, "rgba(255,204,132," + (on ? 0.46 : 0.20).toFixed(3) + ")");
-    lg.addColorStop(0.45, "rgba(255,168,86," + (on ? 0.20 : 0.08).toFixed(3) + ")");
+    lg.addColorStop(0, "rgba(255,204,132," + (on ? 0.44 : 0.20).toFixed(3) + ")");
+    lg.addColorStop(0.45, "rgba(255,168,86," + (on ? 0.18 : 0.08).toFixed(3) + ")");
     lg.addColorStop(1, "rgba(255,150,70,0)");
     CX.fillStyle = lg;
     CX.beginPath(); CX.arc(lx, ly, lr, 0, Math.PI * 2); CX.fill();
 
-    /* 아치 안쪽 복도 불빛 */
+    /* 입구 쪽 불빛 */
     var ax = STUDIO.arch.x / 100 * VIEW.w, ay = STUDIO.arch.y / 100 * VIEW.h;
-    var ag = CX.createRadialGradient(ax, ay, 0, ax, ay, 22 * s);
-    ag.addColorStop(0, "rgba(255,196,124," + (on ? 0.30 : 0.14).toFixed(3) + ")");
+    var ag = CX.createRadialGradient(ax, ay, 0, ax, ay, 20 * s);
+    ag.addColorStop(0, "rgba(255,196,124," + (on ? 0.26 : 0.12).toFixed(3) + ")");
     ag.addColorStop(1, "rgba(255,170,90,0)");
     CX.fillStyle = ag;
-    CX.beginPath(); CX.arc(ax, ay, 22 * s, 0, Math.PI * 2); CX.fill();
+    CX.beginPath(); CX.arc(ax, ay, 20 * s, 0, Math.PI * 2); CX.fill();
 
     CX.restore();
   }
@@ -4160,7 +4078,7 @@
     /* 책상 위 공간에 옅게 번지는 사운드 무드 (작은 화면에서도 보이게) */
     if (on){
       CX.globalCompositeOperation = "lighter";
-      var mx = 14.2 / 100 * W, my = 94.4 / 100 * H;
+      var mx = 77.0 / 100 * W, my = 63.0 / 100 * H;
       var mg = CX.createRadialGradient(mx, my, 0, mx, my, 13 * s);
       mg.addColorStop(0, "rgba(255,186,110,0.16)");
       mg.addColorStop(1, "rgba(255,170,90,0)");
@@ -4201,27 +4119,7 @@
     }
     CX.globalCompositeOperation = "source-over";
 
-    /* 4) 부드러운 이퀄라이저 스펙트럼 */
-    var eq = STUDIO.eq;
-    var bx0 = eq.x0 / 100 * W, bx1 = eq.x1 / 100 * W, by = eq.y / 100 * H;
-    var n = 12, gap = (bx1 - bx0) / n;
-    CX.globalCompositeOperation = "lighter";
-    for (var b = 0; b < n; b++){
-      var w1 = 0.5 + 0.5 * Math.sin(t * 2.6 + b * 0.72);
-      var w2 = 0.5 + 0.5 * Math.sin(t * 5.1 + b * 1.31 + 1.7);
-      var amp = 0.22 + 0.78 * (w1 * 0.62 + w2 * 0.38);
-      var bh = eq.h * s * amp * (0.7 + 0.3 * k);
-      var bwid = Math.max(1.2, gap * 0.62);
-      var bx = bx0 + b * gap;
-      var bg = CX.createLinearGradient(0, by, 0, by - eq.h * s);
-      bg.addColorStop(0, "rgba(255,190,110," + (0.30 * k).toFixed(3) + ")");
-      bg.addColorStop(0.65, "rgba(255,222,150," + (0.44 * k).toFixed(3) + ")");
-      bg.addColorStop(1, "rgba(150,225,255," + (0.52 * k).toFixed(3) + ")");
-      CX.fillStyle = bg;
-      roundRect(bx, by - bh, bwid, bh, bwid * 0.45);
-      CX.fill();
-    }
-    CX.globalCompositeOperation = "source-over";
+    /* 4) 이퀄라이저 — 3D 콘솔 위에서는 점선처럼 보여서 그리지 않아요 (음표·우퍼 링·LED 로 충분) */
 
     /* 5) 작은 음표 입자 */
     CX.font = '700 ' + (4.2 * s) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif';
@@ -4241,16 +4139,7 @@
   }
 
   /* ============ 깊이 순서에 끼워 그리는 소품 ============ */
-  var PROPS = [
-    { y: 29.0, draw: function(){ drawCropBox(CROP.bearDesk); } },
-    { y: 30.8, draw: function(){ drawCropBox(CROP.foxChair); } },
-    { y: 30.4, draw: function(){ drawCropBox(CROP.owlChair); } },
-    { y: 49.4, draw: function(){ drawCropBox(CROP.koalaCushion); } },
-    { y: 61.0, draw: function(){ drawCropBox(CROP.catDesk); } },
-    { y: 65.4, draw: function(){ drawCropBox(CROP.sofaFront); } },
-    { y: 78.8, draw: function(){ drawCropBox(CROP.penBench); } },
-    { y: 81.45, draw: function(){ drawWorkStool(); } }   // 살림 작업대 스툴 (펭귄 자리)
-  ];
+  var PROPS = [];   // v5.0 — 가구가 전부 배경 그림 안에 있어요
 
   /* 살림 작업대 앞 나무 스툴 — 펭귄이 여기 앉아 일해요 */
   function drawWorkStool(){
@@ -4291,10 +4180,10 @@
   function drawScreenGlow(t){
     if (!VIEW.ok) return;
     var scr = [
-      { p: [[42.6, 19.4], [46.3, 20.0], [46.2, 22.6], [42.5, 22.0]], s: 0.85, ph: 0 },
-      { p: [[51.8, 20.8], [55.2, 21.5], [55.0, 24.2], [51.6, 23.5]], s: 0.72, ph: 1.7 },
-      { p: [[55.6, 69.7], [61.0, 69.4], [61.0, 71.9], [55.6, 72.1]], s: 0.8, ph: 2.6 },
-      { p: [[53.0, 34.6], [62.0, 34.0], [62.0, 40.0], [53.0, 40.4]], s: 1.05, ph: 0.9 }
+      { p: [[65.9, 17.6], [69.6, 18.3], [69.5, 23.1], [65.8, 22.4]], s: 0.85, ph: 0 },   // 🤖 클로드 왼쪽 모니터
+      { p: [[69.8, 18.5], [73.9, 19.3], [73.8, 24.1], [69.7, 23.3]], s: 0.72, ph: 1.7 }, // 🤖 클로드 오른쪽 모니터
+      { p: [[44.7, 68.7], [49.7, 69.3], [49.6, 72.3], [44.6, 71.7]], s: 0.8, ph: 2.6 },  // 🏋️ 회원관리 노트북
+      { p: [[46.0, 6.6], [52.8, 6.4], [52.9, 14.6], [45.9, 14.8]], s: 1.05, ph: 0.9 }    // 창가 아침 햇살
     ];
     CX.save();
     CX.globalCompositeOperation = "lighter";
@@ -4454,7 +4343,7 @@
     var r = MAP.getBoundingClientRect();
     if (!r.width || !r.height) return;
     VIEW.w = r.width;
-    VIEW.h = r.width * (1653 / 1240);   // 배경 그림 비율 그대로
+    VIEW.h = r.width * (1240 / 1240);   // 배경 그림 비율 그대로 (정사각)
     VIEW.mapH = r.height;               // 실제 지도 박스 높이
     VIEW.dpr = Math.min(3, window.devicePixelRatio || 1);
     CANVAS.width = Math.round(r.width * VIEW.dpr);
@@ -4976,17 +4865,16 @@
   /* ============ 목표 자리 정하기 ============ */
   /* 놀이터: 방마다 앉을 만한 바닥 노드 (같은 방 안에서만 돌아다녀요) */
   var ROAM_ROOMS = {
-    jiphwi: ["0", "1", "2", "3"],
-    claude: ["c1", "4", "5", "6"],
-    muse: ["9", "10", "11", "12"],
-    conor: ["13", "14", "15", "16"],
-    health: ["17", "18", "19", "20"],
-    members: ["43", "44", "45", "46"],
-    lounge: ["46", "47", "48", "49"],
-    shopping: ["52", "53", "54", "55"],
-    music: ["57", "58", "59", "60"]
+    jiphwi: ["n2", "n3", "n4", "j1", "j2", "j3", "j4"],
+    claude: ["n5", "n6", "c2", "c3", "c4"],
+    muse: ["n7", "m1", "m2", "m3", "m4", "m5"],
+    conor: ["w3", "t1", "t2", "t3"],
+    health: ["n1", "w4", "f1", "f2", "f3", "f4"],
+    members: ["s2", "s3", "b1", "b2", "b3", "b4", "b5"],
+    lounge: ["e3", "w2", "l1", "l2", "l3", "l4"],
+    shopping: ["s5", "s6", "h1", "h2", "h3", "h4"],
+    music: ["s1", "e4", "u0", "u1", "u2", "u3", "u4"]
   };
-
 
   /* 목적지 노드를 고르고, 그 노드까지 계단을 밟는 경로를 넣어요 */
   function goTo(a, nodeId){
@@ -5047,8 +4935,8 @@
     } else if (r < 0.86){
       pool = NAV_IDS.filter(function(k){ return NAV[k].zone === here && NAV[k].room !== "stair"; });
     } else {
-      var other = here === "2f" ? "1f" : (here === "1f" ? "2f" : (Math.random() < 0.5 ? "2f" : "1f"));
-      pool = NAV_IDS.filter(function(k){ return NAV[k].zone === other; });
+      /* 단층이라 가끔은 집 전체를 크게 한 바퀴 돌아요 */
+      pool = NAV_IDS.slice();
     }
     pool = islandPool(a.kind, pool);
     if (!pool.length) pool = islandPool(a.kind, ROAM_ROOMS[(function(){
@@ -5329,165 +5217,132 @@
       0.10, 0.34, 0);
   }
 
-  /* 계절 소품 — 캐릭터가 다니지 않는 바닥/테이블 위에만 놓았어요 */
+  /* 계절 소품 — 캐릭터가 다니지 않는 바닥 위 세 곳에 작게 놓았어요 */
   function drawSeasonProps(t, season){
     if (!VIEW.ok) return;
     var s = VIEW.w / 460;
-    CX.save();
-    if (season === "winter"){
-      // 미니 크리스마스트리 (라운지 왼쪽 코너)
-      CX.translate(0.118 * VIEW.w, 0.664 * VIEW.h);
-      CX.scale(s, s);
-      CX.fillStyle = "#8C6239";
-      CX.beginPath(); CX.moveTo(-6, 0); CX.lineTo(6, 0); CX.lineTo(4.4, -7); CX.lineTo(-4.4, -7); CX.closePath(); CX.fill();
-      for (var k = 0; k < 3; k++){
-        var w = 13 - k * 3.6, h = 9, oy = -8 - k * 7;
-        CX.fillStyle = k % 2 ? "#2F6B4F" : "#265840";
-        CX.beginPath(); CX.moveTo(0, oy - h); CX.lineTo(w, oy); CX.lineTo(-w, oy); CX.closePath(); CX.fill();
-      }
-      CX.fillStyle = "#FFD466";
-      CX.beginPath(); CX.arc(0, -37, 2.1, 0, Math.PI * 2); CX.fill();
-      for (var b = 0; b < 4; b++){
-        CX.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(t * 2.2 + b));
-        CX.fillStyle = b % 2 ? "#FFD8A0" : "#FF9E7A";
-        CX.beginPath(); CX.arc(-4.2 + b * 2.8, -11.5 - b * 3.6, 1.3, 0, Math.PI * 2); CX.fill();
-      }
-    } else if (season === "spring"){
-      // 꽃 화분
-      CX.translate(0.118 * VIEW.w, 0.664 * VIEW.h);
-      CX.scale(s, s);
-      CX.fillStyle = "#A9764B";
-      CX.beginPath(); CX.moveTo(-5, 0); CX.lineTo(5, 0); CX.lineTo(3.8, -6.5); CX.lineTo(-3.8, -6.5); CX.closePath(); CX.fill();
-      CX.strokeStyle = "#3E7A55"; CX.lineWidth = 1.2;
-      for (var f = -1; f <= 1; f++){
-        CX.beginPath(); CX.moveTo(0, -6); CX.quadraticCurveTo(f * 3, -12, f * 5, -17); CX.stroke();
-        CX.fillStyle = f === 0 ? "#F7A9C4" : "#FFC9DC";
-        CX.beginPath(); CX.arc(f * 5, -17.5, 2.4, 0, Math.PI * 2); CX.fill();
-      }
-    } else if (season === "summer"){
-      // 커피 테이블 위 아이스 드링크
-      CX.translate(0.246 * VIEW.w, 0.645 * VIEW.h);
-      CX.scale(s, s);
-      CX.fillStyle = "rgba(255,255,255,.85)";
-      CX.beginPath(); CX.moveTo(-3, -9); CX.lineTo(3, -9); CX.lineTo(2.2, 0); CX.lineTo(-2.2, 0); CX.closePath(); CX.fill();
-      CX.fillStyle = "#F3B24E";
-      CX.beginPath(); CX.moveTo(-2.4, -4.6); CX.lineTo(2.4, -4.6); CX.lineTo(2, 0); CX.lineTo(-2, 0); CX.closePath(); CX.fill();
-      CX.strokeStyle = "#7FB3D5"; CX.lineWidth = 1.1;
-      CX.beginPath(); CX.moveTo(1.2, -9); CX.lineTo(2.6, -14); CX.stroke();
-      CX.fillStyle = "#F7D774";
-      CX.beginPath(); CX.arc(-2.6, -9.6, 1.7, 0, Math.PI * 2); CX.fill();
-    } else {
-      // 가을 캔들 (살랑이는 불빛)
-      CX.translate(0.118 * VIEW.w, 0.664 * VIEW.h);
-      CX.scale(s, s);
-      CX.fillStyle = "#C9A27A";
-      CX.beginPath(); CX.moveTo(-5, 0); CX.lineTo(5, 0); CX.lineTo(4.4, -8); CX.lineTo(-4.4, -8); CX.closePath(); CX.fill();
-      var fl = 0.7 + 0.3 * Math.sin(t * 6.2);
-      CX.globalAlpha = fl;
-      CX.fillStyle = "#FFB55C";
-      CX.beginPath(); CX.ellipse(0, -11, 1.8, 4.2 * fl, 0, 0, Math.PI * 2); CX.fill();
-      CX.fillStyle = "#FFE6A8";
-      CX.beginPath(); CX.ellipse(0, -10.4, 0.9, 2.2 * fl, 0, 0, Math.PI * 2); CX.fill();
+    var spots = [
+      [0.165, 0.560, 1.00],   // 코너 해리스 아래 · 살림 위 빈 바닥
+      [0.650, 0.785, 0.70]    // 음악 러그 왼쪽 아래
+    ];
+    for (var i = 0; i < spots.length; i++){
+      CX.save();
+      CX.translate(spots[i][0] * VIEW.w, spots[i][1] * VIEW.h);
+      CX.scale(s * spots[i][2], s * spots[i][2]);
+      drawMiniSeasonProp(t, season);
+      CX.restore();
     }
-    CX.restore();
-    // 뮤즈 서재 계절 소품 (책상 오른쪽 편지 바구니 옆)
-    CX.save();
-    CX.translate(0.8060 * VIEW.w, 0.3470 * VIEW.h);
-    CX.scale(s * 0.62, s * 0.62);
-    if (season === "winter"){
-      CX.fillStyle = "#8C6239";
-      CX.beginPath(); CX.moveTo(-6, 0); CX.lineTo(6, 0); CX.lineTo(4.4, -7); CX.lineTo(-4.4, -7); CX.closePath(); CX.fill();
-      for (var mk = 0; mk < 3; mk++){
-        var mw = 13 - mk * 3.6, mh = 9, moy = -8 - mk * 7;
-        CX.fillStyle = mk % 2 ? "#2F6B4F" : "#265840";
-        CX.beginPath(); CX.moveTo(0, moy - mh); CX.lineTo(mw, moy); CX.lineTo(-mw, moy); CX.closePath(); CX.fill();
-      }
-      CX.fillStyle = "#FFD466";
-      CX.beginPath(); CX.arc(0, -37, 2.1, 0, Math.PI * 2); CX.fill();
-      for (var mb = 0; mb < 4; mb++){
-        CX.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(t * 2.2 + mb + 1.2));
-        CX.fillStyle = mb % 2 ? "#FFD8A0" : "#FF9E7A";
-        CX.beginPath(); CX.arc(-4.2 + mb * 2.8, -11.5 - mb * 3.6, 1.3, 0, Math.PI * 2); CX.fill();
-      }
-    } else if (season === "spring"){
-      CX.fillStyle = "#A9764B";
-      CX.beginPath(); CX.moveTo(-5, 0); CX.lineTo(5, 0); CX.lineTo(3.8, -6.5); CX.lineTo(-3.8, -6.5); CX.closePath(); CX.fill();
-      CX.strokeStyle = "#3E7A55"; CX.lineWidth = 1.2;
-      for (var mf = -1; mf <= 1; mf++){
-        CX.beginPath(); CX.moveTo(0, -6); CX.quadraticCurveTo(mf * 3, -12, mf * 5, -17); CX.stroke();
-        CX.fillStyle = mf === 0 ? "#F7A9C4" : "#FFC9DC";
-        CX.beginPath(); CX.arc(mf * 5, -17.5, 2.4, 0, Math.PI * 2); CX.fill();
-      }
-    } else if (season === "summer"){
-      CX.fillStyle = "rgba(255,255,255,.85)";
-      CX.beginPath(); CX.moveTo(-3, -9); CX.lineTo(3, -9); CX.lineTo(2.2, 0); CX.lineTo(-2.2, 0); CX.closePath(); CX.fill();
-      CX.fillStyle = "#F3B24E";
-      CX.beginPath(); CX.moveTo(-2.4, -4.6); CX.lineTo(2.4, -4.6); CX.lineTo(2, 0); CX.lineTo(-2, 0); CX.closePath(); CX.fill();
-    } else {
-      CX.fillStyle = "#C9A27A";
-      CX.beginPath(); CX.moveTo(-5, 0); CX.lineTo(5, 0); CX.lineTo(4.4, -8); CX.lineTo(-4.4, -8); CX.closePath(); CX.fill();
-      var mfl = 0.7 + 0.3 * Math.sin(t * 6.2 + 1.1);
-      CX.globalAlpha = mfl;
-      CX.fillStyle = "#FFB55C";
-      CX.beginPath(); CX.ellipse(0, -11, 1.8, 4.2 * mfl, 0, 0, Math.PI * 2); CX.fill();
-      CX.fillStyle = "#FFE6A8";
-      CX.beginPath(); CX.ellipse(0, -10.4, 0.9, 2.2 * mfl, 0, 0, Math.PI * 2); CX.fill();
-    }
-    CX.restore();
-
-    /* 음악 스튜디오 계절 소품 (왼쪽 앞 바닥) */
-    CX.save();
-    CX.translate(0.1050 * VIEW.w, 1.1060 * VIEW.h);
-    CX.scale(s * 0.62, s * 0.62);
-    drawMiniSeasonProp(t, season);
-    CX.restore();
   }
 
-  /* 작은 계절 소품 하나 (원점 기준) — 뮤즈·스튜디오에서 같이 써요 */
+  /* 작은 계절 소품 하나 (원점 = 바닥에 닿는 점) — 입체로 그려요 */
   function drawMiniSeasonProp(t, season){
+    CX.save();
+    /* 바닥에 닿는 부드러운 그림자 */
+    ell(0, 1.2, 9.4, 3.0, "rgba(40,24,10,.20)");
     if (season === "winter"){
-      CX.fillStyle = "#8C6239";
-      CX.beginPath(); CX.moveTo(-6, 0); CX.lineTo(6, 0); CX.lineTo(4.4, -7); CX.lineTo(-4.4, -7); CX.closePath(); CX.fill();
+      /* 화분 */
+      CX.beginPath();
+      CX.moveTo(-4.4, 0); CX.lineTo(4.4, 0); CX.lineTo(3.5, -5.6); CX.lineTo(-3.5, -5.6);
+      CX.closePath();
+      var pg = CX.createLinearGradient(-4.4, 0, 4.4, 0);
+      pg.addColorStop(0, "#6B4426"); pg.addColorStop(0.42, "#A9764B"); pg.addColorStop(1, "#7A5130");
+      CX.fillStyle = pg; CX.fill();
+      CX.fillStyle = "rgba(255,238,208,.20)";
+      CX.fillRect(-3.5, -5.6, 7, 1.0);
+      /* 잎 3단 */
       for (var k = 0; k < 3; k++){
-        var w = 13 - k * 3.6, h = 9, oy = -8 - k * 7;
-        CX.fillStyle = k % 2 ? "#2F6B4F" : "#265840";
-        CX.beginPath(); CX.moveTo(0, oy - h); CX.lineTo(w, oy); CX.lineTo(-w, oy); CX.closePath(); CX.fill();
+        var w = 8.2 - k * 2.0, h = 6.6, oy = -5.6 - k * 5.2;
+        var g = CX.createLinearGradient(-w, 0, w, 0);
+        g.addColorStop(0, "#1C4634");
+        g.addColorStop(0.5, "#2F6B4F");
+        g.addColorStop(1, "#3F7F5E");
+        CX.fillStyle = g;
+        CX.beginPath();
+        CX.moveTo(0, oy - h);
+        CX.lineTo(w, oy);
+        CX.quadraticCurveTo(0, oy + 1.6, -w, oy);
+        CX.closePath(); CX.fill();
+        CX.strokeStyle = "rgba(255,255,255,.10)";
+        CX.lineWidth = 0.45; CX.stroke();
       }
-      CX.fillStyle = "#FFD466";
-      CX.beginPath(); CX.arc(0, -37, 2.1, 0, Math.PI * 2); CX.fill();
+      /* 꼭대기 별빛 */
+      var tw = 0.72 + 0.28 * Math.abs(Math.sin(t * 2.4));
+      CX.globalCompositeOperation = "lighter";
+      var sg = CX.createRadialGradient(0, -22.4, 0, 0, -22.4, 5.4);
+      sg.addColorStop(0, "rgba(255,226,150," + (0.55 * tw).toFixed(2) + ")");
+      sg.addColorStop(1, "rgba(255,200,110,0)");
+      CX.fillStyle = sg;
+      CX.beginPath(); CX.arc(0, -22.4, 5.4, 0, Math.PI * 2); CX.fill();
+      CX.globalCompositeOperation = "source-over";
+      CX.fillStyle = "#FFE6A8";
+      CX.beginPath();
+      CX.moveTo(0, -25.6); CX.lineTo(0.9, -23.6); CX.lineTo(2.9, -22.7);
+      CX.lineTo(0.9, -21.8); CX.lineTo(0, -19.8); CX.lineTo(-0.9, -21.8);
+      CX.lineTo(-2.9, -22.7); CX.lineTo(-0.9, -23.6);
+      CX.closePath(); CX.fill();
+      /* 전구 */
       for (var b = 0; b < 4; b++){
-        CX.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(t * 2.2 + b + 0.6));
+        CX.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(t * 2.2 + b * 1.3));
         CX.fillStyle = b % 2 ? "#FFD8A0" : "#FF9E7A";
-        CX.beginPath(); CX.arc(-4.2 + b * 2.8, -11.5 - b * 3.6, 1.3, 0, Math.PI * 2); CX.fill();
+        CX.beginPath();
+        CX.arc(-3.1 + b * 2.1, -9.4 - b * 2.9, 0.85, 0, Math.PI * 2);
+        CX.fill();
       }
       CX.globalAlpha = 1;
     } else if (season === "spring"){
-      CX.fillStyle = "#A9764B";
-      CX.beginPath(); CX.moveTo(-5, 0); CX.lineTo(5, 0); CX.lineTo(3.8, -6.5); CX.lineTo(-3.8, -6.5); CX.closePath(); CX.fill();
-      CX.strokeStyle = "#3E7A55"; CX.lineWidth = 1.2;
+      CX.beginPath();
+      CX.moveTo(-4.4, 0); CX.lineTo(4.4, 0); CX.lineTo(3.5, -5.4); CX.lineTo(-3.5, -5.4);
+      CX.closePath();
+      var pgs = CX.createLinearGradient(-4.4, 0, 4.4, 0);
+      pgs.addColorStop(0, "#8E6238"); pgs.addColorStop(0.45, "#C08A52"); pgs.addColorStop(1, "#96683C");
+      CX.fillStyle = pgs; CX.fill();
+      CX.strokeStyle = "#3E7A55"; CX.lineWidth = 0.9; CX.lineCap = "round";
       for (var f = -1; f <= 1; f++){
-        CX.beginPath(); CX.moveTo(0, -6); CX.quadraticCurveTo(f * 3, -12, f * 5, -17); CX.stroke();
+        CX.beginPath();
+        CX.moveTo(0, -5.4);
+        CX.quadraticCurveTo(f * 2.4, -10, f * 4.2, -14.4);
+        CX.stroke();
         CX.fillStyle = f === 0 ? "#F7A9C4" : "#FFC9DC";
-        CX.beginPath(); CX.arc(f * 5, -17.5, 2.4, 0, Math.PI * 2); CX.fill();
+        CX.beginPath(); CX.arc(f * 4.2, -14.8, 1.9, 0, Math.PI * 2); CX.fill();
       }
     } else if (season === "summer"){
-      CX.fillStyle = "rgba(255,255,255,.85)";
-      CX.beginPath(); CX.moveTo(-3, -9); CX.lineTo(3, -9); CX.lineTo(2.2, 0); CX.lineTo(-2.2, 0); CX.closePath(); CX.fill();
+      /* 유리컵 아이스 드링크 */
+      CX.fillStyle = "rgba(255,255,255,.82)";
+      CX.beginPath();
+      CX.moveTo(-2.6, -8); CX.lineTo(2.6, -8); CX.lineTo(1.9, 0); CX.lineTo(-1.9, 0);
+      CX.closePath(); CX.fill();
       CX.fillStyle = "#F3B24E";
-      CX.beginPath(); CX.moveTo(-2.4, -4.6); CX.lineTo(2.4, -4.6); CX.lineTo(2, 0); CX.lineTo(-2, 0); CX.closePath(); CX.fill();
-      CX.strokeStyle = "#7FB3D5"; CX.lineWidth = 1.1;
-      CX.beginPath(); CX.moveTo(1.2, -9); CX.lineTo(2.6, -14); CX.stroke();
+      CX.beginPath();
+      CX.moveTo(-2.1, -4.2); CX.lineTo(2.1, -4.2); CX.lineTo(1.7, 0); CX.lineTo(-1.7, 0);
+      CX.closePath(); CX.fill();
+      CX.strokeStyle = "#7FB3D5"; CX.lineWidth = 0.9;
+      CX.beginPath(); CX.moveTo(1.1, -8); CX.lineTo(2.2, -12.4); CX.stroke();
+      CX.fillStyle = "#F7D774";
+      CX.beginPath(); CX.arc(-2.2, -8.6, 1.5, 0, Math.PI * 2); CX.fill();
     } else {
-      CX.fillStyle = "#C9A27A";
-      CX.beginPath(); CX.moveTo(-5, 0); CX.lineTo(5, 0); CX.lineTo(4.4, -8); CX.lineTo(-4.4, -8); CX.closePath(); CX.fill();
-      var fl = 0.7 + 0.3 * Math.sin(t * 6.2 + 1.4);
+      /* 가을 캔들 */
+      CX.beginPath();
+      CX.moveTo(-4.0, 0); CX.lineTo(4.0, 0); CX.lineTo(3.5, -6.6); CX.lineTo(-3.5, -6.6);
+      CX.closePath();
+      var pgf = CX.createLinearGradient(-4, 0, 4, 0);
+      pgf.addColorStop(0, "#9C7A54"); pgf.addColorStop(0.5, "#C9A27A"); pgf.addColorStop(1, "#A5825B");
+      CX.fillStyle = pgf; CX.fill();
+      var fl = 0.7 + 0.3 * Math.sin(t * 6.2);
+      CX.globalCompositeOperation = "lighter";
+      var fg = CX.createRadialGradient(0, -9, 0, 0, -9, 6);
+      fg.addColorStop(0, "rgba(255,180,90," + (0.34 * fl).toFixed(2) + ")");
+      fg.addColorStop(1, "rgba(255,170,80,0)");
+      CX.fillStyle = fg;
+      CX.beginPath(); CX.arc(0, -9, 6, 0, Math.PI * 2); CX.fill();
+      CX.globalCompositeOperation = "source-over";
       CX.globalAlpha = fl;
       CX.fillStyle = "#FFB55C";
-      CX.beginPath(); CX.ellipse(0, -11, 1.8, 4.2 * fl, 0, 0, Math.PI * 2); CX.fill();
+      CX.beginPath(); CX.ellipse(0, -9.4, 1.5, 3.6 * fl, 0, 0, Math.PI * 2); CX.fill();
       CX.fillStyle = "#FFE6A8";
-      CX.beginPath(); CX.ellipse(0, -10.4, 0.9, 2.2 * fl, 0, 0, Math.PI * 2); CX.fill();
+      CX.beginPath(); CX.ellipse(0, -8.9, 0.8, 1.9 * fl, 0, 0, Math.PI * 2); CX.fill();
       CX.globalAlpha = 1;
     }
+    CX.restore();
   }
 
   /* 하루 시간대 색 온도 + 밤에는 램프 불빛 */
