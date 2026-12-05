@@ -3285,7 +3285,7 @@
   var NAV_LINK = [
     ["0","1"],["1","2"],["2","3"],["3","4"],
     ["4","5"],["5","6"],["4","c1"],["8","9"],["9","10"],["10","11"],["11","12"],
-    ["13","14"],["14","15"],["15","16"],["16","st3"],
+    ["13","14"],["14","15"],["15","16"],
     ["13","17"],["17","18"],["18","19"],["19","20"],
     ["12","st0"],["st0","st1"],["st1","st2"],["st2","st3"],["st3","st4"],["st4","st5"],["st5","st6"],
     ["st6","st7"],["st7","st8"],["st8","st9"],["st9","st10"],["st10","st11"],
@@ -5085,7 +5085,7 @@
     giver.errand = { to: route[1], phase: "go", timer: 0, x: fh.x, y: fh.y, nav: handNav };
     giver.pose = "stand";
     giver.tx = giver.errand.x; giver.ty = giver.errand.y;
-    giver.wp = pathTo(nearestNav(giver.x, giver.y), handNav);
+    giver.wp = pathTo(nearestNavFor(giver.kind, giver.x, giver.y), handNav);
   }
 
   function stepErrand(a, dt, t){
