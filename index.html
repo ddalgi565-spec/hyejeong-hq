@@ -3227,18 +3227,17 @@
   /* x, y = 발끝 기준 %, zone = 2f·stair·1f, room = 배회 범위 */
   var NAV = {
     "0":  { x: 17.4, y: 32.4, zone: "2f", room: "jiphwi" },   // 지휘실 왼쪽
-    "1":  { x: 22.8, y: 34.4, zone: "2f", room: "jiphwi" },   // 지휘실 의자 앞
-    "2":  { x: 28.8, y: 33.4, zone: "2f", room: "jiphwi" },   // 지휘실 러그
-    "3":  { x: 35.0, y: 33.6, zone: "2f", room: "jiphwi" },   // 지휘실 오른쪽
+    "1":  { x: 22.8, y: 33.5, zone: "2f", room: "jiphwi" },   // 지휘실 의자 앞
+    "2":  { x: 28.8, y: 32.9, zone: "2f", room: "jiphwi" },   // 지휘실 러그
+    "3":  { x: 35.0, y: 33.1, zone: "2f", room: "jiphwi" },   // 지휘실 오른쪽
     "4":  { x: 38.8, y: 36.2, zone: "2f", room: "claude" },   // 클로드 문턱
     "5":  { x: 44.8, y: 38.4, zone: "2f", room: "claude" },   // 복도 (벽 끝 아래)
     "6":  { x: 48.6, y: 37.6, zone: "2f", room: "claude" },   // 복도 (클로드 벽 아래)
-    "7":  { x: 52.0, y: 34.8, zone: "2f", room: "muse" },     // 복도 (서재 앞)
-    "8":  { x: 57.0, y: 34.6, zone: "2f", room: "muse" },     // 복도 (서재 앞)
-    "9":  { x: 61.6, y: 34.8, zone: "2f", room: "muse" },     // 서재 입구
-    "10": { x: 66.4, y: 35.2, zone: "2f", room: "muse" },     // 서재 앞
-    "11": { x: 71.4, y: 35.8, zone: "2f", room: "muse" },     // 서재 오른쪽
-    "12": { x: 75.4, y: 37.0, zone: "2f", room: "muse" },     // 계단 앞
+    "8":  { x: 57.0, y: 33.2, zone: "2f", room: "muse" },     // 복도 (서재 앞)
+    "9":  { x: 61.4, y: 33.7, zone: "2f", room: "muse" },     // 서재 입구
+    "10": { x: 66.4, y: 34.3, zone: "2f", room: "muse" },     // 서재 앞
+    "11": { x: 71.4, y: 34.9, zone: "2f", room: "muse" },     // 서재 오른쪽
+    "12": { x: 75.2, y: 36.6, zone: "2f", room: "muse" },     // 계단 앞
     "c1": { x: 45.4, y: 33.2, zone: "2f", room: "claude" },   // 클로드 의자 앞
     "13": { x: 44.8, y: 50.4, zone: "2f", room: "conor" },    // 운동방↔영상방 통로
     "14": { x: 47.2, y: 46.4, zone: "2f", room: "conor" },    // 영상방 러그 왼쪽
@@ -3269,14 +3268,12 @@
     "46": { x: 38.4, y: 68.6, zone: "1f", room: "lounge" },   // 라운지 오른쪽
     "47": { x: 32.4, y: 69.2, zone: "1f", room: "lounge" },   // 라운지 테이블 앞
     "48": { x: 24.6, y: 69.4, zone: "1f", room: "lounge" },   // 라운지 소파 앞
-    "49": { x: 17.2, y: 69.6, zone: "1f", room: "lounge" },   // 라운지 왼쪽
-    "50": { x: 15.2, y: 71.2, zone: "1f", room: "lounge" },   // 라운지 왼쪽 아래
-    "51": { x: 33.2, y: 72.6, zone: "1f", room: "shopping" }, // 라운지↔살림 문턱
+    "49": { x: 18.4, y: 69.4, zone: "1f", room: "lounge" },   // 라운지 왼쪽
+    "50": { x: 17.6, y: 68.0, zone: "1f", room: "lounge" },   // 라운지 왼쪽 아래
     "52": { x: 32.6, y: 84.2, zone: "1f", room: "shopping" }, // 살림 러그 오른쪽
     "53": { x: 28.0, y: 85.2, zone: "1f", room: "shopping" }, // 살림 러그
     "54": { x: 23.6, y: 85.8, zone: "1f", room: "shopping" }, // 살림 러그 왼쪽
     "55": { x: 18.8, y: 84.9, zone: "1f", room: "shopping" }, // 살림 바닥 왼쪽
-    "56": { x: 59.0, y: 68.4, zone: "1f", room: "music" },    // 스튜디오 문턱
     "57": { x: 58.2, y: 83.4, zone: "1f", room: "music" },    // 스튜디오 왼쪽 바닥
     "58": { x: 59.4, y: 85.8, zone: "1f", room: "music" },    // 스튜디오 러그
     "59": { x: 64.8, y: 86.6, zone: "1f", room: "music" },    // 스튜디오 스툴 앞
@@ -3288,15 +3285,15 @@
   /* 층간 이동은 오른쪽 나무 계단(st0~st10)으로만 이어져요 */
   var NAV_LINK = [
     ["0","1"],["1","2"],["2","3"],["3","4"],
-    ["4","5"],["5","6"],["4","c1"],["6","7"],["7","8"],["8","9"],["9","10"],["10","11"],["11","12"],
+    ["4","5"],["5","6"],["4","c1"],["8","9"],["9","10"],["10","11"],["11","12"],
     ["13","14"],["14","15"],["15","16"],["16","st3"],
     ["13","17"],["17","18"],["18","19"],["19","20"],
     ["12","st0"],["st0","st1"],["st1","st2"],["st2","st3"],["st3","st4"],["st4","st5"],["st5","st6"],
     ["st6","st7"],["st7","st8"],["st8","st9"],["st9","st10"],["st10","st11"],
     ["st11","40"],["40","41"],["41","42"],["42","43"],["43","44"],["44","45"],["45","46"],
     ["46","47"],["47","48"],["48","49"],["49","50"],
-    ["46","51"],["51","52"],["52","53"],["53","54"],["54","55"],
-    ["42","56"],["56","57"],["57","58"],["58","59"],["59","60"]
+    ["52","53"],["53","54"],["54","55"],
+    ["57","58"],["58","59"],["59","60"]
   ];
   NAV_LINK.forEach(function(e){
     NAV[e[0]].nb.push(e[1]);
@@ -3335,8 +3332,11 @@
     var A = STAIR_PTS[bestSeg], B = STAIR_PTS[bestSeg + 1] || STAIR_PTS[bestSeg];
     var atEnd = (bestSeg === 0 && bestT <= 0.02) ||
                 (bestSeg === STAIR_SEG.length - 1 && bestT >= 0.98);
+    var sdx = B.x - A.x, sdy = (B.y - A.y) * Y_METRIC;
+    var sl = Math.sqrt(sdx * sdx + sdy * sdy) || 1;
     return { on: best < 2.4, d: best, k: k, end: atEnd,
-             cx: A.x + (B.x - A.x) * bestT, cy: A.y + (B.y - A.y) * bestT };
+             cx: A.x + (B.x - A.x) * bestT, cy: A.y + (B.y - A.y) * bestT,
+             dx: sdx / sl, dy: sdy / sl };
   }
 
   /* 걷기 범위 — 층별 바닥 상자 안으로만 (벽·층 경계를 넘지 않아요) */
@@ -3415,17 +3415,24 @@
   ];
 
   /* 가구 안으로 밀려 들어가면 가장 가까운 바닥 쪽으로 비켜 세워요 */
-  function avoidFurniture(x, y){
+  function avoidFurniture(x, y, tx, ty){
     for (var i = 0; i < OBSTACLE.length; i++){
       var o = OBSTACLE[i];
       if (x <= o[0] || x >= o[2] || y <= o[1] || y >= o[3]) continue;
-      var dl = x - o[0], dr = o[2] - x;
-      var du = (y - o[1]) * Y_METRIC, dd = (o[3] - y) * Y_METRIC;
-      var m = Math.min(dl, dr, du, dd);
-      if (m === du) y = o[1] - 0.03;
-      else if (m === dd) y = o[3] + 0.03;
-      else if (m === dl) x = o[0] - 0.03;
-      else x = o[2] + 0.03;
+      /* 가려는 쪽으로 비켜서요 — 벽 쪽으로 밀려 갇히지 않게 */
+      var cand = [
+        { x: x, y: o[1] - 0.03 }, { x: x, y: o[3] + 0.03 },
+        { x: o[0] - 0.03, y: y }, { x: o[2] + 0.03, y: y }
+      ];
+      var pick = null, pd = 1e9;
+      for (var c = 0; c < cand.length; c++){
+        var q = cand[c];
+        var dx = (tx === undefined ? x - q.x : tx - q.x);
+        var dy = (ty === undefined ? y - q.y : ty - q.y) * Y_METRIC;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d < pd){ pd = d; pick = q; }
+      }
+      x = pick.x; y = pick.y;
     }
     return { x: x, y: y };
   }
@@ -3433,6 +3440,24 @@
   function zoneScaleFor(x, y){
     if (stairInfo(x, y).on) return 0.975;
     return y <= 52.4 ? 0.95 : 1;
+  }
+
+  /* 같은 방(문이 있는 쪽) 안에서 가장 가까운 노드 — 벽 너머 노드로는 가지 않아요 */
+  function nearestNavFor(kind, x, y){
+    var mine = null;
+    for (var m = 0; m < ISLANDS.length; m++){
+      if (ISLANDS[m].kinds.indexOf(kind) >= 0){ mine = ISLANDS[m]; break; }
+    }
+    var best = null, bd = 1e9, bestAny = null, bdAny = 1e9;
+    for (var i = 0; i < NAV_IDS.length; i++){
+      var n = NAV[NAV_IDS[i]];
+      var dx = n.x - x, dy = (n.y - y) * Y_METRIC;
+      var d = dx * dx + dy * dy;
+      if (d < bdAny){ bdAny = d; bestAny = NAV_IDS[i]; }
+      var ok = mine ? (mine.rooms.indexOf(n.room) >= 0) : roomAllowedFor(kind, n.room);
+      if (ok && d < bd){ bd = d; best = NAV_IDS[i]; }
+    }
+    return best || bestAny;
   }
 
   function nearestNav(x, y){
@@ -4345,8 +4370,18 @@
     a.errand = null;
     a.floor = floorOfPos(a.x, a.y);
     a.walkT = 0; a.steer = 0; a.onStair = false; a.stair = null;
+    a.hx = undefined; a.hy = undefined; a.stairSign = 0;
     a.routeId = st0.nav || nearestNav(a.x, a.y);
   });
+
+  /* 검증용 훅 — 주소에 ?hqdebug=1 이 붙었을 때만 열려요 */
+  if (typeof location !== "undefined" && location.search.indexOf("hqdebug=1") >= 0){
+    window.__hq = { NAV: NAV, NAV_LINK: NAV_LINK, CAST: CAST, stairInfo: stairInfo,
+                    STAIR_KEYS: STAIR_KEYS, roomAllowedFor: roomAllowedFor,
+                    goTo: goTo, pickTarget: pickTarget, seatFor: seatFor, activeMode: activeMode,
+                    nearestNavFor: nearestNavFor, nearestNav: nearestNav, pathTo: pathTo,
+                    startActors: startActors, sizeMap: sizeMap, showLock: function(){ return lockOpen(); } };
+  }
 
   function applyScale(){
     var base = VIEW.w ? VIEW.w / 505 : 1;
@@ -4439,7 +4474,13 @@
     var seated = a.seated || 0;
     var dirSign = (a.face >= 0 ? 1 : -1);   // 좌우 반전은 항상 ±1 — 찌그러짐 없음
 
-    var view = (walk > 0.22) ? travelView(a) : (a.seatView || "front");
+    /* 계단 위에서는 절대 옆모습을 쓰지 않아요 — 내려갈 땐 앞, 올라갈 땐 뒷모습 */
+    var view;
+    if (a.onStair && (walk > 0.06 || (a.stairSign && Math.abs(a.vy) > 0.015))){
+      view = (a.stairSign > 0) ? "front" : "back";
+    } else {
+      view = (walk > 0.22) ? travelView(a) : (a.seatView || "front");
+    }
     a.view = view;
     var sp = SPRITE[a.kind];
     var img = SPRITE_IMG[a.kind + ":" + view];
@@ -4453,11 +4494,12 @@
     var bob = walk * Math.abs(stepPhase) * 1.25 * (1 - seated * 0.9);
     var tilt = walk * stepPhase * 0.017 + walk * dirSign * 0.006;
 
-    /* 계단: 디딤판 하나씩 오르내리는 바운스 */
+    /* 계단: 디딤판 하나씩 오르내리는 바운스 (딛는 순간 살짝 내려앉아요) */
     if (a.onStair && walk > 0.15){
-      var ph = ((a.stair ? a.stair.k : 0) * 11.5) % 1;
-      bob += Math.sin(ph * Math.PI) * 1.3 * walk * s;
-      tilt += 0.02 * walk;
+      var ph = ((a.stair ? a.stair.k : 0) * 11) % 1;
+      bob += Math.sin(ph * Math.PI) * 1.25 * walk * s;
+      bob -= Math.max(0, Math.cos(ph * Math.PI * 2)) * 0.32 * walk;
+      tilt += (a.stairSign < 0 ? -0.016 : 0.022) * walk;
     }
     /* 코너를 돌 때 몸통이 살짝 기울어요 */
     tilt += (a.steer || 0) * 0.03 * walk;
@@ -4740,6 +4782,19 @@
     var atEnd = !a.wp.length;
     var gx = atEnd ? tx : a.wp[0].x;
     var gy = atEnd ? ty : a.wp[0].y;
+
+    /* 코너는 돌기 전에 미리 꺾어요 — 다음 칸이 가까우면 두 칸 사이를 함께 봐요 */
+    var look = 3.6;
+    if (!atEnd && a.wp.length > 1){
+      var n2 = a.wp[1];
+      var d1x = gx - a.x, d1y = (gy - a.y) * Y_METRIC;
+      var d1 = Math.sqrt(d1x * d1x + d1y * d1y);
+      if (d1 < look){
+        var bld = (1 - d1 / look) * 0.72;
+        gx = gx + (n2.x - gx) * bld;
+        gy = gy + (n2.y - gy) * bld;
+      }
+    }
     var dmx = gx - a.x, dmy = (gy - a.y) * Y_METRIC;
     var dm = Math.sqrt(dmx * dmx + dmy * dmy);
 
@@ -4747,30 +4802,66 @@
     var si = stairInfo(a.x, a.y);
     a.stair = si;
     a.onStair = si.on;
-    var base = maxSpeed * (si.on ? 0.52 : 1);
 
-    /* 출발 가속 — 처음 0.5초는 부드럽게 */
+    /* 계단 진행 방향(+1 내려감 / -1 올라감) — 시선과 몸 방향을 여기서 정해요 */
+    if (si.on){
+      var along = a.vx * si.dx + (a.vy * Y_METRIC) * si.dy;
+      if (Math.abs(along) > 0.06) a.stairSign = along > 0 ? 1 : -1;
+      else if (!a.stairSign) a.stairSign = 1;
+    }
+
+    /* 계단 리듬 — 디딤판 가장자리에서 발을 내딛고, 한 단 중간에서 빨라져요 */
+    var treadPhase = ((si.k || 0) * 11) % 1;
+    var stairPulse = si.on ? (0.74 + 0.40 * Math.sin(treadPhase * Math.PI)) : 1;
+    var base = maxSpeed * (si.on ? 0.52 * stairPulse : 1);
+
+    /* 출발 가속 — 처음 0.6초는 부드럽게 */
     if (dm > 0.25) a.walkT = (a.walkT || 0) + dt;
-    else a.walkT = Math.max(0, (a.walkT || 0) - dt * 2.4);
-    var easeIn = clampNum(0.30 + a.walkT * 2.05, 0.30, 1);
+    else a.walkT = Math.max(0, (a.walkT || 0) - dt * 2.6);
+    var easeIn = clampNum(0.26 + a.walkT * 1.85, 0.26, 1);
 
     /* 도착 감속 — 마지막 다리에서만 (중간 웨이포인트에선 멈추지 않아요) */
+    var restEnd = 99;
     var easeOut = 1;
     if (atEnd){
-      var rest = pathRemain(a, tx, ty);
-      easeOut = clampNum(0.22 + rest / 5.2, 0.22, 1);
+      restEnd = pathRemain(a, tx, ty);
+      easeOut = clampNum(0.12 + restEnd / 4.2, 0.12, 1);
+    }
+
+    /* 방향은 한 번에 꾶지 않고 최대 회전 속도 안에서 부드럽게 돌아요 */
+    var hx = a.hx, hy = a.hy;
+    if (hx === undefined || hy === undefined){
+      var hl = Math.sqrt(dmx * dmx + dmy * dmy) || 1; hx = dmx / hl; hy = dmy / hl;
+    }
+    var turnRate = 0;
+    if (dm > 0.22){
+      var wantAng = Math.atan2(dmy, dmx);
+      var curAng = Math.atan2(hy, hx);
+      var dAng = wantAng - curAng;
+      while (dAng > Math.PI) dAng -= Math.PI * 2;
+      while (dAng < -Math.PI) dAng += Math.PI * 2;
+      var maxTurn = (si.on ? 3.2 : 4.4) * dt;
+      var turn = clampNum(dAng, -maxTurn, maxTurn);
+      turnRate = dt > 0 ? turn / dt : 0;
+      var ang = curAng + turn;
+      hx = Math.cos(ang); hy = Math.sin(ang);
+      a.hx = hx; a.hy = hy;
+      /* 급하게 꾶을수록 조금 느려져요 (사람이 코너에서 줄이는 것처럼) */
+      base *= 1 - 0.34 * Math.min(1, Math.abs(dAng) / 1.4);
     }
 
     var dvx = 0, dvy = 0;
     if (dm > 0.22){
       var sp = base * easeIn * easeOut;
       sp *= crowdFactor(a, dmx / dm, dmy / dm);
-      dvx = dmx / dm * sp;
-      dvy = (dmy / dm * sp) / Y_METRIC;
+      dvx = hx * sp;
+      dvy = (hy * sp) / Y_METRIC;
     }
-    var acc = Math.min(1, dt * 6.2);
+    var acc = Math.min(1, dt * 5.4);
     a.vx += (dvx - a.vx) * acc;
     a.vy += (dvy - a.vy) * acc;
+    /* 도착 직전에는 남은 속도를 확실히 빼요 (툭 멈추지 않게) */
+    if (atEnd && restEnd < 1.2){ a.vx *= 0.82; a.vy *= 0.82; }
     a.x += a.vx * dt;
     a.y += a.vy * dt;
 
@@ -4779,19 +4870,17 @@
     a.moveAmt += (Math.min(1, spd / Math.max(0.8, maxSpeed * 0.55)) - a.moveAmt) * Math.min(1, dt * 6);
     a.stride += dt * (4.2 + 7.4 * Math.min(1, spd / maxSpeed));
 
-    /* 코너에서 몸을 살짝 기울여요 (회전 반경 느낌) */
-    var steer = 0;
-    if (a.wp.length > 1){
-      var n1 = a.wp[0], n2 = a.wp[1];
-      var ax2 = n2.x - n1.x, ay2 = (n2.y - n1.y) * Y_METRIC;
-      var l1 = Math.sqrt(dmx * dmx + dmy * dmy) || 1;
-      var l2 = Math.sqrt(ax2 * ax2 + ay2 * ay2) || 1;
-      steer = (dmx * ay2 - dmy * ax2) / (l1 * l2);
-    }
+    /* 몸의 기울기 — 코너에서 돌아나가는 느낌 */
+    var steer = si.on ? 0 : clampNum(turnRate * 0.24, -0.75, 0.75);
     a.steer += (steer - (a.steer || 0)) * Math.min(1, dt * 3.4);
 
-    /* 바라보는 방향 — 가로로 확실히 움직일 때만, 급하게 돌지 않고 */
-    if (dm > 1.1 && Math.abs(dmx) > Math.max(1.5, Math.abs(dmy) * 0.9) && t >= a.faceLock){
+    /* 바라보는 방향 — 평지에서는 가로로 확실히 움직일 때만, 계단에서는 디딤판 방향 그대로 */
+    if (si.on){
+      if (Math.abs(dmx) > 0.35 && t >= a.faceLock){
+        var wantS = dmx > 0 ? 1 : -1;
+        if (wantS !== a.face){ a.face = wantS; a.faceLock = t + 0.35; }
+      }
+    } else if (dm > 1.1 && Math.abs(dmx) > Math.max(1.5, Math.abs(dmy) * 0.9) && t >= a.faceLock){
       var want = dmx > 0 ? 1 : -1;
       if (want !== a.face){ a.face = want; a.faceLock = t + 1.0; }
     }
@@ -4823,15 +4912,37 @@
   /* 놀이터: 방마다 앉을 만한 바닥 노드 (같은 방 안에서만 돌아다녀요) */
   var ROAM_ROOMS = {
     jiphwi: ["0", "1", "2", "3"],
-    claude: ["c1", "5", "6", "7"],
+    claude: ["c1", "4", "5", "6"],
     muse: ["9", "10", "11", "12"],
     conor: ["13", "14", "15", "16"],
     health: ["17", "18", "19", "20"],
     members: ["43", "44", "45", "46"],
     lounge: ["46", "47", "48", "49", "50"],
-    shopping: ["51", "52", "53", "54", "55"],
-    music: ["56", "57", "58", "59", "60"]
+    shopping: ["52", "53", "54", "55"],
+    music: ["57", "58", "59", "60"]
   };
+
+  /* 그림에 문이 그려지지 않은 방 — 그 방 담당만 드나들어요 (벽을 뚫고 지나가지 않게) */
+  var ISLANDS = [
+    { rooms: ["jiphwi", "claude"], kinds: ["bear", "fox"] },
+    { rooms: ["shopping"],         kinds: ["penguin"] },
+    { rooms: ["music"],            kinds: ["redpanda"] }
+  ];
+  function roomAllowedFor(kind, room){
+    for (var i = 0; i < ISLANDS.length; i++){
+      if (ISLANDS[i].rooms.indexOf(room) < 0) continue;
+      return ISLANDS[i].kinds.indexOf(kind) >= 0;
+    }
+    return true;
+  }
+  function islandPool(kind, ids){
+    var mine = null;
+    for (var i = 0; i < ISLANDS.length; i++){
+      if (ISLANDS[i].kinds.indexOf(kind) >= 0){ mine = ISLANDS[i]; break; }
+    }
+    if (mine) return ids.filter(function(id){ return mine.rooms.indexOf(NAV[id].room) >= 0; });
+    return ids.filter(function(id){ return roomAllowedFor(kind, NAV[id].room); });
+  }
 
   /* 목적지 노드를 고르고, 그 노드까지 계단을 밟는 경로를 넣어요 */
   function goTo(a, nodeId){
@@ -4842,9 +4953,12 @@
     a.ty = n.y + (Math.random() - 0.5) * 0.8;
     var fw = fitWalk(a.tx, a.ty);
     a.tx = fw.x; a.ty = fw.y;
-    a.wp = pathTo(nearestNav(a.x, a.y), nodeId);
-    if (!a.wp.length && (a.wp = pathTo(nearestNav(a.x, a.y), nodeId), true)) {
-      /* 이미 그 노드 위면 그대로 */
+    var fromNav = nearestNavFor(a.kind, a.x, a.y);
+    a.wp = pathTo(fromNav, nodeId);
+    /* 길이 없으면(문이 없는 방) 벽을 뚫고 직진하지 않고 제자리에 머물러요 */
+    if (!a.wp.length && fromNav !== nodeId){
+      a.tx = a.x; a.ty = a.y;
+      a.anchor = { x: a.x, y: a.y };
     }
     a.routeId = nodeId;
   }
@@ -4857,8 +4971,8 @@
     if (mode !== "playing" || a.kind === "owl"){
       a.anchor = { x: st.x, y: st.y };
       a.tx = st.x; a.ty = st.y;
-      var from = nearestNav(a.x, a.y);
-      var want = st.nav || nearestNav(st.x, st.y);
+      var from = nearestNavFor(a.kind, a.x, a.y);
+      var want = st.nav || nearestNavFor(a.kind, st.x, st.y);
       a.wp = pathTo(from, want);
       if (from === want && a.wp.length === 0){
         a.wp = [];
@@ -4885,7 +4999,12 @@
       var other = here === "2f" ? "1f" : (here === "1f" ? "2f" : (Math.random() < 0.5 ? "2f" : "1f"));
       pool = NAV_IDS.filter(function(k){ return NAV[k].zone === other; });
     }
-    if (!pool.length) pool = NAV_IDS.filter(function(k){ return NAV[k].zone !== "stair"; });
+    pool = islandPool(a.kind, pool);
+    if (!pool.length) pool = islandPool(a.kind, ROAM_ROOMS[(function(){
+      for (var rk2 in ROAM_ROOMS) if (ROAM_ROOMS[rk2].indexOf(a.routeId) >= 0) return rk2;
+      return "lounge";
+    })()].slice());
+    if (!pool.length) pool = islandPool(a.kind, NAV_IDS.filter(function(k){ return NAV[k].zone !== "stair"; }));
 
     /* 다른 캐릭터와 가장 멀리 떨어지는 노드를 골라요 */
     var best = null, bestScore = -1;
@@ -4906,8 +5025,7 @@
 
   /* ============ 일할 때: 서류 심부름(협업) ============ */
   var ERRAND_ROUTES = [
-    ["fox", "bear"], ["cat", "shiba"], ["koala", "cat"], ["penguin", "bear"],
-    ["rabbit", "fox"], ["bear", "koala"], ["shiba", "penguin"]
+    ["fox", "bear"], ["cat", "shiba"], ["koala", "cat"], ["rabbit", "cat"], ["owl", "shiba"]
   ];
   var errandClock = { next: 4.5 };
   var chatterClock = { next: 5 };
@@ -4942,6 +5060,9 @@
     /* 받는 사람 자리 바로 앞 노드로 서류를 건네요 — 계단을 밟고 찾아갑니다 */
     var handNav = rs.nav || nearestNav(rs.x, rs.y);
     var hn = NAV[handNav] || { x: rs.x, y: rs.y };
+    var fromNav = nearestNavFor(giver.kind, giver.x, giver.y);
+    /* 서로 다른 방(문이 없는 방)이면 심부름을 만들지 않아요 */
+    if (fromNav !== handNav && !pathTo(fromNav, handNav).length) return;
     var side = gs.x < hn.x ? -1 : 1;
     var hx = hn.x + side * 1.7, hy = hn.y + (gs.y < hn.y ? -0.6 : 0.6);
     var fh = fitWalk(hx, hy);
@@ -4971,7 +5092,7 @@
         var own = seatFor(a, "working");
         e.x = own.x; e.y = own.y;
         a.tx = own.x; a.ty = own.y;
-        a.wp = pathTo(nearestNav(a.x, a.y), own.nav || nearestNav(own.x, own.y));
+        a.wp = pathTo(nearestNavFor(a.kind, a.x, a.y), own.nav || nearestNavFor(a.kind, own.x, own.y));
       }
     } else if (d < 1.5){
       a.errand = null;
@@ -4997,7 +5118,7 @@
     a.pose = "stand";
     var d = stepMove(a, a.tx, a.ty, 7.0, dt, t);
     /* 가구를 밟고 서지 않도록 바닥으로 비켜 세워요 */
-    var av = avoidFurniture(a.x, a.y);
+    var av = avoidFurniture(a.x, a.y, a.tx, a.ty);
     if (av.x !== a.x || av.y !== a.y){ a.x = av.x; a.y = av.y; a.vx *= 0.5; a.vy *= 0.5; }
     a.wait -= dt;
     if (a.wait <= 0 || d < 1.2){
