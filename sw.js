@@ -1,6 +1,6 @@
 /* 혜정의 비서실 본부 v7.4 — 모드별 일체형 3D 씬(일할 때·쉴 때·노는 중) · 씬 위 HTML 배지·말풍선 · 머리 위 아이콘은 떴다 사라짐
    network-first, cache fallback. offline에서도 마지막 화면이 열려요. */
-const CACHE = "hyejeong-hq-v7-4";
+const CACHE = "hyejeong-hq-v7-5";
 const CORE = [
   "./",
   "./index.html",
