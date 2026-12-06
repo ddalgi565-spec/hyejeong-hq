@@ -1,6 +1,6 @@
-/* 혜정의 비서실 본부 v5.3 — service worker
+/* 혜정의 비서실 본부 v5.4 — service worker
    network-first, cache fallback. offline에서도 마지막 화면이 열려요. */
-const CACHE = "hyejeong-hq-v5-3";
+const CACHE = "hyejeong-hq-v5-4";
 const CORE = [
   "./",
   "./index.html",
@@ -18,7 +18,12 @@ const CORE = [
   "./sprites/redpanda.webp","./sprites/redpanda-back.webp","./sprites/redpanda-side.webp",
   "./sprites/owl.webp","./sprites/owl-back.webp","./sprites/owl-side.webp",
   "./sprites/booey.webp","./sprites/booey-back.webp","./sprites/booey-side.webp",
-  "./sprites/desk-pc.webp?v=5-3"
+  "./sprites/desk-pc.webp?v=5-3",
+  "./sprites/bear-sit-front.webp?v=5-4","./sprites/fox-sit-back.webp?v=5-4","./sprites/fox-sit-front.webp?v=5-4",
+  "./sprites/cat-sit-back.webp?v=5-4","./sprites/cat-sit-front.webp?v=5-4","./sprites/koala-sit-side.webp?v=5-4",
+  "./sprites/owl-sit-front.webp?v=5-4","./sprites/booey-sit-side.webp?v=5-4","./sprites/rabbit-sit-front.webp?v=5-4",
+  "./sprites/penguin-sit-back.webp?v=5-4","./sprites/redpanda-sit-back.webp?v=5-4",
+  "./sprites/shiba-squat.webp?v=5-4","./sprites/shiba-stretch.webp?v=5-4"
 ];
 
 self.addEventListener("install", (e) => {

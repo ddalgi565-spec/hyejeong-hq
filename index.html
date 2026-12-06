@@ -3569,16 +3569,16 @@
 
   /* ---- 3D 클레이·펠트 피규어 스프라이트 (투명 WebP · 앞/뒤/옆 세 방향) ---- */
   var SPRITE = {
-    bear:    { h: 46, aspect: { front: 0.787, back: 0.763, side: 0.617 } },
-    fox:     { h: 46, aspect: { front: 0.843, back: 0.833, side: 0.783 } },
+    bear:    { h: 46, sitH: 0.86, aspect: { front: 0.787, back: 0.763, side: 0.617 } },
+    fox:     { h: 46, sitH: 0.86, aspect: { front: 0.843, back: 0.833, side: 0.783 } },
     shiba:   { h: 46, aspect: { front: 0.727, back: 0.630, side: 0.737 } },
-    penguin: { h: 46, aspect: { front: 0.683, back: 0.743, side: 0.780 } },
-    rabbit:  { h: 50, aspect: { front: 0.677, back: 0.587, side: 0.553 } },
-    cat:     { h: 46, aspect: { front: 0.793, back: 0.797, side: 0.660 } },
-    koala:   { h: 44, aspect: { front: 0.867, back: 0.893, side: 0.666 } },
-    redpanda:{ h: 46, aspect: { front: 0.790, back: 0.743, side: 0.706 } },
-    owl:     { h: 46, aspect: { front: 0.703, back: 0.750, side: 0.607 } },
-    booey:   { h: 45, aspect: { front: 0.678, back: 0.618, side: 0.756 } }
+    penguin: { h: 46, sitH: 0.88, aspect: { front: 0.683, back: 0.743, side: 0.780 } },
+    rabbit:  { h: 50, sitH: 0.90, aspect: { front: 0.677, back: 0.587, side: 0.553 } },
+    cat:     { h: 46, sitH: 0.88, aspect: { front: 0.793, back: 0.797, side: 0.660 } },
+    koala:   { h: 44, sitH: 0.88, aspect: { front: 0.867, back: 0.893, side: 0.666 } },
+    redpanda:{ h: 46, sitH: 0.88, aspect: { front: 0.790, back: 0.743, side: 0.706 } },
+    owl:     { h: 46, sitH: 0.88, aspect: { front: 0.703, back: 0.750, side: 0.607 } },
+    booey:   { h: 45, sitH: 0.86, aspect: { front: 0.678, back: 0.618, side: 0.756 } }
   };
   var SPRITE_VIEWS = ["front", "back", "side"];
   var SPRITE_IMG = {};
@@ -3588,11 +3588,59 @@
       im.decoding = "async";
       im.onload = function(){ if (!rafId) renderOnce(); };
       im.onerror = function(){ /* 스프라이트가 없으면 그림자만 남아요 */ };
-      im.src = (v === "front") ? ("./sprites/" + k + ".webp?v=4-7")
-                               : ("./sprites/" + k + "-" + v + ".webp?v=4-7");
+      im.src = (v === "front") ? ("./sprites/" + k + ".webp?v=5-4")
+                               : ("./sprites/" + k + "-" + v + ".webp?v=5-4");
       SPRITE_IMG[k + ":" + v] = im;
     });
   });
+
+  /* v5.4 — 진짜 앉은 자세 스프라이트 (직선 절단 없이 엉덩이·짧은 다리가 방석에 닿은 포즈) */
+  var SIT_VIEWS = {
+    bear: ["front"], fox: ["back", "front"], penguin: ["back"], rabbit: ["front"],
+    cat: ["back", "front"], koala: ["side"], redpanda: ["back"], owl: ["front"], booey: ["side"]
+  };
+  Object.keys(SIT_VIEWS).forEach(function(k){
+    SIT_VIEWS[k].forEach(function(v){
+      var im = new Image();
+      im.decoding = "async";
+      im.onload = function(){ if (!rafId) renderOnce(); };
+      im.onerror = function(){ /* 앉은 그림이 없으면 서 있는 그림으로 */ };
+      im.src = "./sprites/" + k + "-sit-" + v + ".webp?v=5-4";
+      SPRITE_IMG[k + ":sit:" + v] = im;
+    });
+  });
+  /* 💪 시바 코치 운동 포즈 */
+  var POSE_IMG = {};
+  ["squat", "stretch"].forEach(function(p){
+    var im = new Image();
+    im.decoding = "async";
+    im.onload = function(){ if (!rafId) renderOnce(); };
+    im.src = "./sprites/shiba-" + p + ".webp?v=5-4";
+    POSE_IMG["shiba:" + p] = im;
+  });
+
+  /* 스프라이트에 방 조명에 맞춘 따뜻한 림라이트를 한 번만 구워 캐시해요 */
+  var RIM_CACHE = {};
+  function rimmed(img){
+    if (!img || !img.complete || !img.naturalWidth) return img;
+    var key = img.src;
+    var hit = RIM_CACHE[key];
+    if (hit) return hit;
+    var c = document.createElement("canvas");
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    var g2 = c.getContext("2d");
+    g2.drawImage(img, 0, 0);
+    g2.globalCompositeOperation = "source-atop";
+    var grd = g2.createLinearGradient(0, 0, c.width * 0.85, c.height * 0.95);
+    grd.addColorStop(0, "rgba(255,222,168,0.30)");
+    grd.addColorStop(0.38, "rgba(255,198,132,0.12)");
+    grd.addColorStop(0.72, "rgba(120,72,32,0.05)");
+    grd.addColorStop(1, "rgba(86,50,22,0.14)");
+    g2.fillStyle = grd;
+    g2.fillRect(0, 0, c.width, c.height);
+    RIM_CACHE[key] = c;
+    return c;
+  }
 
   var CAST = [
     { kind: "bear", room: "jiphwi", name: "곰 실장",
@@ -3619,31 +3667,31 @@
 
   /* ============ 좌석: 방마다 제자리 ============ */
   /* x,y = 앉았을 때 몸 아래(발끝) 기준 %, pose: desk · stool · sofa · bag · bag2 · mat · chair
-     k = 좌석 크기에 맞춘 배율, cut = 앉을 때 잘라 내는 스프라이트 아래 비율(다리), fg = 앞면 가림막 */
+     k = 좌석 크기에 맞춘 배율, fg = 앞면 가림막 (v5.4: 앉을 때는 전용 착석 스프라이트를 써서 자르지 않아요) */
   var SEAT = {
     working: {
-      bear:    { x: 49.6, y: 18.2, face: 1,  pose: "chair", view: "front", nav: "j0", k: 1.00, cut: 0.88 },  // 지휘실 가죽의자 — 책상 뒤로 반쯤 가려져요
-      fox:     { x: 69.4, y: 27.4, face: 1,  pose: "chair", view: "back",  nav: "c2", k: 1.05, cut: 0.90, fg: "claude" },  // 클로드 사무의자 — 등받이 뒤로
+      bear:    { x: 49.6, y: 18.2, face: 1,  pose: "chair", view: "front", nav: "j0", k: 1.00 },  // 지휘실 가죽의자 — 책상 뒤로 반쯤 가려져요
+      fox:     { x: 68.9, y: 25.9, face: 1,  pose: "chair", view: "back",  nav: "c2", k: 1.00, fg: "claude" },  // 클로드 사무의자 — 등받이 뒤로
       shiba:   { x: 21.6, y: 33.6, face: 1,  pose: "mat",   view: "front", nav: "f4", k: 1.00 },  // 운동 요가 매트
-      penguin: { x: 19.5, y: 69.5, face: 1,  pose: "stool", view: "back",  nav: "h2", k: 0.78, cut: 0.80 },  // 살림 작업대 나무 스툴
-      rabbit:  { x: 44.0, y: 45.7, face: 1,  pose: "sofa",  view: "front", nav: "l1", k: 1.00, cut: 0.84 },  // 라운지 곡선 소파 왼쪽
-      cat:     { x: 49.5, y: 81.0, face: 1,  pose: "chair", view: "back",  nav: "b5", k: 0.88, cut: 0.90, fg: "members" },  // 회원관리 가죽의자 — 등받이 뒤로
-      koala:   { x: 17.8, y: 45.7, face: -1, pose: "bag",   view: "side",  nav: "t2", k: 0.85, cut: 0.78 },  // 코너 해리스 초록 쿠션
-      redpanda:{ x: 73.7, y: 70.5, face: 1,  pose: "stool", view: "back",  nav: "u3", k: 0.85, cut: 0.80 },  // 음악 스튜디오 원형 스툴
-      owl:     { x: 79.9, y: 42.2, face: 1,  pose: "chair", view: "front", nav: "m3", k: 0.90, cut: 0.80 },  // 뮤즈 서재 가죽 안락의자
-      booey:   { x: 83.7, y: 50.6, face: -1, pose: "stool", view: "side",  nav: "m4", k: 0.95, cut: 0.78 }   // 뮤즈 서재 둥근 쿠션 스툴
+      penguin: { x: 19.5, y: 69.5, face: 1,  pose: "stool", view: "back",  nav: "h2", k: 0.78 },  // 살림 작업대 나무 스툴
+      rabbit:  { x: 43.9, y: 44.9, face: 1,  pose: "sofa",  view: "front", nav: "l1", k: 1.00 },  // 라운지 곡선 소파 왼쪽
+      cat:     { x: 49.5, y: 81.0, face: 1,  pose: "chair", view: "back",  nav: "b5", k: 0.88, fg: "members" },  // 회원관리 가죽의자 — 등받이 뒤로
+      koala:   { x: 19.0, y: 46.7, face: -1, pose: "bag",   view: "side",  nav: "t2", k: 0.85 },  // 코너 해리스 초록 쿠션
+      redpanda:{ x: 73.7, y: 70.5, face: 1,  pose: "stool", view: "back",  nav: "u3", k: 0.85 },  // 음악 스튜디오 원형 스툴
+      owl:     { x: 80.2, y: 41.5, face: 1,  pose: "chair", view: "front", nav: "m3", k: 0.90 },  // 뮤즈 서재 가죽 안락의자
+      booey:   { x: 84.3, y: 50.6, face: -1, pose: "stool", view: "side",  nav: "m4", k: 0.95 }   // 뮤즈 서재 둥근 쿠션 스툴
     },
     resting: {
-      bear:    { x: 49.6, y: 18.2, face: 1,  pose: "chair", view: "front", nav: "j0", k: 1.00, cut: 0.88 },  // 제 의자에서 눈 붙이기
-      fox:     { x: 54.8, y: 56.8, face: 1,  pose: "bag",   view: "front", nav: "l2", k: 0.85, cut: 0.78 },  // 라운지 베이지 쿠션
+      bear:    { x: 49.6, y: 18.2, face: 1,  pose: "chair", view: "front", nav: "j0", k: 1.00 },  // 제 의자에서 눈 붙이기
+      fox:     { x: 54.8, y: 56.8, face: 1,  pose: "bag",   view: "front", nav: "l2", k: 0.85 },  // 라운지 베이지 쿠션
       shiba:   { x: 21.6, y: 33.6, face: 1,  pose: "mat",   view: "front", nav: "f4", k: 1.00 },  // 매트에 누워 숨 고르기
-      penguin: { x: 19.5, y: 69.5, face: 1,  pose: "stool", view: "back",  nav: "h2", k: 0.78, cut: 0.80 },  // 제 스툴에서 잠깐 한숨
-      rabbit:  { x: 44.0, y: 45.7, face: 1,  pose: "sofa",  view: "front", nav: "l1", k: 1.00, cut: 0.84 },  // 소파에서 따뜻한 차
-      cat:     { x: 41.3, y: 52.4, face: 1,  pose: "bag",   view: "front", nav: "l1", k: 0.85, cut: 0.78 },  // 라운지 초록 쿠션
-      koala:   { x: 17.8, y: 45.7, face: -1, pose: "bag",   view: "side",  nav: "t2", k: 0.85, cut: 0.78 },  // 쿠션에 기대어 영상 보기
-      redpanda:{ x: 73.7, y: 70.5, face: 1,  pose: "stool", view: "back",  nav: "u3", k: 0.85, cut: 0.80 },  // 스툴에서 헤드폰 끼고 한숨
-      owl:     { x: 79.9, y: 42.2, face: 1,  pose: "chair", view: "front", nav: "m3", k: 0.90, cut: 0.80 },  // 안락의자에 기대어 졸기
-      booey:   { x: 83.7, y: 50.6, face: -1, pose: "stool", view: "side",  nav: "m4", k: 0.95, cut: 0.78 }   // 제 쿠션 스툴에서 한숨
+      penguin: { x: 19.5, y: 69.5, face: 1,  pose: "stool", view: "back",  nav: "h2", k: 0.78 },  // 제 스툴에서 잠깐 한숨
+      rabbit:  { x: 43.9, y: 44.9, face: 1,  pose: "sofa",  view: "front", nav: "l1", k: 1.00 },  // 소파에서 따뜻한 차
+      cat:     { x: 41.3, y: 52.4, face: 1,  pose: "bag",   view: "front", nav: "l1", k: 0.85 },  // 라운지 초록 쿠션
+      koala:   { x: 19.0, y: 46.7, face: -1, pose: "bag",   view: "side",  nav: "t2", k: 0.85 },  // 쿠션에 기대어 영상 보기
+      redpanda:{ x: 73.7, y: 70.5, face: 1,  pose: "stool", view: "back",  nav: "u3", k: 0.85 },  // 스툴에서 헤드폰 끼고 한숨
+      owl:     { x: 80.2, y: 41.5, face: 1,  pose: "chair", view: "front", nav: "m3", k: 0.90 },  // 안락의자에 기대어 졸기
+      booey:   { x: 84.3, y: 50.6, face: -1, pose: "stool", view: "side",  nav: "m4", k: 0.95 }   // 제 쿠션 스툴에서 한숨
     }
   };
 
@@ -3658,6 +3706,8 @@
     chair: null
   };
   var SEAT_TUCK = { desk: 1, stool: 1, sofa: 1, bag: 1, bag2: 1, chair: 1, mat: 0.35, stand: 0 };
+  /* v5.4 — 좌석이 푹신할수록 엉덩이가 살짝 파묻혀 앉아요 (스프라이트 높이 대비) */
+  var SEAT_SINK = { desk: 0.03, stool: 0.05, sofa: 0.06, bag: 0.07, bag2: 0.07, chair: 0.03, mat: 0.02, stand: 0 };
 
   function seatFor(a, mode){
     var set = SEAT[mode] || SEAT.resting;
@@ -4587,7 +4637,7 @@
 
   /* 검증용 훅 — 주소에 ?hqdebug=1 이 붙었을 때만 열려요 */
   if (typeof location !== "undefined" && location.search.indexOf("hqdebug=1") >= 0){
-    window.__hq = { NAV: NAV, NAV_LINK: NAV_LINK, CAST: CAST, stairInfo: stairInfo,
+    window.__hq = { NAV: NAV, NAV_LINK: NAV_LINK, CAST: CAST, stairInfo: stairInfo, POSE_IMG: POSE_IMG, SPRITE_IMG: SPRITE_IMG,
                     STAIR_KEYS: STAIR_KEYS, roomAllowedFor: roomAllowedFor,
                     goTo: goTo, pickTarget: pickTarget, seatFor: seatFor, activeMode: activeMode,
                     SEAT: SEAT, FG: FG,
@@ -4647,6 +4697,26 @@
     CX.beginPath();
     CX.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2);
     if (fill) { CX.fillStyle = fill; CX.fill(); }
+  }
+
+  /* v5.4 — 부드러운 접촉 그림자: 넓게 퍼지는 환경음영 + 몸이 닿는 진한 자리 2겹 */
+  function contactShadow(x, y, ww, lift, seated){
+    var a = Math.max(0.09, 0.34 - Math.min(0.12, lift / 46) - seated * 0.03);
+    var w = ww * (0.50 + 0.06 * seated);
+    var h = Math.max(2.4, ww * (0.165 + 0.02 * seated));
+    CX.save();
+    var g1 = CX.createRadialGradient(x, y + 0.5, 0, x, y + 0.5, w);
+    g1.addColorStop(0, "rgba(54,32,14," + a.toFixed(3) + ")");
+    g1.addColorStop(0.45, "rgba(54,32,14," + (a * 0.52).toFixed(3) + ")");
+    g1.addColorStop(1, "rgba(54,32,14,0)");
+    CX.fillStyle = g1;
+    CX.beginPath(); CX.ellipse(x, y + 0.5, w, h, 0, 0, Math.PI * 2); CX.fill();
+    var g2 = CX.createRadialGradient(x, y, 0, x, y, Math.max(1.4, ww * 0.30));
+    g2.addColorStop(0, "rgba(40,22,8," + (a * 0.95).toFixed(3) + ")");
+    g2.addColorStop(1, "rgba(40,22,8,0)");
+    CX.fillStyle = g2;
+    CX.beginPath(); CX.ellipse(x, y + 0.15, Math.max(1.4, ww * 0.34), Math.max(1.2, h * 0.62), 0, 0, Math.PI * 2); CX.fill();
+    CX.restore();
   }
   function roundRect(x, y, w, h, r){
     var rr = Math.min(r, w / 2, h / 2);
@@ -4930,40 +5000,61 @@
     x += dxLean * (VIEW.w / 460);          // 일하다 몸을 옆으로 옮기는 동작
     a.px = x; a.py = y; a.ps = s; a.depth = depth;
 
-    var hh = sp.h * s * (1 - seated * 0.17);
-    var ww = hh * aspect;
+    /* v5.4 — 앉을 땐 전용 착석 스프라이트, 시바는 실제 운동 포즈 스프라이트로 갈아입어요 */
+    var poseSel = null;
+    if (mode === "working" && rm && a.kind === "shiba"){
+      if (rm.q > 0.42 && POSE_IMG["shiba:squat"] && POSE_IMG["shiba:squat"].naturalWidth) poseSel = "squat";
+      else if (rm.st > 0.42 && POSE_IMG["shiba:stretch"] && POSE_IMG["shiba:stretch"].naturalWidth) poseSel = "stretch";
+    }
+    var sitImg = SPRITE_IMG[a.kind + ":sit:" + view];
+    var sitW = (sitImg && sitImg.complete && sitImg.naturalWidth) ? sitImg.naturalWidth : 0;
+    var useSit = !poseSel && sitW > 0 && seated > 0.12 && walk < 0.30;
+    var drawImg = img, drawAspect = aspect, drawRot = tilt, drawSy = sy, drawSx = sx;
+    var hMul = (1 - seated * 0.17);
+    if (poseSel){
+      drawImg = POSE_IMG["shiba:" + poseSel];
+      drawAspect = drawImg.naturalWidth / drawImg.naturalHeight;
+      hMul = (poseSel === "squat" ? 0.94 : 1.06);
+      drawSy = 1; drawSx = 1; drawRot = tilt * 0.35; nod *= 0.3;
+    } else if (useSit){
+      drawImg = sitImg;
+      drawAspect = sitW / sitImg.naturalHeight;
+      hMul = (sp.sitH || 0.86) * (0.94 + 0.06 * Math.min(1, seated));
+    }
+
+    var hh = sp.h * s * hMul;
+    var ww = hh * drawAspect;
     a.hh = hh * breathe; a.ww = ww * breathe;
 
-    // 바닥에 붙은 그림자 — 뜨면 조금 작아지고 옅게
+    // 부드러운 접촉 그림자 — 엉덩이·발 밑에 밀착
     var lift = Math.min(14, bob + hop);
-    var shrink = 1 - lift / 46;
-    ell(x, y + 0.9, ww * 0.46 * shrink, Math.max(2.2, ww * 0.15 * shrink),
-        "rgba(48,30,14," + Math.max(0.08, 0.26 - Math.min(0.08, lift / 55) - seated * 0.06).toFixed(3) + ")");
-    ell(x, y + 0.4, ww * 0.30 * shrink, Math.max(1.2, ww * 0.07 * shrink), "rgba(30,18,8,0.16)");
+    contactShadow(x, y, ww, lift, seated);
 
-    if (!img || !img.complete || !img.naturalWidth) return;
+    if (!drawImg || !drawImg.complete || !drawImg.naturalWidth) return;
 
     var flip = (view === "side") ? -dirSign : dirSign;
-    var sitCrop = 1 - (1 - (a.seatCut || 1)) * seated;
+    var sitCrop = (useSit || poseSel) ? 1 : (1 - (1 - (a.seatCut || 1)) * seated);
     if (sitCrop > 0.999) sitCrop = 1;
+    var dImg = rimmed(drawImg);
+    var sink = useSit ? hh * (SEAT_SINK[a.pose] === undefined ? 0.04 : SEAT_SINK[a.pose]) : 0;
     CX.save();
-    CX.translate(x, y - bob - hop);
-    CX.rotate(tilt);
-    CX.scale(flip * sx * breathe, sy * breathe);
+    CX.translate(x, y - bob - hop + sink);
+    CX.rotate(drawRot);
+    CX.scale(flip * drawSx * breathe, drawSy * breathe);
     if (sitCrop < 1){
-      CX.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight * sitCrop,
+      CX.drawImage(dImg, 0, 0, drawImg.naturalWidth, drawImg.naturalHeight * sitCrop,
         -ww / 2, -hh * sitCrop, ww, hh * sitCrop);
     } else {
-      CX.drawImage(img, -ww / 2, -hh, ww, hh);
+      CX.drawImage(dImg, -ww / 2, -hh, ww, hh);
     }
 
     // 머리 부분만 따로 조금 돌려서 끄덕임·갸우뚱을 만들어요
-    var headFrac = 0.47;
+    var headFrac = useSit ? 0.50 : 0.47;
     var hhHead = hh * headFrac;
     CX.save();
     CX.translate(0, -hh * sitCrop + hhHead + Math.cos(nod) * 0.4);
     CX.rotate(nod);
-    CX.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight * headFrac,
+    CX.drawImage(dImg, 0, 0, drawImg.naturalWidth, drawImg.naturalHeight * headFrac,
       -ww / 2, -hhHead, ww, hhHead);
     CX.restore();
     CX.restore();
@@ -4981,7 +5072,7 @@
     if (mode === "working" && a.errand && a.errand.phase !== "handoff"){
       drawPaper(a, x, y - bob - hop, ww, hh, t);
     }
-    if (mode === "resting" && seated > 0.45 && view !== "back" && a.kind !== "rabbit"){
+    if (mode === "resting" && seated > 0.45 && view !== "back" && a.kind === "bear"){
       drawMug(a, x, y - bob - hop, ww, hh, t);
     }
   }
