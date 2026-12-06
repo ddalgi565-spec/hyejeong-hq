@@ -1,6 +1,6 @@
-/* 혜정의 비서실 본부 v5.2 — service worker
+/* 혜정의 비서실 본부 v5.3 — service worker
    network-first, cache fallback. offline에서도 마지막 화면이 열려요. */
-const CACHE = "hyejeong-hq-v5-2";
+const CACHE = "hyejeong-hq-v5-3";
 const CORE = [
   "./",
   "./index.html",
@@ -17,7 +17,8 @@ const CORE = [
   "./sprites/koala.webp","./sprites/koala-back.webp","./sprites/koala-side.webp",
   "./sprites/redpanda.webp","./sprites/redpanda-back.webp","./sprites/redpanda-side.webp",
   "./sprites/owl.webp","./sprites/owl-back.webp","./sprites/owl-side.webp",
-  "./sprites/booey.webp","./sprites/booey-back.webp","./sprites/booey-side.webp"
+  "./sprites/booey.webp","./sprites/booey-back.webp","./sprites/booey-side.webp",
+  "./sprites/desk-pc.webp?v=5-3"
 ];
 
 self.addEventListener("install", (e) => {
