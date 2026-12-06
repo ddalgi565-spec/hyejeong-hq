@@ -1,6 +1,6 @@
-/* 혜정의 비서실 본부 v5.0 — service worker
+/* 혜정의 비서실 본부 v5.2 — service worker
    network-first, cache fallback. offline에서도 마지막 화면이 열려요. */
-const CACHE = "hyejeong-hq-v5-1";
+const CACHE = "hyejeong-hq-v5-2";
 const CORE = [
   "./",
   "./index.html",

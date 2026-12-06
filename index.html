@@ -1044,7 +1044,7 @@
         <button class="pin" type="button" data-target="lounge" style="--l:48.0%;--t:34.6%;--d:2.4s" aria-label="라운지로 들어가기">☕ 라운지</button>
         <button class="pin" type="button" data-target="members" style="--l:62.5%;--t:82.6%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
         <button class="pin" type="button" data-target="shopping" style="--l:25.0%;--t:57.6%;--d:1.8s" aria-label="쇼핑·살림 방으로 들어가기">🛍️ 쇼핑·살림</button>
-        <button class="pin music" type="button" data-target="music" style="--l:86.5%;--t:52.0%;--d:4.2s" aria-label="음악·유튜브 방으로 들어가기">🎧 음악</button>
+        <button class="pin music" type="button" data-target="music" style="--l:88.0%;--t:55.6%;--d:4.2s" aria-label="음악·유튜브 방으로 들어가기">🎧 음악</button>
       </div>
       <p class="maphint">🖐️ 방 배지를 누르면 그 방으로 · 캐릭터를 누르면 근황을 알려줘요</p>
 
@@ -3618,31 +3618,32 @@
   ];
 
   /* ============ 좌석: 방마다 제자리 ============ */
-  /* x,y = 발끝 기준 %, pose: desk(책상 뒤) · stool(의자) · sofa · bag(빈백) · bag2 · mat · chair */
+  /* x,y = 앉았을 때 몸 아래(발끝) 기준 %, pose: desk · stool · sofa · bag · bag2 · mat · chair
+     k = 좌석 크기에 맞춘 배율, cut = 앉을 때 잘라 내는 스프라이트 아래 비율(다리), fg = 앞면 가림막 */
   var SEAT = {
     working: {
-      bear:    { x: 49.8, y: 19.7, face: 1,  pose: "chair", view: "front", nav: "j0" },  // 지휘실 가죽의자 — 책상을 마주 앉은 모습
-      fox:     { x: 66.3, y: 28.2, face: 1,  pose: "stool", view: "back",  nav: "c2" },  // 클로드 모니터 앞 사무의자 — 뒷모습
-      shiba:   { x: 21.6, y: 33.6, face: 1,  pose: "mat",   view: "front", nav: "f4" },  // 운동 요가 매트
-      penguin: { x: 17.7, y: 70.4, face: 1,  pose: "stool", view: "back",  nav: "h2" },  // 살림 작업대 나무 스툴 — 택배·리뷰 작업
-      rabbit:  { x: 44.2, y: 45.0, face: 1,  pose: "sofa",  view: "front", nav: "l1" },  // 라운지 곡선 소파 왼쪽
-      cat:     { x: 51.0, y: 83.4, face: 1,  pose: "chair", view: "back",  nav: "b5" },  // 회원관리 책상 가죽의자 — 루틴 짜는 뒷모습
-      koala:   { x: 17.8, y: 46.2, face: -1, pose: "bag",   view: "side",  nav: "t2" },  // 코너 해리스 초록 쿠션 — TV 보는 옆모습
-      redpanda:{ x: 73.0, y: 72.2, face: 1,  pose: "stool", view: "back",  nav: "u3" },  // 음악 스튜디오 원형 스툴 — 콘솔 보는 뒷모습
-      owl:     { x: 79.6, y: 44.6, face: -1, pose: "chair", view: "side",  nav: "m3" },  // 뮤즈 서재 가죽 안락의자
-      booey:   { x: 84.2, y: 53.4, face: -1, pose: "stool", view: "side",  nav: "m4" }   // 뮤즈 서재 쿠션 스툴
+      bear:    { x: 49.6, y: 18.2, face: 1,  pose: "chair", view: "front", nav: "j0", k: 1.00, cut: 0.88 },  // 지휘실 가죽의자 — 책상 뒤로 반쯤 가려져요
+      fox:     { x: 69.4, y: 27.4, face: 1,  pose: "chair", view: "back",  nav: "c2", k: 1.05, cut: 0.90, fg: "claude" },  // 클로드 사무의자 — 등받이 뒤로
+      shiba:   { x: 21.6, y: 33.6, face: 1,  pose: "mat",   view: "front", nav: "f4", k: 1.00 },  // 운동 요가 매트
+      penguin: { x: 19.5, y: 69.5, face: 1,  pose: "stool", view: "back",  nav: "h2", k: 0.78, cut: 0.80 },  // 살림 작업대 나무 스툴
+      rabbit:  { x: 44.0, y: 45.7, face: 1,  pose: "sofa",  view: "front", nav: "l1", k: 1.00, cut: 0.84 },  // 라운지 곡선 소파 왼쪽
+      cat:     { x: 49.5, y: 81.0, face: 1,  pose: "chair", view: "back",  nav: "b5", k: 0.88, cut: 0.90, fg: "members" },  // 회원관리 가죽의자 — 등받이 뒤로
+      koala:   { x: 17.8, y: 45.7, face: -1, pose: "bag",   view: "side",  nav: "t2", k: 0.85, cut: 0.78 },  // 코너 해리스 초록 쿠션
+      redpanda:{ x: 73.7, y: 70.5, face: 1,  pose: "stool", view: "back",  nav: "u3", k: 0.85, cut: 0.80 },  // 음악 스튜디오 원형 스툴
+      owl:     { x: 79.9, y: 42.2, face: 1,  pose: "chair", view: "front", nav: "m3", k: 0.90, cut: 0.80 },  // 뮤즈 서재 가죽 안락의자
+      booey:   { x: 83.7, y: 50.6, face: -1, pose: "stool", view: "side",  nav: "m4", k: 0.95, cut: 0.78 }   // 뮤즈 서재 둥근 쿠션 스툴
     },
     resting: {
-      bear:    { x: 49.8, y: 19.7, face: 1,  pose: "chair", view: "front", nav: "j0" },  // 제 의자에서 눈 붙이기
-      fox:     { x: 54.9, y: 57.2, face: 1,  pose: "bag",   view: "front", nav: "l2" },  // 라운지 베이지 쿠션
-      shiba:   { x: 21.6, y: 33.6, face: 1,  pose: "mat",   view: "front", nav: "f4" },  // 매트에 누워 숨 고르기
-      penguin: { x: 17.7, y: 70.4, face: 1,  pose: "stool", view: "back",  nav: "h2" },  // 제 스툴에서 잠깐 한숨
-      rabbit:  { x: 44.2, y: 45.0, face: 1,  pose: "sofa",  view: "front", nav: "l1" },  // 소파에서 따뜻한 차
-      cat:     { x: 41.0, y: 52.8, face: 1,  pose: "bag",   view: "front", nav: "l1" },  // 라운지 초록 쿠션
-      koala:   { x: 17.8, y: 46.2, face: -1, pose: "bag",   view: "side",  nav: "t2" },  // 쿠션에 기대어 영상 보기
-      redpanda:{ x: 73.0, y: 72.2, face: 1,  pose: "stool", view: "back",  nav: "u3" },  // 스툴에서 헤드폰 끼고 한숨
-      owl:     { x: 79.6, y: 44.6, face: -1, pose: "chair", view: "side",  nav: "m3" },  // 안락의자에 기대어 졸기
-      booey:   { x: 84.2, y: 53.4, face: -1, pose: "stool", view: "side",  nav: "m4" }   // 제 쿠션 스툴에서 한숨
+      bear:    { x: 49.6, y: 18.2, face: 1,  pose: "chair", view: "front", nav: "j0", k: 1.00, cut: 0.88 },  // 제 의자에서 눈 붙이기
+      fox:     { x: 54.8, y: 56.8, face: 1,  pose: "bag",   view: "front", nav: "l2", k: 0.85, cut: 0.78 },  // 라운지 베이지 쿠션
+      shiba:   { x: 21.6, y: 33.6, face: 1,  pose: "mat",   view: "front", nav: "f4", k: 1.00 },  // 매트에 누워 숨 고르기
+      penguin: { x: 19.5, y: 69.5, face: 1,  pose: "stool", view: "back",  nav: "h2", k: 0.78, cut: 0.80 },  // 제 스툴에서 잠깐 한숨
+      rabbit:  { x: 44.0, y: 45.7, face: 1,  pose: "sofa",  view: "front", nav: "l1", k: 1.00, cut: 0.84 },  // 소파에서 따뜻한 차
+      cat:     { x: 41.3, y: 52.4, face: 1,  pose: "bag",   view: "front", nav: "l1", k: 0.85, cut: 0.78 },  // 라운지 초록 쿠션
+      koala:   { x: 17.8, y: 45.7, face: -1, pose: "bag",   view: "side",  nav: "t2", k: 0.85, cut: 0.78 },  // 쿠션에 기대어 영상 보기
+      redpanda:{ x: 73.7, y: 70.5, face: 1,  pose: "stool", view: "back",  nav: "u3", k: 0.85, cut: 0.80 },  // 스툴에서 헤드폰 끼고 한숨
+      owl:     { x: 79.9, y: 42.2, face: 1,  pose: "chair", view: "front", nav: "m3", k: 0.90, cut: 0.80 },  // 안락의자에 기대어 졸기
+      booey:   { x: 83.7, y: 50.6, face: -1, pose: "stool", view: "side",  nav: "m4", k: 0.95, cut: 0.78 }   // 제 쿠션 스툴에서 한숨
     }
   };
 
@@ -3672,8 +3673,43 @@
   var BGIMG = byId("scene");
 
   /* r: 사진에서 잘라올 영역 %, p: 실제로 가리는 다각형 % */
-  /* v5.0 — 의자·소파가 모두 카메라 쪽에 있어 가구 가림막을 다시 그릴 필요가 없어요 */
-  var CROP = {};
+  /* v5.2 — 등받이가 카메라 쪽에 있는 의자·책상은 사진 앞면을 다시 얹어 캐릭터 하체를 가려요
+     (집 안 그림 위에 그리는 구조라, 가구 앞면을 한 번 더 그려야 캐릭터가 좌석 "안"에 파묻힌 것처럼 보여요) */
+  var FG = {
+    /* 🏋️ 회원관리 가죽의자 등받이·팔걸이 (뒷모습 기준) */
+    members: { r: [45.2, 77.5, 53.8, 82.6], p: [
+      [45.50, 77.80], [46.62, 77.80], [46.62, 79.30], [47.06, 79.22],
+      [52.30, 79.22], [52.78, 79.36], [52.78, 77.80], [53.46, 77.80],
+      [53.46, 82.42], [45.50, 82.42] ] },
+    /* 🤖 클로드 사무의자 등받이 (살짝 돌아간 검은 의자) — 테두리를 따라 눌러야 턱이 뜨지 않아요 */
+    claude: { r: [65.2, 22.8, 73.0, 29.0], p: [
+      [66.30, 23.05], [67.20, 23.40], [68.40, 23.95], [69.60, 24.35],
+      [70.60, 24.60], [71.45, 25.10], [72.15, 25.90], [72.55, 26.65],
+      [72.75, 27.55], [71.70, 28.55], [69.70, 28.85], [67.80, 28.55],
+      [66.55, 27.80], [65.70, 26.55], [65.95, 24.95] ] }
+  };
+
+  /* 좌석 앞면 사진을 다시 얹어요 — 좌표가 배경과 똑같아서 이음새가 보이지 않아요 */
+  function drawFGPatch(c){
+    if (!c || !BGIMG || !BGIMG.complete || !BGIMG.naturalWidth || !VIEW.ok) return;
+    var r = c.r;
+    var sx = r[0] / 100 * IMG_W, sy = r[1] / 100 * IMG_H;
+    var sw = (r[2] - r[0]) / 100 * IMG_W, sh = (r[3] - r[1]) / 100 * IMG_H;
+    CX.save();
+    if (c.p && c.p.length > 2){
+      CX.beginPath();
+      for (var i = 0; i < c.p.length; i++){
+        var px = c.p[i][0] / 100 * VIEW.w, py = c.p[i][1] / 100 * VIEW.h;
+        if (i) CX.lineTo(px, py); else CX.moveTo(px, py);
+      }
+      CX.closePath();
+      CX.clip();
+    }
+    CX.drawImage(BGIMG, sx, sy, sw, sh,
+      r[0] / 100 * VIEW.w, r[1] / 100 * VIEW.h,
+      (r[2] - r[0]) / 100 * VIEW.w, (r[3] - r[1]) / 100 * VIEW.h);
+    CX.restore();
+  }
 
   function drawCropBox(c){
     if (!BGIMG || !BGIMG.complete || !BGIMG.naturalWidth || !VIEW.ok) return;
@@ -4339,6 +4375,9 @@
     a.seated = SEAT_TUCK[st0.pose] || 0;
     a.faceAmt = st0.face;
     a.seatView = st0.view || "front";
+    a.seatK = st0.k || 1;
+    a.seatCut = st0.cut || 1;
+    a.seatFg = st0.fg || null;
     a.view = a.seatView;
     a.errand = null;
     a.floor = floorOfPos(a.x, a.y);
@@ -4352,8 +4391,26 @@
     window.__hq = { NAV: NAV, NAV_LINK: NAV_LINK, CAST: CAST, stairInfo: stairInfo,
                     STAIR_KEYS: STAIR_KEYS, roomAllowedFor: roomAllowedFor,
                     goTo: goTo, pickTarget: pickTarget, seatFor: seatFor, activeMode: activeMode,
+                    SEAT: SEAT, FG: FG,
                     nearestNavFor: nearestNavFor, nearestNav: nearestNav, pathTo: pathTo,
                     startActors: startActors, sizeMap: sizeMap, showLock: function(){ return lockOpen(); } };
+    /* 검수용 — 모든 캐릭터를 제자리에 정확히 앉힌 한 프레임을 그려요 */
+    window.__hq.snap = function(m){
+      stopActors();
+      var mode = m || activeMode();
+      CAST.forEach(function(a){
+        var st = seatFor(a, mode);
+        if (!seatInIsland(a.kind, st)) st = seatFor(a, "working");
+        a.errand = null; a.wp = []; a.wait = 999;
+        a.x = st.x; a.y = st.y; a.tx = st.x; a.ty = st.y;
+        a.pose = st.pose; a.seatView = st.view || "front"; a.view = a.seatView;
+        a.seatK = st.k || 1; a.seatCut = st.cut || 1; a.seatFg = st.fg || null;
+        a.seated = SEAT_TUCK[st.pose] || 0; a.moveAmt = 0;
+        a.face = st.face; a.faceAmt = st.face;
+        a.bubble = null; a.vx = 0; a.vy = 0; a.stride = 0;
+      });
+      drawFrame(performance.now() / 1000);
+    };
   }
 
   function applyScale(){
@@ -4464,7 +4521,8 @@
     var aspect = sp.aspect[view] || sp.aspect.front;
 
     var depth = depthScaleFor(a.y);
-    var s = (a.scale || 1) * depth * (a.size || 1) * zoneScaleFor(a.x, a.y);
+    var seatK = 1 + ((a.seatK || 1) - 1) * seated;
+    var s = (a.scale || 1) * depth * (a.size || 1) * seatK * zoneScaleFor(a.x, a.y);
 
     // 걸을 때: 발걸음마다 통통 튀고 좌우로 체중이 실려요
     var stepPhase = Math.sin(a.stride);
@@ -4519,7 +4577,8 @@
     if (!img || !img.complete || !img.naturalWidth) return;
 
     var flip = (view === "side") ? -dirSign : dirSign;
-    var sitCrop = (a.kind === "booey" && seated > 0.35) ? 0.83 : 1;
+    var sitCrop = 1 - (1 - (a.seatCut || 1)) * seated;
+    if (sitCrop > 0.999) sitCrop = 1;
     CX.save();
     CX.translate(x, y - bob - hop);
     CX.rotate(tilt);
@@ -4543,6 +4602,9 @@
     CX.restore();
 
     if (seated > 0.06) drawSeatWedge(a, x, y - bob - hop, ww, hh);
+
+    /* 좌석 앞면(등받이·책상)을 캐릭터 위에 다시 얹어, 의자 안에 쏙 들어가 앉은 모습을 만들어요 */
+    if (a.seatFg && seated > 0.45 && walk < 0.22) drawFGPatch(FG[a.seatFg]);
 
     if (mode === "working" && a.errand && a.errand.phase !== "handoff"){
       drawPaper(a, x, y - bob - hop, ww, hh, t);
@@ -5078,6 +5140,9 @@
     if (!seatInIsland(a.kind, st)) st = seatFor(a, "working");
     a.pose = st.pose;
     a.seatView = st.view || "front";
+    a.seatK = st.k || 1;
+    a.seatCut = st.cut || 1;
+    a.seatFg = st.fg || null;
     var d = stepMove(a, st.x, st.y, mode === "working" ? 6.2 : 5.2, dt, t);
     if (d < 1.7){
       a.face = st.face;
