@@ -3477,6 +3477,7 @@
     buildWalk();
     var a = nearestFreeCell(x0, y0, 12);
     var b = nearestFreeCell(x1, y1, 12);
+    if (a && blockedAt(x0, y0)){ x0 = (a.i + 0.5) * GSTEP; y0 = (a.j + 0.5) * GSTEP; }
     if (!a || !b) return [{ x: x1, y: y1 }];
     var cells = astar(a.i, a.j, b.i, b.j);
     if (!cells || !cells.length) return [];
@@ -5690,8 +5691,8 @@
     if (restEnd < 1.1){ a.vx *= 0.80; a.vy *= 0.80; }
     var pmx = a.x, pmy = a.y;
     var nx2 = a.x + a.vx * dt, ny2 = a.y + a.vy * dt;
-    /* 다음 한 걸음이 가구 테두리에 닿으면 밟지 않고 멈춰요 (좌석 출입 구간은 예외) */
-    if (!a.exitPoint && !a.enterPoint && blockedAt(nx2, ny2)){
+    /* 다음 한 걸음이 가구 테두리에 닿으면 밟지 않고 멈춰요 (좌석 출입 구간·빠져나오는 중은 예외) */
+    if (!a.exitPoint && !a.enterPoint && insideFurn(nx2, ny2)){
       a.vx *= 0.15; a.vy *= 0.15;
       if (!a.repath) a.repath = 0.25;
     } else {
@@ -5822,6 +5823,11 @@
   function planMove(a, gx, gy){
     a.goal = { x: gx, y: gy };
     a.tx = gx; a.ty = gy;
+    /* 가구 안(또는 테두리 여유 구역)에 서 있으면 가장 가까운 마루 칸으로 살짝 비켜서요 */
+    if (!a.exitPoint && !a.enterPoint && blockedAt(a.x, a.y)){
+      var esc = nearestFreeCell(a.x, a.y, 10);
+      if (esc){ a.x = (esc.i + 0.5) * GSTEP; a.y = (esc.j + 0.5) * GSTEP; }
+    }
     var from = a.exitPoint ? a.exitPoint : { x: a.x, y: a.y };
     var p = findPath(from.x, from.y, gx, gy);
     a.wp = p;
@@ -5860,7 +5866,7 @@
     var ty = n.y + (Math.random() - 0.5) * 0.7;
     if (blockedAt(tx, ty)){ tx = n.x; ty = n.y; }
     planMove(a, tx, ty);
-    a.wait = 16;
+    a.wait = 16; a.progT = 0; a.progD = undefined;
     a.routeId = nodeId;
   }
 
@@ -5983,8 +5989,12 @@
   function stepErrand(a, dt, t){
     var e = a.errand;
     var d = moveOne(a, dt, t, 6.4);
-    if ((a.stuck || 0) > 0.8 && !a.exitPoint && !a.enterPoint){
-      a.stuck = 0;
+    a.progT = (a.progT || 0) + dt;
+    if (a.progD === undefined || d < a.progD - 1.0){ a.progD = d; a.progT = 0; }
+    if (((a.stuck || 0) > 0.8 || a.progT > 3.5) && !a.exitPoint && !a.enterPoint){
+      a.stuck = 0; a.progT = 0; a.progD = undefined;
+      var pe = pushOut(a.x, a.y);
+      a.x = pe.x; a.y = pe.y;
       planMove(a, e.x, e.y);
     }
     if (e.phase === "go"){
@@ -6045,8 +6055,12 @@
       a.tx = st2.x; a.ty = st2.y;
     }
     /* 길이 막히면 다시 찾아요 */
-    if ((a.stuck || 0) > 0.8 && !a.enterPoint && !a.exitPoint){
-      a.stuck = 0;
+    a.progT = (a.progT || 0) + dt;
+    if (a.progD === undefined || d < a.progD - 1.0){ a.progD = d; a.progT = 0; }
+    if (((a.stuck || 0) > 0.8 || a.progT > 3.5) && !a.enterPoint && !a.exitPoint){
+      a.stuck = 0; a.progT = 0; a.progD = undefined;
+      var po = pushOut(a.x, a.y);
+      a.x = po.x; a.y = po.y;
       planMove(a, st2.ex, st2.ey);
     }
   }
