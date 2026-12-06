@@ -425,9 +425,9 @@
 
   /* 음표 · 반짝임 */
   .mnote{
-    position:absolute;left:var(--x);top:var(--y);width:clamp(7px,2.1vw,10px);height:auto;
-    color:#5C3B20;opacity:0;fill:currentColor;pointer-events:none;
-    filter:drop-shadow(0 1px 1.5px rgba(255,252,244,.9));
+    position:absolute;left:var(--x);top:var(--y);width:clamp(9px,2.7vw,12px);height:auto;
+    color:#4B2E13;opacity:0;fill:currentColor;pointer-events:none;
+    filter:drop-shadow(0 1px 2px rgba(255,252,244,.95));
     animation:noteUp 3.8s ease-in-out infinite;animation-delay:var(--d,0s);animation-fill-mode:both;
   }
   @keyframes noteUp{
@@ -436,7 +436,7 @@
     100%{opacity:0;transform:translate(13px,-27px) rotate(9deg) scale(1.1)}
   }
   .spark{
-    position:absolute;left:var(--x);top:var(--y);font-size:clamp(8px,2.4vw,11px);line-height:1;opacity:0;
+    position:absolute;left:var(--x);top:var(--y);font-size:clamp(9px,2.9vw,12px);line-height:1;opacity:0;
     animation:sparkle 3.1s ease-in-out infinite;animation-delay:var(--d,0s);animation-fill-mode:both;
   }
   @keyframes sparkle{
@@ -3583,8 +3583,10 @@
         { x: 50.0, y: 67.8, e: "🍪" }, { x: 69.4, y: 75.4, e: "🎵" }
       ],
       notes: [
-        { x: 79.6, y: 66.8, e: "♪", d: 0 }, { x: 82.2, y: 63.4, e: "♫", d: 1.1 },
-        { x: 24.6, y: 60.6, e: "♪", d: .5 }, { x: 21.4, y: 58.2, e: "♫", d: 1.7 }
+        { x: 79.4, y: 67.2, e: "♪", d: 0 }, { x: 82.4, y: 64.0, e: "♫", d: 1.1 },
+        { x: 76.8, y: 63.6, e: "♪", d: 2.0 },
+        { x: 24.2, y: 60.8, e: "♪", d: .5 }, { x: 21.0, y: 58.4, e: "♫", d: 1.7 },
+        { x: 27.0, y: 56.4, e: "♪", d: 2.4 }
       ],
       sparks: [
         { x: 17.0, y: 30.0, d: 0 }, { x: 58.0, y: 29.0, d: .7 },
