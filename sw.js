@@ -1,6 +1,6 @@
-/* 혜정의 비서실 본부 v6.2 — 피클 완료 현황판 12/06 최신화 · 제이(@jei497) 분담 · 매트 3D 클레이·빈 마루 A* 동선
+/* 혜정의 비서실 본부 v6.3 — v6.0 착석 위치 복원 · 걷기/산책/심부름 제거(제자리 미세 모션만) · 의자·소파·스툴 정중앙 밀착
    network-first, cache fallback. offline에서도 마지막 화면이 열려요. */
-const CACHE = "hyejeong-hq-v6-2";
+const CACHE = "hyejeong-hq-v6-3";
 const CORE = [
   "./",
   "./index.html",
