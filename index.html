@@ -339,8 +339,121 @@
   /* 배경 확대 애니메이션은 캐릭터가 바닥에서 떠 보여서 뺐어요 */
   body.motion-on .shine{animation:sweep 9s ease-in-out infinite}
   @keyframes sweep{0%,62%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+
+  /* ---------- v7.2 모드별 라이브 모션 ----------
+     씬 그림 위에 얹는 얇은 효과층. 각 캐릭터는 자기 방 안에서만 움직여요. */
+  .fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .32s ease}
+  body.motion-on .fx{opacity:1}
+  body:not(.motion-on) .fx, body:not(.motion-on) .fx *{animation-play-state:paused!important}
+  .fx-group{position:absolute;inset:0;display:none}
+  #map[data-mode="working"] .fx-group[data-for="working"],
+  #map[data-mode="resting"] .fx-group[data-for="resting"],
+  #map[data-mode="playing"] .fx-group[data-for="playing"]{display:block}
+
+  /* 캐릭터 머리 위 아이콘 말풍선 */
+  .ico{
+    position:absolute;left:var(--x);top:var(--y);
+    width:clamp(19px,5.8%,26px);height:clamp(19px,5.8%,26px);
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;font-size:clamp(9px,2.85vw,12.5px);line-height:1;
+    background:rgba(255,253,248,.9);border:1px solid rgba(255,255,255,.92);
+    box-shadow:0 4px 10px -6px rgba(70,45,20,.6), 0 0 0 .5px rgba(255,255,255,.7) inset;
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    animation:icoFloat 3.6s ease-in-out infinite;animation-delay:var(--d,0s);animation-fill-mode:both;
+  }
+  @keyframes icoFloat{
+    0%,100%{transform:translate(-50%,-50%) translateY(0) scale(1)}
+    50%{transform:translate(-50%,-50%) translateY(-4px) scale(1.05)}
+  }
+
+  /* 모니터·노트북 화면 빛 맥박 */
+  .glow{
+    position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
+    border-radius:50%;mix-blend-mode:screen;
+    background:radial-gradient(ellipse at center,var(--g1),var(--g2) 56%,rgba(255,255,255,0) 76%);
+    animation:glowPulse 3.4s ease-in-out infinite;animation-delay:var(--d,0s);animation-fill-mode:both;
+  }
+  @keyframes glowPulse{
+    0%,100%{opacity:.34;transform:translate(-50%,-50%) scale(.9)}
+    50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+  }
+
+  /* 머그컵·주전자 김 */
+  .steam{
+    position:absolute;left:var(--x);top:var(--y);width:9px;height:9px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);
+    filter:blur(1.1px);opacity:0;
+    animation:steamRise 3.6s ease-in-out infinite;animation-delay:var(--d,0s);animation-fill-mode:both;
+  }
+  @keyframes steamRise{
+    0%{opacity:0;transform:translate(-50%,0) scale(.7)}
+    25%{opacity:.62}
+    100%{opacity:0;transform:translate(-50%,-15px) scale(1.6)}
+  }
+
+  /* DJ 데스크 이퀄라이저 */
+  .eq{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:flex-end;gap:1.5px;height:6px}
+  .eq i{width:1.8px;border-radius:1px;background:linear-gradient(180deg,#FFE6A8,#FFAB6A);height:2px;
+    box-shadow:0 0 3px rgba(255,190,110,.75);
+    animation:eqBar 1.05s ease-in-out infinite alternate;animation-delay:var(--d,0s);animation-fill-mode:both;opacity:.85}
+  @keyframes eqBar{0%{height:2px;opacity:.5}100%{height:6px;opacity:1}}
+
+  /* 스탠드 불빛 촛불 일렁임 */
+  .flick{
+    position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(255,203,116,.85),rgba(255,168,84,.35) 45%,rgba(255,150,60,0) 72%);
+    animation:flicker 2.3s ease-in-out infinite;animation-delay:var(--d,0s);animation-fill-mode:both;mix-blend-mode:screen;
+  }
+  @keyframes flicker{
+    0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.93)}
+    28%{opacity:.88;transform:translate(-50%,-50%) scale(1.06)}
+    52%{opacity:.55;transform:translate(-50%,-50%) scale(.97)}
+    76%{opacity:.95;transform:translate(-50%,-50%) scale(1.03)}
+  }
+
+  /* Zzz 수면 버블 */
+  .zzz{
+    position:absolute;left:var(--x);top:var(--y);font-size:clamp(9px,2.7vw,12px);font-weight:900;
+    color:#FFF1D6;letter-spacing:-.5px;opacity:0;text-shadow:0 1px 3px rgba(58,36,14,.7);
+    animation:zzzUp 4s ease-in-out infinite;animation-delay:var(--d,0s);animation-fill-mode:both;
+  }
+  @keyframes zzzUp{
+    0%{opacity:0;transform:translate(0,5px) scale(.75)}
+    22%{opacity:.92}
+    100%{opacity:0;transform:translate(11px,-23px) scale(1.15)}
+  }
+
+  /* 음표 · 반짝임 */
+  .mnote{
+    position:absolute;left:var(--x);top:var(--y);width:clamp(7px,2.1vw,10px);height:auto;
+    color:#5C3B20;opacity:0;fill:currentColor;pointer-events:none;
+    filter:drop-shadow(0 1px 1.5px rgba(255,252,244,.9));
+    animation:noteUp 3.8s ease-in-out infinite;animation-delay:var(--d,0s);animation-fill-mode:both;
+  }
+  @keyframes noteUp{
+    0%{opacity:0;transform:translate(0,6px) rotate(-9deg) scale(.8)}
+    22%{opacity:.95}
+    100%{opacity:0;transform:translate(13px,-27px) rotate(9deg) scale(1.1)}
+  }
+  .spark{
+    position:absolute;left:var(--x);top:var(--y);font-size:clamp(8px,2.4vw,11px);line-height:1;opacity:0;
+    animation:sparkle 3.1s ease-in-out infinite;animation-delay:var(--d,0s);animation-fill-mode:both;
+  }
+  @keyframes sparkle{
+    0%,100%{opacity:0;transform:scale(.6) rotate(0)}
+    45%{opacity:.85;transform:scale(1) rotate(12deg)}
+    70%{opacity:.15;transform:scale(.8) rotate(-6deg)}
+  }
+
+  /* 노는 중 — 씬 전체 따뜻한 리듬 펄스 */
+  .fxpulse{position:absolute;inset:0;
+    background:radial-gradient(ellipse at 52% 58%,rgba(255,214,150,.18),rgba(255,214,150,0) 62%);
+    animation:scenePulse 4.6s ease-in-out infinite;animation-fill-mode:both}
+  @keyframes scenePulse{0%,100%{opacity:.2}50%{opacity:.75}}
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
+    .fx{opacity:0!important}
   }
 
   /* ---------- progress summary ---------- */
@@ -1064,10 +1177,11 @@
       </div>
 
       <div class="map" id="map" data-mode="working">
-        <img class="scene on" id="scene-working" src="./scenes/working.webp?v=71" width="1240" height="1240" decoding="async" alt="따뜻한 크림 벽과 오크 원목 바닥의 아이소메트릭 비서실 — 지휘실 갈색 곰, 클로드 주황 여우, 뮤즈 갈색 부엉이와 하늘색 수달 부이, 음악 렛서팬더, 회원관리 회색 줄무늬 고양이, 쇼핑·살림 회색 펭귄, 코너 해리스 회색 코알라, 건강·운동 시바견, 라운지 크림 토끼가 각자 자리에서 일하고 있어요">
-        <img class="scene" id="scene-resting" src="./scenes/resting.webp?v=71" width="1240" height="1240" decoding="async" alt="같은 비서실의 쉬는 시간 — 여우·고양이·수달이 가운데 러그에 모여 차를 마시고, 토끼는 소파에서, 곰은 책상에 엎드려 낮잠을 자요">
-        <img class="scene" id="scene-playing" src="./scenes/playing.webp?v=71" width="1240" height="1240" decoding="async" alt="같은 비서실의 노는 시간 — 방과 가구는 일할 때와 똑같고, 곰은 쿠키 트레이를 들고, 토끼·수달은 팝콘을, 고양이는 책상에서 간식을, 부엉이는 안락의자에 앉아 있고, 코알라는 기타를, 시바는 공놀이를, 펭귄은 상자에 앉아 간식을, 렛서팬더는 음악을 틀고 있어요">
+        <img class="scene on" id="scene-working" src="./scenes/working.webp?v=72" width="1240" height="1240" decoding="async" alt="따뜻한 크림 벽과 오크 원목 바닥의 아이소메트릭 비서실 — 지휘실 갈색 곰, 클로드 주황 여우, 뮤즈 갈색 부엉이와 하늘색 수달 부이, 음악 렛서팬더, 회원관리 회색 줄무늬 고양이, 쇼핑·살림 회색 펭귄, 코너 해리스 회색 코알라, 건강·운동 시바견, 라운지 크림 토끼가 각자 자리에서 일하고 있고, 음악 방 렛서팬더는 콘솔 앞 스툴에 앉아 건반을 치고 있어요">
+        <img class="scene" id="scene-resting" src="./scenes/resting.webp?v=72" width="1240" height="1240" decoding="async" alt="같은 비서실의 쉬는 시간 — 여우·고양이·수달이 가운데 러그에 모여 차를 마시고, 토끼는 소파에서, 곰은 책상에 엎드려 낮잠을 자고, 렛서팬더는 콘솔 스툴에 앉아 건반 앞에서 쉬고 있어요">
+        <img class="scene" id="scene-playing" src="./scenes/playing.webp?v=72" width="1240" height="1240" decoding="async" alt="같은 비서실의 노는 시간 — 방과 가구는 일할 때와 똑같고, 곰은 쿠키 트레이를 들고, 토끼·수달은 팝콘을, 고양이는 책상에서 간식을, 부엉이는 안락의자에 앉아 있고, 코알라는 기타를, 시바는 공놀이를, 펭귄은 상자에 앉아 간식을, 렛서팬더는 스툴에 앉아 콘솔에서 음악을 틀고 있어요">
         <div class="shine" aria-hidden="true"></div>
+        <div class="fx" id="fx" aria-hidden="true"></div>
         <button class="hot" type="button" data-target="jiphwi" style="--l:24%;--t:5%;--w:34%;--h:30%" aria-label="지휘실로 들어가기"></button>
         <button class="hot" type="button" data-target="claude" style="--l:58%;--t:5%;--w:27%;--h:30%" aria-label="클로드 방으로 들어가기"></button>
         <button class="hot" type="button" data-target="health" style="--l:1%;--t:15%;--w:29%;--h:31%" aria-label="건강·운동 방으로 들어가기"></button>
@@ -1082,7 +1196,7 @@
         <button class="pin" type="button" data-target="health" style="--l:13%;--t:30%" aria-label="건강·운동 방으로 들어가기"><i class="dot"></i>💪 건강·운동</button>
         <button class="pin" type="button" data-target="conor" style="--l:17%;--t:45%" aria-label="코너 해리스 방으로 들어가기"><i class="dot"></i>🎬 코너 해리스</button>
         <button class="pin" type="button" data-target="lounge" style="--l:48.5%;--t:61%" aria-label="라운지로 들어가기"><i class="dot"></i>☕ 라운지</button>
-        <button class="pin" type="button" data-target="muse" style="--l:84%;--t:52%" aria-label="뮤즈·부이 방으로 들어가기"><i class="dot"></i>✨ 뮤즈·부이</button>
+        <button class="pin" type="button" data-target="muse" style="--l:77.5%;--t:59.4%" aria-label="뮤즈·부이 방으로 들어가기"><i class="dot"></i>✨ 뮤즈·부이</button>
         <button class="pin" type="button" data-target="shopping" style="--l:16%;--t:66%" aria-label="쇼핑·살림 방으로 들어가기"><i class="dot"></i>🛍️ 쇼핑·살림</button>
         <button class="pin" type="button" data-target="members" style="--l:45%;--t:86.5%" aria-label="회원관리 방으로 들어가기"><i class="dot"></i>🏋️ 회원관리</button>
         <button class="pin" type="button" data-target="music" style="--l:85%;--t:84%" aria-label="음악·유튜브 방으로 들어가기"><i class="dot"></i>🎧 음악</button>
@@ -2727,8 +2841,9 @@
       },
       {
         em: "🏢", tint: "#F3EBDD", room: "jiphwi",
-        title: "비서실 본부 (웹앱)", metric: "v7.1",
+        title: "비서실 본부 (웹앱)", metric: "v7.2",
         items: [
+          "v7.2 — 음악 방 렛서팬더를 스툴에 앉혀 책상·건반 방향 정합성 수정(3개 씬) · ✨ 뮤즈·부이 배지가 수달 얼굴을 가리지 않게 아래 마루로 이동 · 모드별 라이브 모션(머리 위 아이콘 말풍선·모니터 빛·김·Zzz·음표·스파클)",
           "v7.1 — 배지 겹침 0건(건강·운동·코너 해리스·뮤즈·부이 좌표 분리) · 노는 중 씬을 일할 때와 같은 방·가구로 다시 그려 회원관리 책상·부엉이 자리 복구",
           "v7.0 — 모드별 일체형 3D 씬 3장(일할 때·쉴 때·노는 중) · 캔버스 스티커 얹기 폐기 · 씬 위 방 배지·터치 히트박스·말풍선",
           "같은 방·같은 카메라 유지 — 쉴 때는 러그에 모여 차, 노는 중은 간식·기타·공놀이, 일할 때 10마리 책상 소품",
@@ -3412,6 +3527,129 @@
     var pre = new Image();
     pre.src = el.src;
   });
+
+  /* ================= 모드별 라이브 모션 (v7.2) =================
+     씬 그림은 그대로 두고, 캐릭터 머리 위 아이콘·모니터 빛·김·음표만 얇게 얹어요.
+     좌표는 모두 캐릭터가 있는 자기 방(섹터) 안이라 다른 방을 침범하지 않아요.
+     움직임 OFF에서는 .fx가 통째로 사라지고 애니메이션도 멈춰요. */
+  var FX_TABLE = {
+    working: {
+      icons: [
+        { x: 52.0, y: 18.4, e: "💻" }, { x: 67.4, y: 12.6, e: "💡" },
+        { x: 77.8, y: 34.2, e: "✉️" }, { x: 70.6, y: 47.4, e: "🔍" },
+        { x: 49.4, y: 32.0, e: "☕" }, { x: 22.0, y: 55.0, e: "🎬" },
+        { x: 26.8, y: 34.4, e: "💪" }, { x: 27.8, y: 72.8, e: "📦" },
+        { x: 50.2, y: 66.8, e: "📝" }, { x: 69.4, y: 75.4, e: "🎹" }
+      ],
+      glows: [
+        { x: 64.0, y: 21.2, w: 9.0, h: 6.6, cool: true, d: 0 },
+        { x: 46.2, y: 23.4, w: 6.6, h: 4.6, cool: true, d: 1.1 },
+        { x: 50.4, y: 74.0, w: 6.6, h: 4.4, cool: true, d: 2.0 }
+      ],
+      steams: [
+        { x: 43.4, y: 25.2, d: 0 }, { x: 43.9, y: 24.4, d: 1.2 },
+        { x: 48.0, y: 41.2, d: .6 }, { x: 48.5, y: 40.4, d: 1.8 }
+      ],
+      eq: { x: 74.2, y: 65.8, n: 6 }
+    },
+    resting: {
+      icons: [
+        { x: 52.0, y: 18.0, e: "💤" }, { x: 41.6, y: 46.4, e: "☕" },
+        { x: 78.0, y: 34.2, e: "☕" }, { x: 59.6, y: 56.4, e: "🍵" },
+        { x: 50.6, y: 34.4, e: "💤" }, { x: 21.0, y: 53.2, e: "💤" },
+        { x: 26.0, y: 33.2, e: "💤" }, { x: 28.8, y: 69.6, e: "🌙" },
+        { x: 64.4, y: 48.4, e: "☕" }, { x: 69.4, y: 75.4, e: "🎧" }
+      ],
+      zzz: [
+        { x: 46.6, y: 15.4, d: 0 }, { x: 50.8, y: 38.6, d: .8 },
+        { x: 21.4, y: 56.6, d: 1.6 }
+      ],
+      flicks: [
+        { x: 37.2, y: 20.6, w: 8.0, h: 6.0, d: 0 },
+        { x: 55.2, y: 73.6, w: 7.0, h: 5.0, d: 1.1 }
+      ],
+      steams: [
+        { x: 52.2, y: 50.2, d: 0 }, { x: 52.7, y: 49.4, d: 1.3 },
+        { x: 42.4, y: 55.4, d: .5 }, { x: 57.2, y: 64.6, d: 1.0 },
+        { x: 77.2, y: 43.2, d: 1.7 }
+      ]
+    },
+    playing: {
+      icons: [
+        { x: 52.0, y: 18.0, e: "🍪" }, { x: 67.4, y: 13.2, e: "🎮" },
+        { x: 78.0, y: 34.2, e: "🎲" }, { x: 74.2, y: 44.2, e: "🍿" },
+        { x: 49.6, y: 33.2, e: "🍿" }, { x: 24.0, y: 58.2, e: "🎸" },
+        { x: 26.0, y: 33.2, e: "⚽" }, { x: 28.8, y: 69.6, e: "🍬" },
+        { x: 50.0, y: 67.8, e: "🍪" }, { x: 69.4, y: 75.4, e: "🎵" }
+      ],
+      notes: [
+        { x: 79.6, y: 66.8, e: "♪", d: 0 }, { x: 82.2, y: 63.4, e: "♫", d: 1.1 },
+        { x: 24.6, y: 60.6, e: "♪", d: .5 }, { x: 21.4, y: 58.2, e: "♫", d: 1.7 }
+      ],
+      sparks: [
+        { x: 17.0, y: 30.0, d: 0 }, { x: 58.0, y: 29.0, d: .7 },
+        { x: 38.0, y: 47.0, d: 1.3 }, { x: 87.0, y: 43.0, d: 1.9 },
+        { x: 30.0, y: 71.0, d: .4 }, { x: 68.0, y: 57.0, d: 1.6 }
+      ],
+      pulse: true
+    }
+  };
+
+  (function buildFx(){
+    var host = byId("fx");
+    if (!host) return;
+    function pct(v){ return (Math.round(v * 10) / 10) + "%"; }
+    var html = "";
+    Object.keys(FX_TABLE).forEach(function(mode){
+      var m = FX_TABLE[mode];
+      var out = "";
+      if (m.pulse) out += '<i class="fxpulse"></i>';
+      (m.glows || []).forEach(function(g){
+        var g1 = g.cool ? "rgba(168,220,255,.85)" : "rgba(255,214,150,.85)";
+        var g2 = g.cool ? "rgba(196,232,255,.28)" : "rgba(255,226,170,.28)";
+        out += '<i class="glow" style="--x:' + pct(g.x) + ';--y:' + pct(g.y) +
+          ';--w:' + pct(g.w) + ';--h:' + pct(g.h) + ';--g1:' + g1 + ';--g2:' + g2 +
+          ';--d:' + (g.d || 0) + 's"></i>';
+      });
+      (m.flicks || []).forEach(function(f){
+        out += '<i class="flick" style="--x:' + pct(f.x) + ';--y:' + pct(f.y) +
+          ';--w:' + pct(f.w) + ';--h:' + pct(f.h) + ';--d:' + (f.d || 0) + 's"></i>';
+      });
+      (m.steams || []).forEach(function(s){
+        out += '<i class="steam" style="--x:' + pct(s.x) + ';--y:' + pct(s.y) +
+          ';--d:' + (s.d || 0) + 's"></i>';
+      });
+      if (m.eq) {
+        out += '<span class="eq" style="--x:' + pct(m.eq.x) + ';--y:' + pct(m.eq.y) + '">';
+        for (var i = 0; i < m.eq.n; i++) {
+          out += '<i style="--d:' + ((i % 5) * 0.13).toFixed(2) + 's"></i>';
+        }
+        out += '</span>';
+      }
+      (m.zzz || []).forEach(function(z, i){
+        out += '<span class="zzz" style="--x:' + pct(z.x) + ';--y:' + pct(z.y) +
+          ';--d:' + (z.d || 0) + 's">' + (i % 2 ? "Z" : "z") + '</span>';
+      });
+      var NOTE_SVG = '<svg class="mnote" viewBox="0 0 11 16" aria-hidden="true">' +
+        '<ellipse cx="3.1" cy="13.1" rx="3.1" ry="2.5" transform="rotate(-18 3.1 13.1)"/>' +
+        '<rect x="5.7" y="1.6" width="1.4" height="11.6" rx=".7"/>' +
+        '<path d="M7.1 1.3c2.6.5 3.8 2.5 3.2 4.8-.5-1.7-1.8-2.7-3.2-3z"/></svg>';
+      (m.notes || []).forEach(function(n){
+        out += NOTE_SVG.replace('class="mnote"', 'class="mnote" style="--x:' + pct(n.x) + ';--y:' + pct(n.y) +
+          ';--d:' + (n.d || 0) + 's"');
+      });
+      (m.sparks || []).forEach(function(s){
+        out += '<span class="spark" style="--x:' + pct(s.x) + ';--y:' + pct(s.y) +
+          ';--d:' + (s.d || 0) + 's">✨</span>';
+      });
+      (m.icons || []).forEach(function(c, i){
+        out += '<span class="ico" style="--x:' + pct(c.x) + ';--y:' + pct(c.y) +
+          ';--d:' + (0.12 * i).toFixed(2) + 's">' + c.e + '</span>';
+      });
+      html += '<div class="fx-group" data-for="' + mode + '">' + out + '</div>';
+    });
+    host.innerHTML = html;
+  })();
 
   /* ================= routing ================= */
   var TITLES = { map: "👑 혜정의 비서실 본부" };
