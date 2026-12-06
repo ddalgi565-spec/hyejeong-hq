@@ -1,12 +1,12 @@
-/* 혜정의 비서실 본부 v7.2 — 모드별 일체형 3D 씬(일할 때·쉴 때·노는 중) · 씬 위 HTML 배지·말풍선 · 모드별 라이브 모션
+/* 혜정의 비서실 본부 v7.3 — 모드별 일체형 3D 씬(일할 때·쉴 때·노는 중) · 씬 위 HTML 배지·말풍선 · 모드별 라이브 모션
    network-first, cache fallback. offline에서도 마지막 화면이 열려요. */
-const CACHE = "hyejeong-hq-v7-2";
+const CACHE = "hyejeong-hq-v7-3";
 const CORE = [
   "./",
   "./index.html",
-  "./scenes/working.webp?v=72",
-  "./scenes/resting.webp?v=72",
-  "./scenes/playing.webp?v=72",
+  "./scenes/working.webp?v=73",
+  "./scenes/resting.webp?v=73",
+  "./scenes/playing.webp?v=73",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png"
