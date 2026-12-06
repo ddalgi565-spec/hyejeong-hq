@@ -353,7 +353,9 @@
   #map[data-mode="resting"] .fx-group[data-for="resting"],
   #map[data-mode="playing"] .fx-group[data-for="playing"]{display:block}
 
-  /* 캐릭터 머리 위 아이콘 말풍선 */
+  /* 캐릭터 머리 위 아이콘 (v7.4)
+     상시로 떠 있으면 번잡하다는 지시에 따라 기본은 완전히 비어 있어요.
+     JS가 .lit을 붙인 아이콘만 4초 한 번의 등장·소멸(페이드 인 → 둥실 머묾 → 페이드 아웃)을 해요. */
   .ico{
     position:absolute;left:var(--x);top:var(--y);
     width:clamp(19px,5.8%,26px);height:clamp(19px,5.8%,26px);
@@ -362,11 +364,17 @@
     background:rgba(255,253,248,.9);border:1px solid rgba(255,255,255,.92);
     box-shadow:0 4px 10px -6px rgba(70,45,20,.6), 0 0 0 .5px rgba(255,255,255,.7) inset;
     -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
-    animation:icoFloat 3.6s ease-in-out infinite;animation-delay:var(--d,0s);animation-fill-mode:both;
+    opacity:0;pointer-events:none;
+    transform:translate(-50%,-50%) translateY(7px) scale(.8);
+    will-change:opacity,transform;
   }
-  @keyframes icoFloat{
-    0%,100%{transform:translate(-50%,-50%) translateY(0) scale(1)}
-    50%{transform:translate(-50%,-50%) translateY(-4px) scale(1.05)}
+  .ico.lit{animation:icoPop 4s cubic-bezier(.24,.86,.34,1) both}
+  @keyframes icoPop{
+    0%{opacity:0;transform:translate(-50%,-50%) translateY(8px) scale(.72)}
+    11%{opacity:1;transform:translate(-50%,-50%) translateY(0) scale(1.06)}
+    22%{opacity:1;transform:translate(-50%,-50%) translateY(-1px) scale(1)}
+    72%{opacity:1;transform:translate(-50%,-50%) translateY(-3px) scale(1.02)}
+    100%{opacity:0;transform:translate(-50%,-50%) translateY(-11px) scale(.9)}
   }
 
   /* 모니터·노트북 화면 빛 맥박 */
@@ -1180,9 +1188,9 @@
       </div>
 
       <div class="map" id="map" data-mode="working">
-        <img class="scene on" id="scene-working" src="./scenes/working.webp?v=73" width="1240" height="1240" decoding="async" alt="따뜻한 크림 벽과 오크 원목 바닥의 아이소메트릭 비서실 — 지휘실 갈색 곰, 클로드 주황 여우, 뮤즈 갈색 부엉이와 하늘색 수달 부이, 음악 렛서팬더, 회원관리 회색 줄무늬 고양이, 쇼핑·살림 회색 펭귄, 코너 해리스 회색 코알라, 건강·운동 시바견, 라운지 크림 토끼가 각자 자리에서 일하고 있고, 음악 방 렛서팬더는 콘솔 앞 스툴에 앉아 건반을 치고 있어요">
-        <img class="scene" id="scene-resting" src="./scenes/resting.webp?v=73" width="1240" height="1240" decoding="async" alt="같은 비서실의 쉬는 시간 — 여우·고양이·수달이 가운데 러그에 모여 차를 마시고, 토끼는 소파에서, 곰은 책상에 엎드려 낮잠을 자고, 렛서팬더는 콘솔 스툴에 앉아 건반 앞에서 쉬고 있어요">
-        <img class="scene" id="scene-playing" src="./scenes/playing.webp?v=73" width="1240" height="1240" decoding="async" alt="같은 비서실의 노는 시간 — 방과 가구는 일할 때와 똑같고, 곰은 쿠키 트레이를 들고, 토끼·수달은 팝콘을, 고양이는 책상에서 간식을, 부엉이는 안락의자에 앉아 있고, 코알라는 기타를, 시바는 공놀이를, 펭귄은 상자에 앉아 간식을, 렛서팬더는 스툴에 앉아 콘솔에서 음악을 틀고 있어요">
+        <img class="scene on" id="scene-working" src="./scenes/working.webp?v=74" width="1240" height="1240" decoding="async" alt="따뜻한 크림 벽과 오크 원목 바닥의 아이소메트릭 비서실 — 지휘실 갈색 곰, 클로드 주황 여우, 뮤즈 갈색 부엉이와 하늘색 수달 부이, 음악 렛서팬더, 회원관리 회색 줄무늬 고양이, 쇼핑·살림 회색 펭귄, 코너 해리스 회색 코알라, 건강·운동 시바견, 라운지 크림 토끼가 각자 자리에서 일하고 있고, 음악 방 렛서팬더는 콘솔 앞 스툴에 앉아 건반을 치고 있어요">
+        <img class="scene" id="scene-resting" src="./scenes/resting.webp?v=74" width="1240" height="1240" decoding="async" alt="같은 비서실의 쉬는 시간 — 여우·고양이·수달이 가운데 러그에 모여 차를 마시고, 토끼는 소파에서, 곰은 책상에 엎드려 낮잠을 자고, 렛서팬더는 콘솔 스툴에 앉아 건반 앞에서 쉬고 있어요">
+        <img class="scene" id="scene-playing" src="./scenes/playing.webp?v=74" width="1240" height="1240" decoding="async" alt="같은 비서실의 노는 시간 — 방과 가구는 일할 때와 똑같고, 곰은 쿠키 트레이를 들고, 토끼·수달은 팝콘을, 고양이는 책상에서 간식을, 부엉이는 안락의자에 앉아 있고, 코알라는 기타를, 시바는 공놀이를, 펭귄은 상자에 앉아 간식을, 렛서팬더는 스툴에 앉아 콘솔에서 음악을 틀고 있어요">
         <div class="shine" aria-hidden="true"></div>
         <div class="fx" id="fx" aria-hidden="true"></div>
         <button class="hot" type="button" data-target="jiphwi" style="--l:24%;--t:5%;--w:34%;--h:30%" aria-label="지휘실로 들어가기"></button>
@@ -2844,8 +2852,9 @@
       },
       {
         em: "🏢", tint: "#F3EBDD", room: "jiphwi",
-        title: "비서실 본부 (웹앱)", metric: "v7.3",
+        title: "비서실 본부 (웹앱)", metric: "v7.4",
         items: [
+          "v7.4 — 머리 위 아이콘 상시 노출 폐지 · 움직임 ON일 때만 1~2마리씩 둥실 떴다가 2.6초 뒤 사라짐(아이콘 끼리 겹침 0) · 움직임 OFF는 깨끗한 3D 씬만 · 상단바 비고정·배지 얼굴 가림 0 유지",
           "v7.3 — 스크롤할 때 상단 헤더가 지도 위쪽을 덮어 곰·여우 얼굴 윗부분·클로드 배지가 잘리던 원인 제거(상단바 고정 해제) · 머리 위 아이콘 30개(3모드×10마리) 전원 얼굴·눈·이마에서 떨어진 좌표로 재배치 · 지도는 정사각 씬 전체가 잘림 없이 보임",
           "v7.2 — 음악 방 렛서팬더를 스툴에 앉혀 책상·건반 방향 정합성 수정(3개 씬) · ✨ 뮤즈·부이 배지가 수달 얼굴을 가리지 않게 아래 마루로 이동 · 모드별 라이브 모션(머리 위 아이콘 말풍선·모니터 빛·김·Zzz·음표·스파클)",
           "v7.1 — 배지 겹침 0건(건강·운동·코너 해리스·뮤즈·부이 좌표 분리) · 노는 중 씬을 일할 때와 같은 방·가구로 다시 그려 회원관리 책상·부엉이 자리 복구",
@@ -3471,6 +3480,7 @@
       if (el) el.classList.toggle("on", k === mode);
     });
     if (MAP) MAP.setAttribute("data-mode", mode);
+    if (iconTimer) startIconSpotlight();   /* v7.4 — 모드가 바뀌면 그 씬 아이콘으로 로테이션을 다시 시작 */
     bubbleIdx = -1;
     paintBubble();
   }
@@ -3493,6 +3503,7 @@
   }
   function startActors(){
     stopActors();
+    startIconSpotlight();
     if (!bubbleEl) return;
     if (bubbleIdx < 0) paintBubble();
     bubbleTimer = setInterval(function(){
@@ -3507,6 +3518,7 @@
   }
   function stopActors(){
     if (bubbleTimer) { clearInterval(bubbleTimer); bubbleTimer = null; }
+    stopIconSpotlight();
   }
   function animating(){ return !!bubbleTimer; }
   function renderOnce(){ /* 씬은 CSS 페이드로 그려요 */ }
@@ -3652,13 +3664,63 @@
           ';--d:' + (s.d || 0) + 's">✨</span>';
       });
       (m.icons || []).forEach(function(c, i){
-        out += '<span class="ico" style="--x:' + pct(c.x) + ';--y:' + pct(c.y) +
-          ';--d:' + (0.12 * i).toFixed(2) + 's">' + c.e + '</span>';
+        out += '<span class="ico" data-i="' + i + '" style="--x:' + pct(c.x) + ';--y:' + pct(c.y) +
+          '">' + c.e + '</span>';
       });
       html += '<div class="fx-group" data-for="' + mode + '">' + out + '</div>';
     });
     host.innerHTML = html;
   })();
+
+  /* ================= 머리 위 아이콘 떴다 사라지기 (v7.4) =================
+     상시 노출을 없애고, 움직임 ON일 때만 한 번에 1~2마리씩 순서대로
+     머리 위 여백에 둥실 떴다가 약 2.6초 머물고 깔끔하게 사라져요.
+     움직임 OFF이면 타이머 자체를 돌리지 않아 아이콘이 한 개도 뜨지 않아요. */
+  var iconTimer = null, iconPend = [], iconIdx = -1;
+
+  function activeIconGroup(){
+    return document.querySelector('.fx-group[data-for="' + curScene + '"]');
+  }
+  function iconList(){
+    var g = activeIconGroup();
+    return g ? Array.prototype.slice.call(g.querySelectorAll(".ico")) : [];
+  }
+  function lightIcon(el){
+    if (!el) return;
+    el.classList.remove("lit");
+    void el.offsetWidth;        /* 같은 아이콘이 다시 떠도 처음부터 새로 */
+    el.classList.add("lit");
+  }
+  function startIconSpotlight(){
+    stopIconSpotlight();
+    if (!iconList().length) return;
+    function step(){
+      if (document.hidden) return;
+      var list = iconList();
+      if (!list.length) return;
+      iconIdx = (iconIdx + 1) % list.length;
+      lightIcon(list[iconIdx]);
+      /* 두 번에 한 번은 다른 방 아이콘도 0.4초 늦게 함께 — 동시에 2개까지만 */
+      if (iconIdx % 2 === 0 && list.length > 1) {
+        var partner = list[(iconIdx + 5) % list.length];
+        iconPend.push(setTimeout(function(){ lightIcon(partner); }, 420));
+      }
+    }
+    step();
+    iconTimer = setInterval(step, 4600);
+  }
+  function stopIconSpotlight(){
+    if (iconTimer) { clearInterval(iconTimer); iconTimer = null; }
+    iconPend.forEach(function(t){ clearTimeout(t); });
+    iconPend = [];
+    document.querySelectorAll(".ico.lit").forEach(function(el){ el.classList.remove("lit"); });
+  }
+  if (byId("fx")) {
+    byId("fx").addEventListener("animationend", function(e){
+      var t = e.target;
+      if (t && t.classList && t.classList.contains("ico")) t.classList.remove("lit");
+    });
+  }
 
   /* ================= routing ================= */
   var TITLES = { map: "👑 혜정의 비서실 본부" };
