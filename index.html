@@ -3687,12 +3687,12 @@
       /* v6.0 — 새 배경(1240²)에서 의자·스툴·쿠션 표면 중심을 1% 그리드로 실측했어요.
          모든 좌석이 카메라 쪽을 바라보게 배치되어 있어요(y = 엉덩이 아래가 방석에 닿는 지점) */
       bear:    { x: 49.90, y: 24.35, face: 1, pose: "chair", view: "front", nav: "j2", k: 1.00, fg: "jiphwiDesk" },        // 🎯 지휘실 책상 뒤 가죽의자
-      fox:     { x: 71.45, y: 23.55, face: 1, pose: "chair", view: "front", nav: "c2", k: 0.96, fg: "claude" },           // 🤖 클로드 모니터 책상 뒤 사무의자
-      shiba:   { x: 26.20, y: 38.55, face: 1, pose: "mat",   view: "front", nav: "f2", k: 1.00 },                        // 💪 요가 매트 위
+      fox:     { x: 71.45, y: 22.90, face: 1, pose: "chair", view: "front", nav: "c2", k: 0.96, fg: "claude" },           // 🤖 클로드 모니터 책상 뒤 사무의자
+      shiba:   { x: 26.20, y: 39.30, face: 1, pose: "mat",   view: "front", nav: "f2", k: 1.00 },                        // 💪 요가 매트 위
       penguin: { x: 23.20, y: 78.00, face: 1, pose: "stool", view: "front", nav: "h2", k: 0.86, fg: "stoolShop" },       // 🛍️ 살림 작업대 나무 스툴
       rabbit:  { x: 49.00, y: 46.80, face: 1, pose: "sofa",  view: "front", nav: "l1", k: 1.00, fg: "sofa" },            // ☕ 라운지 곡선 소파
       cat:     { x: 47.20, y: 75.30, face: 1, pose: "chair", view: "front", nav: "b2", k: 0.96, fg: "membersDesk" },            // 🏋️ 회원관리 책상 뒤 가죽의자
-      koala:   { x: 14.60, y: 63.00, face: 1, pose: "bag",   view: "front", nav: "t2", k: 0.96, fg: "cushionConor" },   // 🎬 코너 해리스 긴 바닥 쿠션
+      koala:   { x: 15.40, y: 66.40, face: 1, pose: "bag",   view: "front", nav: "t2", k: 0.96, fg: "cushionConor" },   // 🎬 코너 해리스 긴 바닥 쿠션
       redpanda:{ x: 74.20, y: 79.30, face: 1, pose: "stool", view: "front", nav: "u3", k: 0.90, fg: "stoolMusic" },      // 🎧 음악 원형 나무 스툴
       owl:     { x: 80.70, y: 44.50, face: 1, pose: "chair", view: "front", nav: "m3", k: 0.92, fg: "armchair" },       // ✨ 뮤즈 가죽 안락의자
       booey:   { x: 81.10, y: 49.90, face: 1, pose: "stool", view: "front", nav: "m4", k: 0.95, fg: "poufMuse" }        // ✨ 부이 세이지 쿠션 스툴
@@ -3700,11 +3700,11 @@
     resting: {
       bear:    { x: 49.90, y: 24.35, face: 1, pose: "chair", view: "front", nav: "j2", k: 1.00, fg: "jiphwiDesk" },
       fox:     { x: 59.70, y: 57.60, face: 1, pose: "bag",   view: "front", nav: "l2", k: 1.00, fg: "poufR" },          // 라운지 오른쪽 쿠션
-      shiba:   { x: 26.20, y: 38.55, face: 1, pose: "mat",   view: "front", nav: "f2", k: 1.00 },
+      shiba:   { x: 26.20, y: 39.30, face: 1, pose: "mat",   view: "front", nav: "f2", k: 1.00 },
       penguin: { x: 23.20, y: 78.00, face: 1, pose: "stool", view: "front", nav: "h2", k: 0.86, fg: "stoolShop" },
       rabbit:  { x: 49.00, y: 46.80, face: 1, pose: "sofa",  view: "front", nav: "l1", k: 1.00, fg: "sofa" },
       cat:     { x: 39.90, y: 57.90, face: 1, pose: "bag",   view: "front", nav: "l3", k: 1.00, fg: "poufL" },          // 라운지 왼쪽 쿠션
-      koala:   { x: 14.60, y: 63.00, face: 1, pose: "bag",   view: "front", nav: "t2", k: 0.96, fg: "cushionConor" },
+      koala:   { x: 15.40, y: 66.40, face: 1, pose: "bag",   view: "front", nav: "t2", k: 0.96, fg: "cushionConor" },
       redpanda:{ x: 74.20, y: 79.30, face: 1, pose: "stool", view: "front", nav: "u3", k: 0.90, fg: "stoolMusic" },
       owl:     { x: 80.70, y: 44.50, face: 1, pose: "chair", view: "front", nav: "m3", k: 0.92, fg: "armchair" },
       booey:   { x: 81.10, y: 49.90, face: 1, pose: "stool", view: "front", nav: "m4", k: 0.95, fg: "poufMuse" }
@@ -3766,7 +3766,7 @@
     /* 🛍️ 살림 나무 스툴 */
     stoolShop: { r: [20.6, 77.0, 26.0, 79.8], clips: [{ ell: [23.25, 77.9, 2.6, 1.2], band: [77.7, 79.8] }] },
     /* 🎬 코너 해리스 긴 바닥 쿠션 */
-    cushionConor: { r: [9.6, 61.6, 20.4, 66.4], clips: [{ ell: [15.0, 62.6, 5.6, 2.8], band: [62.6, 66.4] }] },
+    cushionConor: { r: [9.4, 62.0, 21.6, 68.8], clips: [{ ell: [16.0, 63.3, 6.0, 3.2], band: [63.3, 68.8] }] },
     /* ☕ 라운지 왼쪽 쿠션 (고양이가 쉴 때) */
     poufL: { r: [36.2, 56.6, 43.6, 60.4], clips: [{ ell: [39.9, 57.8, 3.2, 1.8], band: [57.7, 60.4] }] },
     /* ☕ 라운지 오른쪽 쿠션 (여우가 쉴 때) */
