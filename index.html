@@ -5286,7 +5286,7 @@
     var bh = lines.length * lh + pad * 1.5;
 
     // 옆으로 붙여서 방 배지와 겹치지 않게 해요
-    var ax = a.px, ay = a.py - 28 * a.ps + (a.bubble.yOff || 0);
+    var ax = a.px, ay = a.py - (a.hh || 34) * 0.76 + (a.bubble.yOff || 0);
     var gap = 13;
     var side = ax < VIEW.w * 0.5 ? 1 : -1;
     var bx = side > 0 ? ax + gap : ax - gap - bw;
