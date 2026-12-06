@@ -1,6 +1,6 @@
-/* 혜정의 비서실 본부 v5.4 — service worker
+/* 혜정의 비서실 본부 v5.6 — service worker
    network-first, cache fallback. offline에서도 마지막 화면이 열려요. */
-const CACHE = "hyejeong-hq-v5-5";
+const CACHE = "hyejeong-hq-v5-6";
 const CORE = [
   "./",
   "./index.html",
@@ -8,22 +8,22 @@ const CORE = [
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
-  "./sprites/bear.webp","./sprites/bear-back.webp","./sprites/bear-side.webp",
-  "./sprites/fox.webp","./sprites/fox-back.webp","./sprites/fox-side.webp",
-  "./sprites/shiba.webp","./sprites/shiba-back.webp","./sprites/shiba-side.webp",
-  "./sprites/penguin.webp","./sprites/penguin-back.webp","./sprites/penguin-side.webp",
-  "./sprites/rabbit.webp","./sprites/rabbit-back.webp","./sprites/rabbit-side.webp",
-  "./sprites/cat.webp","./sprites/cat-back.webp","./sprites/cat-side.webp",
-  "./sprites/koala.webp","./sprites/koala-back.webp","./sprites/koala-side.webp",
-  "./sprites/redpanda.webp","./sprites/redpanda-back.webp","./sprites/redpanda-side.webp",
-  "./sprites/owl.webp","./sprites/owl-back.webp","./sprites/owl-side.webp",
-  "./sprites/booey.webp","./sprites/booey-back.webp","./sprites/booey-side.webp",
+  "./sprites/bear.webp?v=5-6", "./sprites/bear-back.webp?v=5-6", "./sprites/bear-side.webp?v=5-6",
+  "./sprites/fox.webp?v=5-6", "./sprites/fox-back.webp?v=5-6", "./sprites/fox-side.webp?v=5-6",
+  "./sprites/shiba.webp?v=5-6", "./sprites/shiba-back.webp?v=5-6", "./sprites/shiba-side.webp?v=5-6",
+  "./sprites/penguin.webp?v=5-6", "./sprites/penguin-back.webp?v=5-6", "./sprites/penguin-side.webp?v=5-6",
+  "./sprites/rabbit.webp?v=5-6", "./sprites/rabbit-back.webp?v=5-6", "./sprites/rabbit-side.webp?v=5-6",
+  "./sprites/cat.webp?v=5-6", "./sprites/cat-back.webp?v=5-6", "./sprites/cat-side.webp?v=5-6",
+  "./sprites/koala.webp?v=5-6", "./sprites/koala-back.webp?v=5-6", "./sprites/koala-side.webp?v=5-6",
+  "./sprites/redpanda.webp?v=5-6", "./sprites/redpanda-back.webp?v=5-6", "./sprites/redpanda-side.webp?v=5-6",
+  "./sprites/owl.webp?v=5-6", "./sprites/owl-back.webp?v=5-6", "./sprites/owl-side.webp?v=5-6",
+  "./sprites/booey.webp?v=5-6", "./sprites/booey-back.webp?v=5-6", "./sprites/booey-side.webp?v=5-6",
   "./sprites/desk-pc.webp?v=5-3",
-  "./sprites/bear-sit-front.webp?v=5-4","./sprites/fox-sit-back.webp?v=5-4","./sprites/fox-sit-front.webp?v=5-4",
-  "./sprites/cat-sit-back.webp?v=5-4","./sprites/cat-sit-front.webp?v=5-4","./sprites/koala-sit-side.webp?v=5-4",
-  "./sprites/owl-sit-front.webp?v=5-4","./sprites/booey-sit-side.webp?v=5-4","./sprites/rabbit-sit-front.webp?v=5-4",
-  "./sprites/penguin-sit-back.webp?v=5-4","./sprites/redpanda-sit-back.webp?v=5-4",
-  "./sprites/shiba-squat.webp?v=5-4","./sprites/shiba-stretch.webp?v=5-4"
+  "./sprites/bear-sit-front.webp?v=5-6", "./sprites/fox-sit-back.webp?v=5-6", "./sprites/fox-sit-front.webp?v=5-6",
+  "./sprites/cat-sit-back.webp?v=5-6", "./sprites/cat-sit-front.webp?v=5-6", "./sprites/koala-sit-side.webp?v=5-6",
+  "./sprites/owl-sit-front.webp?v=5-6", "./sprites/booey-sit-side.webp?v=5-6", "./sprites/rabbit-sit-front.webp?v=5-6",
+  "./sprites/penguin-sit-back.webp?v=5-6", "./sprites/redpanda-sit-back.webp?v=5-6",
+  "./sprites/shiba-squat.webp?v=5-6", "./sprites/shiba-stretch.webp?v=5-6"
 ];
 
 self.addEventListener("install", (e) => {
