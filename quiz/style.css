@@ -294,7 +294,7 @@ body.with-sticky .foot{padding-bottom:calc(104px + var(--safe))}
 .sheet .tabs button{flex:1; font-size:12px; font-weight:600; color:var(--sub); padding:8px; border-radius:8px}
 .sheet .tabs button.on{background:#FFFDFA; color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .sheet .acts{display:flex; gap:8px}
-.sheet .acts .btn{min-height:50px; font-size:13.5px}
+.sheet .acts .btn{min-height:50px; font-size:13.5px; width:auto; flex:1}
 .sheet .fine{font-size:10.5px; color:#94897F; margin-top:12px; text-align:center; line-height:1.6}
 
 /* ---------- footer ---------- */
