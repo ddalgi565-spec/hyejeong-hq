@@ -49,6 +49,7 @@
     v.classList.remove("fadein");
     void v.offsetWidth;
     v.classList.add("fadein");
+    document.body.classList.toggle("flow", id === "v-quiz" || id === "v-loading");
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   }
   function hideSticky() { $("#sticky").classList.remove("show"); document.body.classList.remove("with-sticky"); }
