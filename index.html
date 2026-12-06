@@ -240,32 +240,28 @@
     position:absolute;left:var(--l);top:var(--t);z-index:3;
     transform:translate(-50%,-50%);
     appearance:none;-webkit-appearance:none;
-    display:inline-flex;align-items:center;gap:4px;
-    padding:2.8px 6px 2.8px 5px;border-radius:999px;
-    border:1px solid rgba(255,240,214,.20);
-    background:rgba(34,28,22,.68);
-    -webkit-backdrop-filter:blur(7px) saturate(1.1);backdrop-filter:blur(7px) saturate(1.1);
-    color:#F7EEDF;font-size:8.6px;font-weight:800;letter-spacing:-.4px;line-height:1;
+    display:inline-flex;align-items:center;gap:3px;
+    padding:3.2px 7px 3.2px 6px;border-radius:999px;
+    border:1px solid rgba(122,92,62,.16);
+    background:rgba(255,253,247,.95);
+    -webkit-backdrop-filter:blur(7px) saturate(1.05);backdrop-filter:blur(7px) saturate(1.05);
+    color:#4B3826;font-size:8.6px;font-weight:800;letter-spacing:-.35px;line-height:1;
     white-space:nowrap;cursor:pointer;
-    text-shadow:0 1px 2px rgba(0,0,0,.45);
-    box-shadow:0 8px 18px -8px rgba(24,14,6,.85), inset 0 1px 0 rgba(255,255,255,.16);
+    text-shadow:0 1px 0 rgba(255,255,255,.85);
+    box-shadow:0 4px 10px -5px rgba(76,50,26,.55), 0 0 0 .5px rgba(255,255,255,.7) inset;
     transition:box-shadow .18s ease,background .18s ease,transform .18s ease;
   }
-  .pin::before{
-    content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;
-    background:#7FD08A;box-shadow:0 0 6px rgba(127,208,138,.9);
-  }
   .pin::after{content:"";position:absolute;inset:-8px -4px;border-radius:999px}
-  .pin:active{background:rgba(26,20,15,.85);transform:translate(-50%,-50%) scale(.97)}
+  .pin:active{background:rgba(255,247,233,.99);transform:translate(-50%,-50%) scale(.97)}
   .pin:focus-visible{outline:2px solid rgba(255,226,170,.9);outline-offset:2px}
   @media (max-width:380px){.pin{font-size:8.1px;padding:2.6px 5.4px;gap:2.4px;letter-spacing:-.5px}}
   .pin.muse{
-    background:rgba(46,34,26,.72);
-    border-color:rgba(255,210,140,.30);color:#FFEBC8;
+    background:rgba(255,252,246,.97);
+    border-color:rgba(150,116,70,.20);color:#4B3826;
   }
   .pin.music{
-    background:rgba(28,34,26,.72);
-    border-color:rgba(190,225,170,.28);color:#EAF5DC;
+    background:rgba(255,252,246,.97);
+    border-color:rgba(150,116,70,.20);color:#4B3826;
   }
   .pin.moodbtn::before{display:none}
   .floortag{
@@ -1032,19 +1028,19 @@
       </div>
 
       <div class="map" id="map">
-        <img class="scene" id="scene" src="./house-bg.webp?v=5-0" width="1240" height="1240" alt="따뜻한 월넛 마루와 크림색 반벽으로 된 단층 팔각 오픈형 아이소메트릭 비서실 사옥 — 가운데 원형 라운지 소파를 둘레로 지휘실·클로드·뮤즈·부이 서재·영상방·운동방·회원관리·쇼핑·살림·음악 스튜디오가 한 바닥에 이어져 있어요">
+        <img class="scene" id="scene" src="./house-bg.webp?v=6-0" width="1240" height="1240" alt="크림색 벽과 밝은 오크 마루로 된 오픈형 아이소메트릭 비서실 — 가운데 라운지 러그를 둘레로 지휘실·클로드·뮤즈·부이·음악·회원관리·쇼핑·살림·코너 해리스·건강·운동 아홉 구역이 한 바닥에 펼쳐져 있어요">
         <div class="shine" aria-hidden="true"></div>
         <canvas class="actors" id="actors" aria-hidden="true"></canvas>
         <div class="mood" id="moodPill" aria-hidden="true">❄️ 겨울 시즌 · 🌙 밤 조명</div>
-        <button class="pin" type="button" data-target="jiphwi" style="--l:47.0%;--t:8.6%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
-        <button class="pin" type="button" data-target="claude" style="--l:73.0%;--t:13.4%;--d:.6s" aria-label="클로드 방으로 들어가기">🤖 클로드</button>
-        <button class="pin muse" type="button" data-target="muse" style="--l:86.0%;--t:32.4%;--d:1.5s" aria-label="뮤즈·부이 방으로 들어가기">✨ 뮤즈·부이</button>
-        <button class="pin" type="button" data-target="conor" style="--l:21.5%;--t:36.4%;--d:3.6s" aria-label="코너 해리스 방으로 들어가기">🎬 코너 해리스</button>
-        <button class="pin" type="button" data-target="health" style="--l:25.0%;--t:17.0%;--d:1.2s" aria-label="건강·운동 방으로 들어가기">💪 건강·운동</button>
-        <button class="pin" type="button" data-target="lounge" style="--l:48.0%;--t:34.6%;--d:2.4s" aria-label="라운지로 들어가기">☕ 라운지</button>
-        <button class="pin" type="button" data-target="members" style="--l:62.5%;--t:82.6%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
-        <button class="pin" type="button" data-target="shopping" style="--l:25.0%;--t:57.6%;--d:1.8s" aria-label="쇼핑·살림 방으로 들어가기">🛍️ 쇼핑·살림</button>
-        <button class="pin music" type="button" data-target="music" style="--l:88.0%;--t:55.6%;--d:4.2s" aria-label="음악·유튜브 방으로 들어가기">🎧 음악</button>
+        <button class="pin" type="button" data-target="jiphwi" style="--l:49.5%;--t:10.6%;--d:0s" aria-label="지휘실로 들어가기">🎯 지휘실</button>
+        <button class="pin" type="button" data-target="claude" style="--l:77.2%;--t:13.6%;--d:.6s" aria-label="클로드 방으로 들어가기">🤖 클로드</button>
+        <button class="pin muse" type="button" data-target="muse" style="--l:89.4%;--t:31.0%;--d:1.5s" aria-label="뮤즈·부이 방으로 들어가기">✨ 뮤즈·부이</button>
+        <button class="pin" type="button" data-target="conor" style="--l:14.6%;--t:44.2%;--d:3.6s" aria-label="코너 해리스 방으로 들어가기">🎬 코너 해리스</button>
+        <button class="pin" type="button" data-target="health" style="--l:25.0%;--t:26.2%;--d:1.2s" aria-label="건강·운동 방으로 들어가기">💪 건강·운동</button>
+        <button class="pin" type="button" data-target="lounge" style="--l:49.4%;--t:34.6%;--d:2.4s" aria-label="라운지로 들어가기">☕ 라운지</button>
+        <button class="pin" type="button" data-target="members" style="--l:35.8%;--t:84.2%;--d:3s" aria-label="회원관리 방으로 들어가기">🏋️ 회원관리</button>
+        <button class="pin" type="button" data-target="shopping" style="--l:15.8%;--t:68.6%;--d:1.8s" aria-label="쇼핑·살림 방으로 들어가기">🛍️ 쇼핑·살림</button>
+        <button class="pin music" type="button" data-target="music" style="--l:90.2%;--t:76.0%;--d:4.2s" aria-label="음악·유튜브 방으로 들어가기">🎧 음악</button>
       </div>
       <p class="maphint">🖐️ 방 배지를 누르면 그 방으로 · 캐릭터를 누르면 근황을 알려줘요</p>
 
@@ -3210,7 +3206,7 @@
   var particles = [];
 
   /* ============ 3D 아이소메트릭 깊이 ============ */
-  var DEPTH_TOP = 0.16, DEPTH_BOTTOM = 0.90;   // 화면 맨 뒤(팔각 뒤 창가) ~ 맨 앞(회원관리 책상)
+  var DEPTH_TOP = 0.13, DEPTH_BOTTOM = 0.86;   // 화면 맨 뒤(창가 벽) ~ 맨 앞(회원관리·음악 의자)
   var Y_METRIC = 1.47;                          // 세로 이동은 가로의 0.68배 — 아이소메트릭 바닥
   var MIN_SEP = 11.6;                            // 캐릭터끼리 지키는 최소 간격
 
@@ -3225,110 +3221,93 @@
   /* ---- 바닥 복도 그래프 (v5.0 단층 팔각 오픈형) ---- */
   /* x, y = 발끝 기준 %, zone = 1f. 가운데 라운지 원형 러그를 빙 도는 링 복도 + 방마다 들어가는 곁길 */
   var NAV = {
-    /* --- 링 복도: 북 --- */
-    "n1": { x: 30.5, y: 34.0, zone: "1f", room: "health" },
-    "n2": { x: 36.5, y: 32.8, zone: "1f", room: "jiphwi" },
-    "n3": { x: 43.0, y: 32.0, zone: "1f", room: "jiphwi" },
-    "n4": { x: 50.0, y: 31.6, zone: "1f", room: "jiphwi" },
-    "n5": { x: 57.0, y: 31.8, zone: "1f", room: "claude" },
-    "n6": { x: 64.0, y: 32.8, zone: "1f", room: "claude" },
-    "n7": { x: 69.5, y: 35.5, zone: "1f", room: "muse" },
-    /* --- 링 복도: 동 --- */
-    "e1": { x: 70.0, y: 40.5, zone: "1f", room: "muse" },
-    "e2": { x: 69.5, y: 45.5, zone: "1f", room: "muse" },
-    "e3": { x: 68.5, y: 50.5, zone: "1f", room: "lounge" },
-    "e4": { x: 67.0, y: 55.0, zone: "1f", room: "music" },
-    /* --- 링 복도: 남 --- */
-    "s1": { x: 62.5, y: 59.5, zone: "1f", room: "music" },
-    "s2": { x: 56.5, y: 60.5, zone: "1f", room: "members" },
-    "s3": { x: 49.5, y: 61.0, zone: "1f", room: "members" },
-    "s4": { x: 42.5, y: 61.5, zone: "1f", room: "members" },
-    "s5": { x: 35.5, y: 62.0, zone: "1f", room: "shopping" },
-    "s6": { x: 29.5, y: 60.5, zone: "1f", room: "shopping" },
-    /* --- 링 복도: 서 --- */
-    "w1": { x: 30.0, y: 55.0, zone: "1f", room: "lounge" },
-    "w2": { x: 30.8, y: 49.0, zone: "1f", room: "lounge" },
-    "w3": { x: 31.5, y: 43.0, zone: "1f", room: "conor" },
-    "w4": { x: 31.5, y: 37.0, zone: "1f", room: "health" },
-    /* --- 🎯 지휘실 (12시) --- */
-    "j1": { x: 40.0, y: 29.0, zone: "1f", room: "jiphwi" },
-    "j2": { x: 47.5, y: 28.4, zone: "1f", room: "jiphwi" },
-    "j3": { x: 56.5, y: 27.6, zone: "1f", room: "jiphwi" },
-    "j4": { x: 58.0, y: 21.5, zone: "1f", room: "jiphwi" },
-    "jL": { x: 35.0, y: 22.4, zone: "1f", room: "jiphwi" },
-    "j6": { x: 38.2, y: 17.8, zone: "1f", room: "jiphwi" },
-    "j0": { x: 43.8, y: 17.0, zone: "1f", room: "jiphwi" },
-    /* --- 🤖 클로드 (1~2시) --- */
-    "c2": { x: 66.8, y: 32.2, zone: "1f", room: "claude" },
-    "c3": { x: 75.0, y: 29.8, zone: "1f", room: "claude" },
-    "c4": { x: 81.0, y: 27.6, zone: "1f", room: "claude" },
-    /* --- ✨ 뮤즈·부이 (3시) --- */
-    "m1": { x: 73.0, y: 35.5, zone: "1f", room: "muse" },
-    "m2": { x: 72.5, y: 41.0, zone: "1f", room: "muse" },
-    "m3": { x: 73.8, y: 47.6, zone: "1f", room: "muse" },
-    "m4": { x: 77.5, y: 51.0, zone: "1f", room: "muse" },
-    "m5": { x: 84.5, y: 55.8, zone: "1f", room: "muse" },
-    /* --- 🎧 음악 (4~5시) --- */
-    "u0": { x: 64.6, y: 68.4, zone: "1f", room: "music" },
-    "u1": { x: 70.0, y: 55.4, zone: "1f", room: "music" },
-    "u2": { x: 79.0, y: 53.5, zone: "1f", room: "music" },
-    "u3": { x: 69.5, y: 72.5, zone: "1f", room: "music" },
-    "u4": { x: 76.0, y: 76.5, zone: "1f", room: "music" },
-    /* --- 🏋️ 회원관리 (6시) --- */
-    "b1": { x: 42.5, y: 67.0, zone: "1f", room: "members" },
-    "b2": { x: 51.0, y: 67.0, zone: "1f", room: "members" },
-    "b3": { x: 59.0, y: 67.4, zone: "1f", room: "members" },
-    "b4": { x: 62.6, y: 72.0, zone: "1f", room: "members" },
-    "b7": { x: 38.0, y: 86.0, zone: "1f", room: "members" },
-    "b8": { x: 62.4, y: 86.4, zone: "1f", room: "members" },
-    "b5": { x: 51.0, y: 86.6, zone: "1f", room: "members" },
-    /* --- 🛍️ 쇼핑·살림 (7~8시) --- */
-    "h1": { x: 28.0, y: 63.5, zone: "1f", room: "shopping" },
-    "h2": { x: 29.0, y: 69.5, zone: "1f", room: "shopping" },
-    "h3": { x: 26.5, y: 75.5, zone: "1f", room: "shopping" },
-    "h4": { x: 21.0, y: 76.5, zone: "1f", room: "shopping" },
-    /* --- 🎬 코너 해리스 (9시) --- */
-    "t1": { x: 26.0, y: 41.5, zone: "1f", room: "conor" },
-    "t2": { x: 25.0, y: 47.0, zone: "1f", room: "conor" },
-    "t3": { x: 23.0, y: 51.5, zone: "1f", room: "conor" },
-    /* --- 💪 건강·운동 (10~11시) --- */
-    "f1": { x: 27.5, y: 36.0, zone: "1f", room: "health" },
-    "f2": { x: 29.0, y: 31.0, zone: "1f", room: "health" },
-    "f3": { x: 28.5, y: 25.5, zone: "1f", room: "health" },
-    "f4": { x: 21.0, y: 37.0, zone: "1f", room: "health" },
-    /* --- ☕ 라운지 (가운데) --- */
-    "l1": { x: 37.5, y: 49.5, zone: "1f", room: "lounge" },
-    "l2": { x: 57.5, y: 49.5, zone: "1f", room: "lounge" },
-    "l3": { x: 46.5, y: 56.5, zone: "1f", room: "lounge" },
-    "l4": { x: 57.2, y: 55.5, zone: "1f", room: "lounge" }
+    /* --- 가운데 러그를 빙 도는 링 복도 (v6.0) --- */
+    "r1":  { x: 35.5, y: 32.4, zone: "1f", room: "jiphwi" },
+    "r2":  { x: 41.5, y: 31.9, zone: "1f", room: "jiphwi" },
+    "r3":  { x: 48.5, y: 31.5, zone: "1f", room: "jiphwi" },
+    "r4":  { x: 55.5, y: 31.9, zone: "1f", room: "claude" },
+    "r5":  { x: 61.5, y: 33.2, zone: "1f", room: "claude" },
+    "r6":  { x: 64.6, y: 37.4, zone: "1f", room: "muse" },
+    "r7":  { x: 65.6, y: 42.4, zone: "1f", room: "muse" },
+    "r8":  { x: 65.6, y: 47.4, zone: "1f", room: "muse" },
+    "r9":  { x: 64.0, y: 52.6, zone: "1f", room: "music" },
+    "r10": { x: 61.4, y: 57.6, zone: "1f", room: "music" },
+    "r11": { x: 58.0, y: 62.6, zone: "1f", room: "members" },
+    "r12": { x: 52.0, y: 66.2, zone: "1f", room: "members" },
+    "r13": { x: 46.0, y: 67.2, zone: "1f", room: "members" },
+    "r14": { x: 40.0, y: 66.6, zone: "1f", room: "members" },
+    "r15": { x: 34.6, y: 65.2, zone: "1f", room: "shopping" },
+    "r16": { x: 31.6, y: 59.8, zone: "1f", room: "shopping" },
+    "r17": { x: 31.0, y: 53.8, zone: "1f", room: "conor" },
+    "r18": { x: 32.0, y: 47.8, zone: "1f", room: "conor" },
+    "r19": { x: 34.6, y: 42.2, zone: "1f", room: "health" },
+    "r20": { x: 35.0, y: 36.8, zone: "1f", room: "health" },
+    /* --- 🎯 지휘실 --- */
+    "j1": { x: 43.5, y: 31.4, zone: "1f", room: "jiphwi" },
+    "j2": { x: 49.9, y: 31.4, zone: "1f", room: "jiphwi" },
+    "j3": { x: 56.0, y: 31.4, zone: "1f", room: "jiphwi" },
+    /* --- 🤖 클로드 --- */
+    "c1": { x: 66.2, y: 31.6, zone: "1f", room: "claude" },
+    "c2": { x: 71.5, y: 31.2, zone: "1f", room: "claude" },
+    "c3": { x: 78.0, y: 31.2, zone: "1f", room: "claude" },
+    /* --- ✨ 뮤즈·부이 --- */
+    "m1": { x: 73.0, y: 40.6, zone: "1f", room: "muse" },
+    "m2": { x: 72.8, y: 47.4, zone: "1f", room: "muse" },
+    "m3": { x: 75.0, y: 54.4, zone: "1f", room: "muse" },
+    "m4": { x: 81.0, y: 56.4, zone: "1f", room: "muse" },
+    /* --- 🎧 음악 --- */
+    "u1": { x: 65.0, y: 73.0, zone: "1f", room: "music" },
+    "u2": { x: 69.0, y: 82.2, zone: "1f", room: "music" },
+    "u3": { x: 76.2, y: 83.0, zone: "1f", room: "music" },
+    /* --- 🏋️ 회원관리 --- */
+    "b1": { x: 42.6, y: 69.4, zone: "1f", room: "members" },
+    "b2": { x: 47.0, y: 69.0, zone: "1f", room: "members" },
+    "b3": { x: 52.2, y: 69.4, zone: "1f", room: "members" },
+    /* --- 🛍️ 쇼핑·살림 --- */
+    "h1": { x: 25.0, y: 70.2, zone: "1f", room: "shopping" },
+    "h2": { x: 20.2, y: 70.4, zone: "1f", room: "shopping" },
+    "h3": { x: 28.8, y: 74.4, zone: "1f", room: "shopping" },
+    /* --- 🎬 코너 해리스 --- */
+    "t1": { x: 23.0, y: 49.0, zone: "1f", room: "conor" },
+    "t2": { x: 16.0, y: 53.0, zone: "1f", room: "conor" },
+    "t3": { x: 20.6, y: 57.4, zone: "1f", room: "conor" },
+    /* --- 💪 건강·운동 --- */
+    "f1": { x: 15.4, y: 36.0, zone: "1f", room: "health" },
+    "f2": { x: 26.0, y: 44.2, zone: "1f", room: "health" },
+    "f3": { x: 31.8, y: 30.2, zone: "1f", room: "health" },
+    /* --- ☕ 라운지 --- */
+    "l1": { x: 40.6, y: 48.6, zone: "1f", room: "lounge" },
+    "l2": { x: 57.6, y: 48.6, zone: "1f", room: "lounge" },
+    "l3": { x: 42.0, y: 62.6, zone: "1f", room: "lounge" },
+    "l4": { x: 57.4, y: 62.6, zone: "1f", room: "lounge" }
   };
   var NAV_IDS = Object.keys(NAV);
   NAV_IDS.forEach(function(k){ NAV[k].nb = []; });
 
   var NAV_LINK = [
-    /* 가운데 라운지를 빙 도는 링 복도 */
-    ["n1","n2"],["n2","n3"],["n3","n4"],["n4","n5"],["n5","n6"],["n6","n7"],
-    ["n7","e1"],["e1","e2"],["e2","e3"],["e3","e4"],
-    ["e4","s1"],["s1","s2"],["s2","s3"],["s3","s4"],["s4","s5"],["s5","s6"],
-    ["s6","w1"],["w1","w2"],["w2","w3"],["w3","w4"],["w4","n1"],
+    /* 가운데 러그를 빙 도는 링 복도 */
+    ["r1","r2"],["r2","r3"],["r3","r4"],["r4","r5"],["r5","r6"],
+    ["r6","r7"],["r7","r8"],["r8","r9"],["r9","r10"],["r10","r11"],
+    ["r11","r12"],["r12","r13"],["r13","r14"],["r14","r15"],
+    ["r15","r16"],["r16","r17"],["r17","r18"],["r18","r19"],["r19","r20"],["r20","r1"],
     /* 🎯 지휘실 */
-    ["n3","j1"],["n4","j2"],["n5","j3"],["j1","j2"],["j2","j3"],["j3","j4"],["j1","jL"],["jL","j6"],["j6","j0"],
+    ["r2","j1"],["r3","j2"],["r4","j3"],["j1","j2"],["j2","j3"],
     /* 🤖 클로드 */
-    ["n6","c2"],["n7","c2"],["c2","c3"],["c3","c4"],
+    ["r5","c1"],["c1","c2"],["c2","c3"],["r4","c1"],
     /* ✨ 뮤즈·부이 */
-    ["n7","m1"],["m1","m2"],["m2","m3"],["m3","m4"],["m4","m5"],["e1","m2"],
+    ["r6","m1"],["r7","m2"],["r8","m2"],["m1","m2"],["r8","m3"],["r9","m3"],["m2","m3"],["m3","m4"],
     /* 🎧 음악 */
-    ["e4","u1"],["u1","u2"],["u3","u4"],["s1","u0"],["u0","u3"],
+    ["r11","u1"],["u1","u2"],["u2","u3"],["r12","u1"],
     /* 🏋️ 회원관리 */
-    ["s2","b2"],["s3","b1"],["b1","b2"],["b2","b3"],["b3","b4"],["b7","b5"],["b5","b8"],["b8","b4"],
+    ["r13","b2"],["r14","b1"],["r12","b3"],["b1","b2"],["b2","b3"],
     /* 🛍️ 쇼핑·살림 */
-    ["s6","h1"],["s5","h1"],["h1","h2"],["h2","h3"],["h3","h4"],
+    ["r15","h1"],["r16","h1"],["h1","h2"],["h1","h3"],
     /* 🎬 코너 해리스 */
-    ["w3","t1"],["w2","t2"],["t1","t2"],["t2","t3"],
+    ["r18","t1"],["t1","t2"],["t2","t3"],["r17","t3"],
     /* 💪 건강·운동 */
-    ["w4","f1"],["n1","f2"],["f1","f2"],["f2","f3"],["f1","f4"],["n2","f1"],
+    ["f1","f2"],["f2","f3"],["r19","f1"],["r20","f3"],["r1","f3"],
     /* ☕ 라운지 */
-    ["w2","l1"],["e3","l2"],["s2","l3"],["l1","l3"],["l3","l4"],["l4","l2"]
+    ["r18","l1"],["r9","l2"],["l1","l2"],["l1","l3"],["r16","l3"],["r11","l4"],["l3","l4"]
   ];
   NAV_LINK.forEach(function(e){
     NAV[e[0]].nb.push(e[1]);
@@ -3373,7 +3352,7 @@
   }
 
   /* 걷기 범위 — 단층 팔각 바닥 안으로만 (벽 밖으로는 나가지 않아요) */
-  var FLOOR_BOX = { x0: 13.0, y0: 18.0, x1: 86.0, y1: 83.0 };
+  var FLOOR_BOX = { x0: 9.0, y0: 20.0, x1: 91.0, y1: 86.0 };
   var VOID = [];
   function zoneOf(x, y){ return "1f"; }
   function keepInHouse(p){
@@ -3390,9 +3369,45 @@
     }
     return p;
   }
+  /* v6.0 — 걸어다닐 때 가구 위로 올라가지 않게 (배경 그림에서 잰 가구 영역) */
+  var NO_WALK = [
+    [37.0, 20.3, 58.2, 29.4],   // 🎯 지휘실 책상
+    [62.4, 19.6, 84.8, 28.2],   // 🤖 클로드 책상
+    [84.0, 19.0, 97.0, 42.0],   // ✨ 책장
+    [75.4, 34.8, 86.6, 46.6],   // ✨ 안락의자
+    [84.4, 42.0, 92.2, 50.2],   // ✨ 사이드 테이블
+    [76.4, 46.4, 86.2, 54.2],   // ✨ 부이 쿠션
+    [63.6, 54.6, 94.4, 72.6],   // 🎧 음악 콘솔
+    [68.6, 71.8, 86.4, 81.4],   // 🎧 피아노
+    [70.8, 76.4, 77.6, 81.2],   // 🎧 나무 스툴
+    [34.2, 69.8, 58.4, 80.2],   // 🏋️ 회원관리 책상
+    [52.4, 73.6, 61.2, 84.4],   // 🏋️ 서랍장
+    [12.6, 70.2, 27.8, 83.2],   // 🛍️ 작업대
+    [17.8, 75.2, 24.2, 80.2],   // 🛍️ 나무 스툴
+    [6.6, 59.6, 15.2, 72.2],    // 🛍️ 택배 상자
+    [11.6, 81.6, 22.4, 90.0],   // 🛍️ 택배 상자 아래
+    [1.8, 31.6, 15.8, 41.2],    // 🎬 TV 수납장
+    [8.6, 55.6, 20.2, 67.2],    // 🎬 긴 바닥 쿠션
+    [16.6, 24.6, 30.6, 37.2],   // 💪 덤벨 랙
+    [37.6, 35.8, 62.4, 47.6],   // ☕ 소파
+    [41.2, 48.2, 56.4, 59.6],   // ☕ 커피 테이블
+    [32.6, 55.2, 40.8, 60.8],   // ☕ 왼쪽 쿠션
+    [54.8, 55.2, 63.2, 60.8]    // ☕ 오른쪽 쿠션
+  ];
+  function inNoWalk(x, y){
+    for (var i = 0; i < NO_WALK.length; i++){
+      var r = NO_WALK[i];
+      if (x > r[0] && x < r[2] && y > r[1] && y < r[3]) return true;
+    }
+    return false;
+  }
+
   function fitWalk(x, y, who){
     var b2 = FLOOR_BOX;
-    return keepInHouse({ x: clampNum(x, b2.x0, b2.x1), y: clampNum(y, b2.y0, b2.y1) });
+    var p = keepInHouse({ x: clampNum(x, b2.x0, b2.x1), y: clampNum(y, b2.y0, b2.y1) });
+    /* 놀이 모드에서만 가구를 피해요 — 일하거나 쉴 때는 자기 자리로 들어가야 하니까 */
+    if (who && activeMode() === "playing" && inNoWalk(p.x, p.y) && !inNoWalk(who.x, who.y)) return { x: who.x, y: who.y };
+    return p;
   }
   function floorOfPos(x, y){ return "1f"; }
 
@@ -3544,70 +3559,69 @@
 
   /* 조명이 켜지는 자리 (월넛 책상 스탠드·그린 뱅커스 램프·벽 램프) */
   var LAMPS = [
-    { x: 44.0, y: 20.0, r: 24 },   // 🎯 지휘실 그린 뱅커스 램프
-    { x: 57.6, y: 13.4, r: 22 },   // 🎯 지휘실 창가 플로어 램프
-    { x: 63.2, y: 19.4, r: 20 },   // 🤖 클로드 왼쪽 책상 스탠드
-    { x: 78.4, y: 22.0, r: 18 },   // 🤖 클로드 오른쪽 책상 스탠드
-    { x: 82.6, y: 44.8, r: 20 },   // ✨ 뮤즈 서재 테이블 램프
-    { x: 10.2, y: 38.6, r: 18 },   // 🎬 코너 해리스 수납장 촛불
-    { x: 19.2, y: 60.6, r: 20 },   // 🛍️ 살림 작업대 램프
-    { x: 41.6, y: 70.4, r: 24 },   // 🏋️ 회원관리 책상 뱅커스 램프
-    { x: 88.6, y: 62.8, r: 18 }    // 🎧 음악 스튜디오 모니터 스피커 불빛
+    { x: 12.6, y: 24.0, r: 20 },   // 왼쪽 아치 창가 햇살
+    { x: 30.6, y: 19.0, r: 20 },   // 오른쪽 아치 창가 햇살
+    { x: 49.9, y: 22.0, r: 15 },   // 🎯 지휘실 책상 위
+    { x: 80.0, y: 63.0, r: 16 },   // 🎧 음악 콘솔
+    { x: 14.3, y: 59.0, r: 14 }    // 🎬 코너 해리스 TV 앞
   ];
 
   /* 지휘실 뒤 큰 아치 창문 (house-bg.webp 안에서 직접 잰 좌표) */
-  var WINDOW_QUAD = [[44.9, 15.0], [44.9, 11.4], [45.7, 9.9], [47.2, 8.9],
-                     [49.4, 8.5], [51.6, 8.9], [53.1, 9.9], [53.7, 11.4], [53.7, 15.0]];
+  /* v6.0 — 왼쪽 벽 아치 창 두 개 (배경에서 잰 좌표) */
+  var WINDOW_QUAD = [[12.5, 31.3], [12.5, 20.3], [12.9, 19.2], [13.6, 18.6],
+                     [14.6, 18.4], [15.5, 18.6], [16.3, 19.2], [16.7, 20.3], [16.7, 31.3]];
+  var WINDOW_QUAD2 = [[27.9, 27.6], [27.9, 14.2], [28.3, 13.1], [29.0, 12.7],
+                      [30.1, 12.5], [31.0, 12.7], [31.7, 13.1], [31.9, 14.2], [31.9, 27.6]];
   var STARS = [
-    [46.0, 10.6, 0.7], [47.4, 12.4, 0.6], [48.6, 10.0, 0.8], [50.2, 9.6, 0.6],
-    [51.4, 11.6, 0.7], [52.6, 13.0, 0.6], [45.8, 13.4, 0.6], [49.6, 13.8, 0.7],
-    [52.0, 14.6, 0.5], [47.0, 14.4, 0.5], [50.8, 12.6, 0.6], [46.6, 9.6, 0.5]
+    [13.2, 22.0, 0.7], [14.2, 24.6, 0.6], [15.4, 21.6, 0.8], [16.0, 25.4, 0.6],
+    [13.4, 27.6, 0.7], [15.0, 29.8, 0.6], [16.1, 28.6, 0.5], [14.6, 26.2, 0.5]
+  ];
+  var STARS2 = [
+    [28.6, 16.6, 0.7], [29.6, 18.6, 0.6], [31.2, 16.2, 0.8], [28.8, 21.0, 0.6],
+    [30.6, 23.0, 0.7], [29.4, 25.6, 0.6], [31.4, 20.4, 0.5], [28.9, 24.0, 0.5]
   ];
   var MOTES = [];
   for (var mi = 0; mi < 22; mi++){
     MOTES.push({ x: 8 + Math.random() * 86, y: Math.random() * 95, s: 0.6 + Math.random() * 0.8, ph: Math.random() * 6.28 });
   }
 
-  /* ---- 3D 클레이·펠트 피규어 스프라이트 (투명 WebP · 앞/뒤/옆 세 방향) ---- */
+  /* ---- v6.0 매트 3D 클레이 피규어 스프라이트 (투명 WebP · 앞/뒤/옆 × 걷기 2프레임) ---- */
   var SPRITE = {
-    bear:    { h: 46, sitH: 0.86, aspect: { front: 0.699, back: 0.681, side: 0.632 } },
-    fox:     { h: 46, sitH: 0.86, aspect: { front: 0.630, back: 0.522, side: 0.706 } },
-    shiba:   { h: 46, aspect: { front: 0.620, back: 0.556, side: 0.593 } },
-    penguin: { h: 46, sitH: 0.88, aspect: { front: 0.777, back: 0.691, side: 0.662 } },
-    rabbit:  { h: 50, sitH: 0.90, aspect: { front: 0.527, back: 0.547, side: 0.495 } },
-    cat:     { h: 46, sitH: 0.88, aspect: { front: 0.654, back: 0.576, side: 0.608 } },
-    koala:   { h: 44, sitH: 0.88, aspect: { front: 0.936, back: 0.887, side: 0.784 } },
-    redpanda:{ h: 46, sitH: 0.88, aspect: { front: 0.706, back: 0.581, side: 0.618 } },
-    owl:     { h: 46, sitH: 0.88, aspect: { front: 0.745, back: 0.755, side: 0.681 } },
-    booey:   { h: 45, sitH: 0.86, aspect: { front: 0.613, back: 0.620, side: 0.588 } }
+    bear:    { h: 60, sitH: 0.867, aspect: { front: 0.6765, back: 0.6486, side: 0.5287 } },
+    fox:     { h: 60, sitH: 0.965, aspect: { front: 0.7950, back: 0.7500, side: 0.6929 } },
+    shiba:   { h: 57, sitH: 0.876, aspect: { front: 0.6545, back: 0.6541, side: 0.6379 } },
+    penguin: { h: 60, sitH: 0.897, aspect: { front: 0.7160, back: 0.7419, side: 0.6228 } },
+    rabbit:  { h: 64, sitH: 0.913, aspect: { front: 0.5542, back: 0.5768, side: 0.4916 } },
+    cat:     { h: 60, sitH: 0.899, aspect: { front: 0.6627, back: 0.5721, side: 0.6181 } },
+    koala:   { h: 58, sitH: 0.893, aspect: { front: 0.8051, back: 0.8467, side: 0.5910 } },
+    redpanda:{ h: 60, sitH: 0.897, aspect: { front: 0.8850, back: 0.8358, side: 0.7550 } },
+    owl:     { h: 58, sitH: 0.918, aspect: { front: 0.7178, back: 0.7250, side: 0.6966 } },
+    booey:   { h: 52, sitH: 0.878, aspect: { front: 0.7592, back: 0.7945, side: 0.7210 } }
   };
   var SPRITE_VIEWS = ["front", "back", "side"];
   var SPRITE_IMG = {};
+  function loadSprite(key, url){
+    var im = new Image();
+    im.decoding = "async";
+    im.onload = function(){ if (!rafId) renderOnce(); };
+    im.onerror = function(){ /* 스프라이트가 없으면 그림자만 남아요 */ };
+    im.src = url;
+    SPRITE_IMG[key] = im;
+  }
   Object.keys(SPRITE).forEach(function(k){
     SPRITE_VIEWS.forEach(function(v){
-      var im = new Image();
-      im.decoding = "async";
-      im.onload = function(){ if (!rafId) renderOnce(); };
-      im.onerror = function(){ /* 스프라이트가 없으면 그림자만 남아요 */ };
-      im.src = (v === "front") ? ("./sprites/" + k + ".webp?v=5-7")
-                               : ("./sprites/" + k + "-" + v + ".webp?v=5-7");
-      SPRITE_IMG[k + ":" + v] = im;
+      var base = (v === "front") ? ("sprites/" + k) : ("sprites/" + k + "-" + v);
+      loadSprite(k + ":" + v, "./" + base + ".webp?v=6-0");
+      /* 걷기 2프레임 — 왼발 앞(a) / 오른발 앞(b) */
+      loadSprite(k + ":walk:" + v + ":0", "./" + base + "-a.webp?v=6-0");
+      loadSprite(k + ":walk:" + v + ":1", "./" + base + "-b.webp?v=6-0");
     });
   });
 
-  /* v5.4 — 진짜 앉은 자세 스프라이트 (직선 절단 없이 엉덩이·짧은 다리가 방석에 닿은 포즈) */
-  var SIT_VIEWS = {
-    bear: ["front"], fox: ["back", "front"], penguin: ["back"], rabbit: ["front"],
-    cat: ["back", "front"], koala: ["side"], redpanda: ["back"], owl: ["front"], booey: ["side"]
-  };
-  Object.keys(SIT_VIEWS).forEach(function(k){
-    SIT_VIEWS[k].forEach(function(v){
-      var im = new Image();
-      im.decoding = "async";
-      im.onload = function(){ if (!rafId) renderOnce(); };
-      im.onerror = function(){ /* 앉은 그림이 없으면 서 있는 그림으로 */ };
-      im.src = "./sprites/" + k + "-sit-" + v + ".webp?v=5-7";
-      SPRITE_IMG[k + ":sit:" + v] = im;
+  /* v6.0 — 앉은 자세 스프라이트 (바닥에 앉아 다리를 앞으로 모은 포즈) — 어느 방향에서나 같은 그림 */
+  Object.keys(SPRITE).forEach(function(k){
+    SPRITE_VIEWS.forEach(function(v){
+      loadSprite(k + ":sit:" + v, "./sprites/" + k + "-sit.webp?v=6-0");
     });
   });
   /* 💪 시바 코치 운동 포즈 */
@@ -3616,7 +3630,7 @@
     var im = new Image();
     im.decoding = "async";
     im.onload = function(){ if (!rafId) renderOnce(); };
-    im.src = "./sprites/shiba-" + p + ".webp?v=5-7";
+    im.src = "./sprites/shiba-" + p + ".webp?v=6-0";
     POSE_IMG["shiba:" + p] = im;
   });
 
@@ -3670,30 +3684,30 @@
      k = 좌석 크기에 맞춘 배율, fg = 앞면 가림막 (v5.4: 앉을 때는 전용 착석 스프라이트를 써서 자르지 않아요) */
   var SEAT = {
     working: {
-      /* v5.7 — 배경 원본(1240²)에서 좌판·스툴·쿠션 정중앙 픽셀을 실측해 다시 계산했어요.
-         y = 앉았을 때 엉덩이 바로 아래(다리 끝)가 방석 표면에 닿는 지점 */
-      bear:    { x: 49.85, y: 18.95, face: 1,  pose: "chair", view: "front", nav: "j0", k: 1.06, fg: "jiphwi" },  // 지휘실 책상 뒤 의자
-      fox:     { x: 68.70, y: 27.30, face: 1,  pose: "chair", view: "back",  nav: "c2", k: 1.15, fg: "claude" },  // 클로드 사무의자 — 등받이 뒤로 깊이
-      shiba:   { x: 26.20, y: 29.90, face: 1,  pose: "mat",   view: "front", nav: "f4", k: 1.00 },  // 운동 요가 매트 위
-      penguin: { x: 19.00, y: 69.42, face: 1,  pose: "stool", view: "back",  nav: "h2", k: 0.80, fg: "stoolShop" },  // 살림 작업대 나무 스툴
-      rabbit:  { x: 44.40, y: 43.30, face: 1,  pose: "sofa",  view: "front", nav: "l1", k: 1.02, fg: "sofa" },  // 라운지 곡선 소파
-      cat:     { x: 49.40, y: 81.40, face: 1,  pose: "chair", view: "back",  nav: "b5", k: 0.92, fg: "members" },  // 회원관리 가죽의자
-      koala:   { x: 15.90, y: 46.70, face: -1, pose: "bag",   view: "side",  nav: "t2", k: 0.90 },  // 코너 해리스 초록 쿠션
-      redpanda:{ x: 73.60, y: 71.15, face: 1,  pose: "stool", view: "back",  nav: "u3", k: 0.86, fg: "stoolMusic" },  // 음악 스튜디오 원형 스툴
-      owl:     { x: 79.55, y: 41.85, face: 1,  pose: "chair", view: "front", nav: "m3", k: 0.85, fg: null },  // 뮤즈 가죽 안락의자 — 팔걸이 사이
-      booey:   { x: 82.00, y: 51.90, face: -1, pose: "stool", view: "side",  nav: "m4", k: 0.98, fg: "stoolMuse" }   // 뮤즈 둥근 쿠션 스툴
+      /* v6.0 — 새 배경(1240²)에서 의자·스툴·쿠션 표면 중심을 1% 그리드로 실측했어요.
+         모든 좌석이 카메라 쪽을 바라보게 배치되어 있어요(y = 엉덩이 아래가 방석에 닿는 지점) */
+      bear:    { x: 49.90, y: 24.35, face: 1, pose: "chair", view: "front", nav: "j2", k: 1.00, fg: "jiphwiDesk" },        // 🎯 지휘실 책상 뒤 가죽의자
+      fox:     { x: 71.45, y: 23.55, face: 1, pose: "chair", view: "front", nav: "c2", k: 0.96, fg: "claude" },           // 🤖 클로드 모니터 책상 뒤 사무의자
+      shiba:   { x: 26.20, y: 38.55, face: 1, pose: "mat",   view: "front", nav: "f2", k: 1.00 },                        // 💪 요가 매트 위
+      penguin: { x: 23.20, y: 78.00, face: 1, pose: "stool", view: "front", nav: "h2", k: 0.86, fg: "stoolShop" },       // 🛍️ 살림 작업대 나무 스툴
+      rabbit:  { x: 49.00, y: 46.80, face: 1, pose: "sofa",  view: "front", nav: "l1", k: 1.00, fg: "sofa" },            // ☕ 라운지 곡선 소파
+      cat:     { x: 47.20, y: 75.30, face: 1, pose: "chair", view: "front", nav: "b2", k: 0.96, fg: "membersDesk" },            // 🏋️ 회원관리 책상 뒤 가죽의자
+      koala:   { x: 14.60, y: 63.00, face: 1, pose: "bag",   view: "front", nav: "t2", k: 0.96, fg: "cushionConor" },   // 🎬 코너 해리스 긴 바닥 쿠션
+      redpanda:{ x: 74.20, y: 79.30, face: 1, pose: "stool", view: "front", nav: "u3", k: 0.90, fg: "stoolMusic" },      // 🎧 음악 원형 나무 스툴
+      owl:     { x: 80.70, y: 44.50, face: 1, pose: "chair", view: "front", nav: "m3", k: 0.92, fg: "armchair" },       // ✨ 뮤즈 가죽 안락의자
+      booey:   { x: 81.10, y: 49.90, face: 1, pose: "stool", view: "front", nav: "m4", k: 0.95, fg: "poufMuse" }        // ✨ 부이 세이지 쿠션 스툴
     },
     resting: {
-      bear:    { x: 49.85, y: 18.95, face: 1,  pose: "chair", view: "front", nav: "j0", k: 1.06, fg: "jiphwi" },
-      fox:     { x: 54.40, y: 56.65, face: 1,  pose: "bag",   view: "front", nav: "l2", k: 0.92, fg: "poufBeige" },
-      shiba:   { x: 26.20, y: 29.90, face: 1,  pose: "mat",   view: "front", nav: "f4", k: 1.00 },
-      penguin: { x: 19.00, y: 69.42, face: 1,  pose: "stool", view: "back",  nav: "h2", k: 0.80, fg: "stoolShop" },
-      rabbit:  { x: 44.40, y: 43.30, face: 1,  pose: "sofa",  view: "front", nav: "l1", k: 1.02, fg: "sofa" },
-      cat:     { x: 41.10, y: 53.00, face: 1,  pose: "bag",   view: "front", nav: "l1", k: 0.92, fg: "poufGreen" },
-      koala:   { x: 15.90, y: 46.70, face: -1, pose: "bag",   view: "side",  nav: "t2", k: 0.90 },
-      redpanda:{ x: 73.60, y: 71.15, face: 1,  pose: "stool", view: "back",  nav: "u3", k: 0.86, fg: "stoolMusic" },
-      owl:     { x: 79.55, y: 41.85, face: 1,  pose: "chair", view: "front", nav: "m3", k: 0.85, fg: null },
-      booey:   { x: 82.00, y: 51.90, face: -1, pose: "stool", view: "side",  nav: "m4", k: 0.98, fg: "stoolMuse" }
+      bear:    { x: 49.90, y: 24.35, face: 1, pose: "chair", view: "front", nav: "j2", k: 1.00, fg: "jiphwiDesk" },
+      fox:     { x: 59.70, y: 57.60, face: 1, pose: "bag",   view: "front", nav: "l2", k: 1.00, fg: "poufR" },          // 라운지 오른쪽 쿠션
+      shiba:   { x: 26.20, y: 38.55, face: 1, pose: "mat",   view: "front", nav: "f2", k: 1.00 },
+      penguin: { x: 23.20, y: 78.00, face: 1, pose: "stool", view: "front", nav: "h2", k: 0.86, fg: "stoolShop" },
+      rabbit:  { x: 49.00, y: 46.80, face: 1, pose: "sofa",  view: "front", nav: "l1", k: 1.00, fg: "sofa" },
+      cat:     { x: 39.90, y: 57.90, face: 1, pose: "bag",   view: "front", nav: "l3", k: 1.00, fg: "poufL" },          // 라운지 왼쪽 쿠션
+      koala:   { x: 14.60, y: 63.00, face: 1, pose: "bag",   view: "front", nav: "t2", k: 0.96, fg: "cushionConor" },
+      redpanda:{ x: 74.20, y: 79.30, face: 1, pose: "stool", view: "front", nav: "u3", k: 0.90, fg: "stoolMusic" },
+      owl:     { x: 80.70, y: 44.50, face: 1, pose: "chair", view: "front", nav: "m3", k: 0.92, fg: "armchair" },
+      booey:   { x: 81.10, y: 49.90, face: 1, pose: "stool", view: "front", nav: "m4", k: 0.95, fg: "poufMuse" }
     }
   };
 
@@ -3731,39 +3745,32 @@
   /* v5.2 — 등받이가 카메라 쪽에 있는 의자·책상은 사진 앞면을 다시 얹어 캐릭터 하체를 가려요
      (집 안 그림 위에 그리는 구조라, 가구 앞면을 한 번 더 그려야 캐릭터가 좌석 "안"에 파묻힌 것처럼 보여요) */
   var FG = {
-    /* ===== v5.7 — 배경 원본 픽셀 실측으로 다시 딴 앞면 가림막 ===== */
-    /* 🏋️ 회원관리 가죽의자 등받이·팔걸이 (뒷모습 기준) — 등받이 테두리를 따라 */
-    members: { r: [45.4, 77.8, 53.3, 81.9], clips: [{ poly: [
-      [45.62, 78.02], [46.45, 78.34], [46.30, 79.06], [48.70, 79.36],
-      [51.04, 79.70], [52.52, 79.94], [52.70, 79.55], [53.00, 78.62],
-      [53.08, 78.00], [53.12, 81.32], [52.60, 81.48], [50.00, 81.72],
-      [47.40, 81.60], [46.40, 81.46], [45.62, 81.26], [45.54, 79.60] ] }] },
-    /* 🤖 클로드 사무의자 등받이·팔걸이 (살짝 돌아간 검은 의자) */
-    claude: { r: [65.9, 22.3, 72.5, 28.8], clips: [{ poly: [
-      [66.50, 22.62], [67.71, 23.02], [68.75, 23.42], [69.44, 23.66],
-      [70.45, 24.05], [70.95, 24.90], [71.02, 25.90], [71.39, 26.20],
-      [72.13, 26.86], [72.07, 27.50], [71.10, 28.20], [70.24, 28.37],
-      [69.44, 28.49], [68.52, 28.37], [67.71, 28.02], [67.20, 27.62],
-      [66.74, 27.15], [66.39, 26.28], [66.22, 25.29], [66.34, 24.24] ] }] },
-    /* 🎯 지휘실 큰 원목 책상 (상판 + 앞면) — 곰의 하체를 덮어요 */
-    jiphwi: { r: [40.6, 18.30, 57.6, 28.15], clips: [{ poly: [
-      [41.30, 18.42], [57.10, 18.42], [57.40, 28.05], [40.80, 28.05] ] }] },
-    /* ☕ 라운지 곡선 소파 — 앉은 쿠션 앞 테두리(앞으로 둥글게 말린 부분) */
-    sofa: { r: [36.6, 43.9, 55.0, 46.2], clips: [{ poly: [
-      [36.60, 45.10], [38.20, 44.55], [40.50, 44.25], [43.00, 44.12],
-      [45.50, 44.12], [48.00, 44.22], [50.50, 44.45], [53.00, 44.85],
-      [54.60, 45.35], [54.60, 46.15], [45.00, 45.70], [40.00, 45.60],
-      [36.60, 45.75] ] }] },
-    /* 🎧 음악 원형 스툴 — 가죽 방석 앞 테두리 */
-    stoolMusic: { r: [71.2, 71.40, 76.1, 72.90], clips: [{ ell: [73.62, 70.67, 2.30, 1.92], band: [71.55, 73.00] }] },
-    /* 🛍️ 살림 나무 스툴 — 방석 앞 테두리 */
-    stoolShop: { r: [16.6, 69.20, 21.4, 70.40], clips: [{ ell: [18.99, 69.00, 2.20, 1.08], band: [69.34, 70.40] }] },
-    /* ✨ 뮤즈 둥근 쿠션 스툴 (부이 자리) */
-    stoolMuse: { r: [78.7, 51.6, 85.4, 54.9], clips: [{ ell: [82.00, 51.20, 3.05, 2.55], band: [52.55, 54.95] }] },
-    /* ☕ 라운지 초록 쿠션 (고양이가 쉴 때) */
-    poufGreen: { r: [37.9, 52.0, 44.3, 54.4], clips: [{ ell: [41.10, 52.10, 3.00, 1.95], band: [53.05, 54.45] }] },
-    /* ☕ 라운지 베이지 쿠션 (여우가 쉴 때) */
-    poufBeige: { r: [51.2, 55.8, 57.6, 58.2], clips: [{ ell: [54.40, 55.90, 3.05, 1.95], band: [56.85, 58.25] }] },
+    /* ===== v6.0 — 새 배경에서 좌석 앞 테두리만 따라 딴 가림막 ===== */
+    /* 🎯 지휘실 큰 책상 — 앉은 곰의 하체를 책상 앞면으로 덮어요 */
+    jiphwiDesk: { r: [40.2, 22.6, 58.2, 29.8], clips: [{ poly: [
+      [40.6, 22.85], [57.4, 23.85], [57.6, 29.6], [40.4, 29.6] ] }] },
+    /* 🏋️ 회원관리 책상 — 앉은 고양이의 하체를 덮어요 */
+    membersDesk: { r: [37.6, 72.4, 54.4, 80.8], clips: [{ poly: [
+      [38.0, 73.05], [53.6, 74.15], [53.8, 80.6], [37.8, 80.6] ] }] },
+    /* 🤖 클로드 모니터·책상 — 의자에 앉은 여우의 하체를 모니터·책상으로 덮어요 */
+    claude: { r: [64.6, 19.5, 76.4, 25.2], clips: [{ poly: [
+      [64.9, 19.7], [76.1, 19.7], [76.1, 24.9], [64.9, 24.9] ] }] },
+    /* ☕ 라운지 곡선 소파 — 앉은 쿠션 앞 테두리 */
+    sofa: { r: [38.0, 45.4, 60.0, 48.9], clips: [{ ell: [49.0, 46.7, 10.8, 2.1], band: [46.3, 48.9] }] },
+    /* ✨ 뮤즈 가죽 안락의자 — 방석 앞 테두리 */
+    armchair: { r: [75.8, 43.6, 85.6, 46.8], clips: [{ ell: [80.8, 44.5, 4.7, 2.0], band: [44.4, 46.8] }] },
+    /* ✨ 부이 세이지 쿠션 스툴 */
+    poufMuse: { r: [77.0, 49.4, 85.8, 52.8], clips: [{ ell: [81.4, 50.0, 3.9, 2.5], band: [49.9, 52.8] }] },
+    /* 🎧 음악 원형 나무 스툴 */
+    stoolMusic: { r: [71.6, 78.4, 77.4, 81.2], clips: [{ ell: [74.25, 79.2, 2.9, 1.5], band: [79.0, 81.2] }] },
+    /* 🛍️ 살림 나무 스툴 */
+    stoolShop: { r: [20.6, 77.0, 26.0, 79.8], clips: [{ ell: [23.25, 77.9, 2.6, 1.2], band: [77.7, 79.8] }] },
+    /* 🎬 코너 해리스 긴 바닥 쿠션 */
+    cushionConor: { r: [9.6, 61.6, 20.4, 66.4], clips: [{ ell: [15.0, 62.6, 5.6, 2.8], band: [62.6, 66.4] }] },
+    /* ☕ 라운지 왼쪽 쿠션 (고양이가 쉴 때) */
+    poufL: { r: [36.2, 56.6, 43.6, 60.4], clips: [{ ell: [39.9, 57.8, 3.2, 1.8], band: [57.7, 60.4] }] },
+    /* ☕ 라운지 오른쪽 쿠션 (여우가 쉴 때) */
+    poufR: { r: [56.0, 56.4, 63.6, 60.2], clips: [{ ell: [59.8, 57.6, 3.3, 1.8], band: [57.5, 60.2] }] }
   };
 
   /* v5.6 — 배경을 캔버스에 같은 해상도로 한 번 구워 두고, 가림막(FG)도 그 사본에서 떠 와요
@@ -4181,7 +4188,8 @@
   var MUSE_DESK_IMG = new Image();
   MUSE_DESK_IMG.decoding = "async";
   MUSE_DESK_IMG.onload = function(){ if (!rafId) renderOnce(); };
-  MUSE_DESK_IMG.src = "./sprites/desk-muse.webp";
+  /* v6.0 — 뮤즈 작은 테이블은 새 배경에 그려져 있어요 (오려 붙이지 않음) */
+  MUSE_DESK_IMG.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
   /* 뮤즈 방은 본관 오른쪽 아래에 바로 붙어 있어요 — 계단 없이 같은 바닥선으로 이어집니다. */
 
@@ -4189,14 +4197,14 @@
   /* 방·장비·무드 스탠드 램프는 배경 그림에 직접 그려져 있어요.
      캔버스에서는 단독 무드 조명과 장비 발광(우퍼 링·LED·이퀄라이저·음표)만 얹어요. */
   var STUDIO = {
-    poly: [[65.0, 53.0], [89.2, 57.2], [88.6, 74.6], [74.2, 78.6], [65.2, 77.2], [63.6, 66.0]],
-    center: { x: 77.0, y: 66.0 },
-    arch:   { x: 67.0, y: 55.0 },   // 스튜디오 입구 (라운지 쪽)
-    lamp:   { x: 86.6, y: 60.0 },
-    speakers: [ { x: 74.3, y: 58.4, r: 1.15 }, { x: 88.9, y: 63.4, r: 1.15 } ],
-    iface:  { x: 77.2, y: 64.6 },
-    pad:    { x: 69.9, y: 63.4 },
-    eq:     { x0: 74.4, x1: 82.2, y: 71.2, h: 2.0 }
+    poly: [[63.0, 54.0], [93.0, 58.8], [92.0, 78.4], [70.6, 85.0], [61.6, 78.0], [61.8, 63.0]],
+    center: { x: 78.4, y: 68.6 },
+    arch:   { x: 66.6, y: 56.4 },   // 스튜디오 입구 (라운지 쪽)
+    lamp:   { x: 88.6, y: 58.6 },
+    speakers: [ { x: 70.1, y: 62.4, r: 1.05 }, { x: 86.8, y: 67.4, r: 1.05 } ],
+    iface:  { x: 78.4, y: 65.2 },
+    pad:    { x: 68.6, y: 69.6 },
+    eq:     { x0: 76.0, x1: 84.0, y: 73.2, h: 2.0 }
   };
   function studioMoodOn(){ return activeMode() === "working"; }
 
@@ -4390,17 +4398,14 @@
      이 방의 투시(위에서 40도)에 맞춰 만든 한 장을 책상 결에 맞춰 돌려 얹고,
      일할 때만 화면 빛이 뚜껑 뒤에서 새어 나와 깜박입니다. */
   var PC_IMG = new Image();
-  PC_IMG.src = "./sprites/desk-pc.webp?v=5-3";
+  PC_IMG.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
   var PC_RATIO = 1.012;      // 높이 / 너비
   var PC_DECK = 0.985;       // 스프라이트 위에서 본체 앞 모서리까지
   var PC_LID_TOP = 0.004;    // 뚜껑 윗변
   var PC_HINGE = 0.500;      // 힌지(뚜껑 아랫변)
 
   var DESK_PC = [
-    /* 🎯 지휘실 큰 원목 책상 — 곰 실장 바로 앞 (가죽 책받침 위) */
-    { cx: 49.9, cy: 22.6, w: 54, rot: 0.012, ph: 0.0 },
-    /* 🛍️ 쇼핑·살림 작업대 — 펭귄 오른쪽 빈 목재 상판 */
-    { cx: 21.9, cy: 66.3, w: 44, rot: -0.52, ph: 1.9 }
+    /* v6.0 — 새 배경에 노트북이 직접 그려져 있어서 따로 얹지 않아요 (화면 빛만 위에서 더해요) */
   ];
 
   function drawDeskPC(pc, mode, t){
@@ -4508,10 +4513,12 @@
   function drawScreenGlow(t){
     if (!VIEW.ok) return;
     var scr = [
-      { x: 67.8, y: 20.6, rx: 2.6, ry: 2.9, s: 0.85, ph: 0 },   // 🤖 클로드 왼쪽 모니터
-      { x: 71.9, y: 21.5, rx: 2.6, ry: 2.7, s: 0.72, ph: 1.7 }, // 🤖 클로드 오른쪽 모니터
-      { x: 47.1, y: 70.5, rx: 3.0, ry: 1.6, s: 0.80, ph: 2.6 }, // 🏋️ 회원관리 노트북
-      { x: 49.4, y: 10.6, rx: 3.6, ry: 4.2, s: 1.05, ph: 0.9 }  // 창가 아침 햇살
+      { x: 69.4, y: 21.8, rx: 2.4, ry: 2.4, s: 0.72, ph: 0 },   // 🤖 클로드 왼쪽 모니터
+      { x: 73.0, y: 22.4, rx: 2.4, ry: 2.3, s: 0.66, ph: 1.7 }, // 🤖 클로드 오른쪽 모니터
+      { x: 50.0, y: 22.4, rx: 3.0, ry: 1.5, s: 0.70, ph: 2.6 }, // 🎯 지휘실 노트북
+      { x: 45.6, y: 76.6, rx: 3.0, ry: 1.5, s: 0.72, ph: 0.4 }, // 🏋️ 회원관리 노트북
+      { x: 79.6, y: 65.6, rx: 3.2, ry: 2.0, s: 0.55, ph: 3.1 }, // 🎧 음악 콘솔
+      { x: 30.4, y: 18.6, rx: 3.4, ry: 4.0, s: 1.00, ph: 0.9 }  // 창가 아침 햇살
     ];
     CX.save();
     CX.globalCompositeOperation = "lighter";
@@ -5046,6 +5053,12 @@
     a.view = view;
     var sp = SPRITE[a.kind];
     var img = SPRITE_IMG[a.kind + ":" + view];
+    /* v6.0 — 걸을 때는 왼발 앞·오른발 앞 두 프레임을 번갈아 그려서 정지 그림이 미끌러지지 않게 */
+    if (walk > 0.18){
+      var wf = (Math.sin(a.stride) >= 0) ? 0 : 1;
+      var wimg = SPRITE_IMG[a.kind + ":walk:" + view + ":" + wf];
+      if (wimg && wimg.complete && wimg.naturalWidth) img = wimg;
+    }
     var aspect = sp.aspect[view] || sp.aspect.front;
 
     var depth = depthScaleFor(a.y);
@@ -5210,7 +5223,7 @@
       y0: a.y - (7 + 2 * d),
       max: 1.8 + Math.random() * 1.3,
       g: set[Math.floor(Math.random() * set.length)],
-      size: (9 + Math.random() * 3.5) * (0.82 + 0.3 * d)
+      size: (7.6 + Math.random() * 2.8) * (0.82 + 0.3 * d)
     });
   }
 
@@ -5521,15 +5534,15 @@
   /* ============ 목표 자리 정하기 ============ */
   /* 놀이터: 방마다 앉을 만한 바닥 노드 (같은 방 안에서만 돌아다녀요) */
   var ROAM_ROOMS = {
-    jiphwi: ["n2", "n3", "n4", "j1", "j2", "j3", "j4"],
-    claude: ["n5", "n6", "c2", "c3", "c4"],
-    muse: ["n7", "m1", "m2", "m3", "m4", "m5"],
-    conor: ["w3", "t1", "t2", "t3"],
-    health: ["n1", "w4", "f1", "f2", "f3", "f4"],
-    members: ["s2", "s3", "b1", "b2", "b3", "b4", "b5"],
-    lounge: ["e3", "w2", "l1", "l2", "l3", "l4"],
-    shopping: ["s5", "s6", "h1", "h2", "h3", "h4"],
-    music: ["s1", "e4", "u0", "u1", "u2", "u3", "u4"]
+    jiphwi: ["r2", "r3", "r4", "j1", "j2", "j3"],
+    claude: ["r4", "r5", "c1", "c2", "c3"],
+    muse: ["r6", "r7", "m1", "m2", "m3", "m4"],
+    conor: ["r16", "r17", "t1", "t2", "t3"],
+    health: ["r19", "r20", "f1", "f2", "f3"],
+    members: ["r12", "r13", "r14", "b1", "b2", "b3"],
+    lounge: ["r10", "r11", "l1", "l2", "l3", "l4"],
+    shopping: ["r15", "h1", "h2", "h3"],
+    music: ["r9", "r10", "u1", "u2", "u3"]
   };
 
   /* 목적지 노드를 고르고, 그 노드까지 계단을 밟는 경로를 넣어요 */
@@ -5798,9 +5811,9 @@
       a.pTimer -= dt;
       if (a.pTimer <= 0){
         spawnParticle(a, mode);
-        a.pTimer = playing ? (0.7 + Math.random() * 1.0)
-          : mode === "resting" ? (1.2 + Math.random() * 1.6)
-          : (1.8 + Math.random() * 2.2);
+        a.pTimer = playing ? (0.9 + Math.random() * 1.2)
+          : mode === "resting" ? (1.8 + Math.random() * 2.0)
+          : (2.6 + Math.random() * 3.0);
       }
 
       if (a.bubble && t > a.bubble.until) a.bubble = null;
@@ -5884,9 +5897,13 @@
   function drawWindowSky(t, band){
     if (!VIEW.ok) return;
     paintOneWindow(t, band, WINDOW_QUAD, STARS,
-      { x: 0.208, y: 0.214, r: 0.024 },
-      { morning: [0.168, 0.252], day: [0.208, 0.196], sunset: [0.232, 0.238], r: 0.10 },
-      0.10, 0.34, 0);
+      { x: 0.14, y: 0.22, r: 0.014 },
+      { morning: [0.128, 0.252], day: [0.142, 0.206], sunset: [0.154, 0.240], r: 0.075 },
+      0.18, 0.32, 0);
+    paintOneWindow(t, band, WINDOW_QUAD2, STARS2,
+      { x: 0.288, y: 0.166, r: 0.020 },
+      { morning: [0.284, 0.192], day: [0.298, 0.152], sunset: [0.308, 0.186], r: 0.085 },
+      0.12, 0.28, 1.7);
   }
 
   /* 계절 소품 — 캐릭터가 다니지 않는 바닥 위 세 곳에 작게 놓았어요 */
@@ -5894,8 +5911,8 @@
     if (!VIEW.ok) return;
     var s = VIEW.w / 460;
     var spots = [
-      [0.165, 0.560, 1.00],   // 코너 해리스 아래 · 살림 위 빈 바닥
-      [0.650, 0.785, 0.70]    // 음악 러그 왼쪽 아래
+      [0.345, 0.705, 1.00],   // 🛍️ 살림·회원관리 사이 빈 바닥
+      [0.615, 0.545, 0.70]    // ☕ 라운지 러그 오른쪽 바닥
     ];
     for (var i = 0; i < spots.length; i++){
       CX.save();
@@ -6095,6 +6112,8 @@
     drawWindowSky(t, th.band);
     drawSeasonProps(t, th.season);
     drawScreenGlow(t);
+    /* v6.0 — 반짝임·이모지 입자는 캐릭터 뒤로 (얼굴 위에 얹히지 않게) */
+    drawParticles();
 
     // 발끝 y 순서로 캐릭터와 가구를 함께 그려요 (뒤 → 앞)
     var items = [];
@@ -6113,7 +6132,6 @@
     drawStudioMood(t, th, "front");
     drawMotes(t, th.season);
     drawStudioFX(t);
-    drawParticles();
     for (var m = 0; m < CAST.length; m++) drawBubble(CAST[m], t);
   }
 
