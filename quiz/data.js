@@ -1,4 +1,4 @@
-/* 내 몸 사용설명서 — 문항·유형 데이터 (제이 기획안 quiz-data v3 기반) */
+/* 내 몸 사용설명서 — 문항·유형 데이터 (quiz-data v3) */
 window.QUIZ = {
  "service": "내 몸 사용설명서",
  "price": {
