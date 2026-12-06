@@ -1,6 +1,6 @@
-/* 혜정의 비서실 본부 v6.1 — 매트 3D 클레이 캐릭터 · 빈 마루 A* 동선 · 깊이 가림·원근 스케일
+/* 혜정의 비서실 본부 v6.2 — 피클 완료 현황판 12/06 최신화 · 제이(@jei497) 분담 · 매트 3D 클레이·빈 마루 A* 동선
    network-first, cache fallback. offline에서도 마지막 화면이 열려요. */
-const CACHE = "hyejeong-hq-v6-1";
+const CACHE = "hyejeong-hq-v6-2";
 const CORE = [
   "./",
   "./index.html",

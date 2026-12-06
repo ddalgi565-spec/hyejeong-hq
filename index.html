@@ -405,6 +405,43 @@
   }
   .hq-foot b{color:#8A7360;font-weight:800}
 
+  /* ---------- 🤝 현황판 · 업무 분담 ---------- */
+  .hq-team{
+    margin-top:12px;padding:11px 11px 9px;border-radius:14px;
+    background:linear-gradient(180deg,#FBF6EC,#F6EEDF);border:1px solid #EFE1CC;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .hq-team-head{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+  .hq-team-head b{font-size:12px;font-weight:900;color:#3B2E22;letter-spacing:-.3px}
+  .hq-team-head span{
+    margin-left:auto;font-size:9.4px;font-weight:900;color:#7B5028;background:#F1E3CF;
+    border-radius:999px;padding:2px 7px;letter-spacing:-.2px;
+  }
+  .hq-trow{display:flex;gap:8px;padding:7px 0;border-top:1px dashed #EADCC5}
+  .hq-team-head + .hq-trow{border-top:0;padding-top:1px}
+  .hq-trow.jei{
+    margin:3px -2px 2px;padding:8px 9px;border-radius:11px;border-top:0;
+    background:#F6F9EF;border:1px solid #E3EDD3;box-shadow:0 1px 0 rgba(150,170,110,.07);
+  }
+  .hq-who{flex:0 0 auto;width:62px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .hq-who b{font-size:11px;font-weight:900;color:#4A3826;letter-spacing:-.3px;white-space:nowrap}
+  .hq-handle{font-size:8.6px;font-weight:800;color:#A2803F;letter-spacing:-.1px}
+  .hq-tag{
+    align-self:flex-start;font-style:normal;font-size:8.4px;font-weight:900;letter-spacing:.2px;
+    color:#8A6236;background:#F2E6D4;border-radius:6px;padding:1px 5px;
+  }
+  .hq-tag.jei{color:#5D7A2E;background:#E4EECD}
+  .hq-tbody{flex:1;min-width:0}
+  .hq-trole{margin:0;font-size:10.6px;line-height:1.5;color:#6E5741;letter-spacing:-.2px;word-break:keep-all}
+  .hq-trole b{color:#7B5028;font-weight:900}
+  .hq-tlist{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+  .hq-tlist li{
+    position:relative;padding-left:11px;font-size:10.4px;line-height:1.55;color:#6E5741;
+    letter-spacing:-.2px;word-break:keep-all;
+  }
+  .hq-tlist li::before{content:"·";position:absolute;left:2px;top:-1px;font-weight:900;color:#A8B77F}
+  .hq-tlist b{color:#3B2E22;font-weight:900}
+
   /* ---------- room view ---------- */
   .room-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
   .back{
@@ -1013,7 +1050,7 @@
       <div class="statusbar">
         <span class="spill" id="modeChip">🎭 쉴 때</span>
         <button class="spill toggle" type="button" id="motion" aria-pressed="true">✨ 움직임 ON</button>
-        <button class="spill toggle" type="button" id="pickleChip" aria-label="피클 완료 현황판으로 이동">📊 피클 완료 18</button>
+        <button class="spill toggle" type="button" id="pickleChip" aria-label="피클 완료 현황판으로 이동">📊 피클 완료 25</button>
       </div>
 
       <div class="card">
@@ -1048,6 +1085,7 @@
         <div class="card-head"><h3>📊 피클 완료 현황판</h3><span class="count" id="hqCount">6개 영역</span></div>
         <p class="hq-lead" id="hqLead">—</p>
         <div id="hqGroups"></div>
+        <div id="hqTeam"></div>
         <p class="hq-foot" id="hqFoot">공개 페이지라 <b>이름 · 연락처 · 주소</b> 같은 개인정보는 넣지 않았어요. 체크와 메모는 이 브라우저에만 저장돼요.</p>
       </div>
 
@@ -2644,27 +2682,37 @@
 
   /* ================= 📊 피클 완료 현황판 ================= */
   var PICKLE_STATUS = {
-    date: "2026-12-05",
-    dateLabel: "12월 5일 (토)",
+    date: "2026-12-06",
+    dateLabel: "12월 6일 (일)",
     groups: [
       {
         em: "🏆", tint: "#FBF0DC", room: "jiphwi",
-        title: "공모전 · 설문 · 투표", metric: "36건 참여",
+        title: "공모전 · 설문 · 투표", metric: "오늘 10건 · 누적 46건",
         items: [
-          "무료 공모전 6건 접수 — 경륜·경정 4 · 밀양아리랑 1 · 단종문화제 1",
-          "공공기관 기프티콘 이벤트 30건 접수 — 12/02 24건 · 12/03 4건 · 12/04 2건",
-          "발표일 알림 등록 — 12/08 ~ 12/31 당첨 확인 순차 반영",
+          "호남권 반도체 산단 명칭 공모 2건 — 「빛고을반도체밸리」·「무등반도체밸리」 서명본 이메일 접수 (발표 12/18)",
+          "모두의 광장(소통24) 가입 — 심평원 경영가치 퀴즈 · 체육공단 2차 설문 · 행안부 만족도 3건 제출",
+          "국립중앙도서관 만족도 설문 · 산림복지 초성퀴즈 댓글 완료 (발표 12/14 · 12/08)",
+          "번역원 · 국무총리비서실 · 울산문화관광재단 설문 3건 제출",
           "매주 화·금 오전 10시 새 공모전·설문 감시 루틴 가동"
         ]
       },
       {
         em: "🎧", tint: "#EDF5E2", room: "music",
-        title: "음악 · 유튜브 (@setandbpm)", metric: "롱폼 2편",
+        title: "음악 · 유튜브 (@setandbpm)", metric: "롱폼 3편",
         items: [
-          "채널 개설 완료 — SET & BPMㅣ세트앤비피엠",
-          "12/01 롱폼 2편 공개 — 하체 펌핑 35분 · 스피닝 152 BPM 풀버전",
-          "12/01 쇼츠 1편 공개 — Paperlogy 9Black · 미니 파형",
+          "12/06 ① 헬스장 롱폼 공개 — 트레이너가 말아주는 3대 운동 풀세트 EDM · 128 → 132 BPM 31분",
+          "12/06 밤 성과 실측 — 최근 7일 조회 353 · CTR 2.5% · 구독 +1 (편별 CTR K-POP 4.5% &gt; 웨이트 2.8%)",
+          "12/07 ② 웨이트(132~135) 훅 확정 — 썸네일 큰 글자 「쇠질」 · 제목 접두어 「직접 만든」",
           "데일리 플레이리스트 현황판 가동 — 5테마 로테이션"
+        ]
+      },
+      {
+        em: "🏢", tint: "#F3EBDD", room: "jiphwi",
+        title: "비서실 본부 (웹앱)", metric: "v6.1",
+        items: [
+          "v6.0 — 크림 아이소메트릭 오픈형 본부 · 매트 3D 클레이 캐릭터 10마리 102장 전면 교체",
+          "v6.1 — 빈 마루 0.4% 격자 A* 동선 · 좌석 출입 · 원근 스케일 0.86~1.14 · 가구 실루엣 가림",
+          "시뮬레이션 검증 — 모드별 가구 침범 0건 · 폰 360·390px 캡처 · 콘솔 오류 0건"
         ]
       },
       {
@@ -2699,11 +2747,37 @@
         em: "⏰", tint: "#F7EAD5", room: "jiphwi",
         title: "알림 · 일정", metric: "당첨 확인 순차",
         items: [
-          "12/08(월) ~ 12/31 — 공모전·이벤트 당첨 확인 알림 순차 등록",
-          "제주어 AI 음악 경진대회 — 12/20까지 WAV 재접수 예정"
+          "12/08(화) 산림복지 초성퀴즈 · 수원도시공사 · KAPE 퀴즈 당첨 확인",
+          "12/14(월) 국립중앙도서관 · 12/15 총리실 · 12/18 호남권·심평원·울산 · 12/22 번역원",
+          "12/07 18시 아산시 명칭 공모 — 아산시 회원 인증이 필요해 미접수"
         ]
       }
-    ]
+    ],
+    team: {
+      title: "🤝 업무 분담",
+      chip: "3명",
+      rows: [
+        {
+          who: "피클", tone: "pickle", tag: "총괄",
+          role: "로그인 · 본인인증 · 최종 업로드/발행 · 성과 분석",
+          items: []
+        },
+        {
+          who: "제이", handle: "@jei497", tone: "jei", tag: "SUB",
+          role: "수익화 1순위 <b>제작 · 리서치 서브</b>",
+          items: [
+            "① 유튜브 <b>SET &amp; BPM</b> 데일리 썸네일·메타 패키지 — 12/07 <b>쇠질</b> 편 착수, <b>14:30</b> 마감",
+            "② 네이버 블로그(<b>ddalgi565</b>) 수익화 글·이미지 초안",
+            "③ 코너 해리스 자막 번역 · 비로그인 설문 · 공개 당첨 확인 보조"
+          ]
+        },
+        {
+          who: "뮤즈·부이", tone: "muse", tag: "서치",
+          role: "공모전 · 체험단 서칭과 자료 조사, 발표일 1차 확인",
+          items: []
+        }
+      ]
+    }
   };
 
   function statusItemCount(){
@@ -2727,8 +2801,25 @@
         '</div>';
     }).join("");
 
+    var teamBox = byId("hqTeam"), team = PICKLE_STATUS.team;
+    if (teamBox && team) {
+      teamBox.innerHTML = '<div class="hq-team">' +
+          '<div class="hq-team-head"><b>' + team.title + '</b><span>' + team.chip + '</span></div>' +
+          team.rows.map(function(r){
+            return '<div class="hq-trow ' + r.tone + '">' +
+                '<div class="hq-who"><b>' + esc(r.who) + '</b>' +
+                  (r.handle ? '<span class="hq-handle">' + esc(r.handle) + '</span>' : '') +
+                  '<em class="hq-tag ' + r.tone + '">' + esc(r.tag) + '</em></div>' +
+                '<div class="hq-tbody"><p class="hq-trole">' + r.role + '</p>' +
+                  (r.items.length ? '<ul class="hq-tlist">' + r.items.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
+                '</div>' +
+              '</div>';
+          }).join("") +
+        '</div>';
+    }
+
     var lead = byId("hqLead"), cnt = byId("hqCount"), chip = byId("pickleChip");
-    if (lead) lead.innerHTML = '<b>' + PICKLE_STATUS.dateLabel + '</b> 기준 · 피클이 대신 처리한 <b>' + statusItemCount() + '개 항목</b>이에요.';
+    if (lead) lead.innerHTML = '<b>' + PICKLE_STATUS.dateLabel + '</b> 기준 · 피클 · 뮤즈·부이 · <b>제이</b>가 나눠서 처리한 <b>' + statusItemCount() + '개 항목</b>이에요.';
     if (cnt) cnt.textContent = PICKLE_STATUS.groups.length + "개 영역";
     if (chip) chip.textContent = "📊 피클 완료 " + statusItemCount();
   }
