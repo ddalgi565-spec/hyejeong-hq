@@ -237,7 +237,6 @@
     var ac = TRACK_ACCENT[c.track];
     setAccent(ac);
     var lv = levelLabel(r.level);
-    var price = Q.price;
 
     var html = '';
     html += '<div class="r-top">' +
@@ -274,14 +273,12 @@
     html += sec("03", "현직 트레이너", '<div class="coach"><div class="who"><i></i>현직 트레이너</div>' +
       c.coach.map(function (p) { return '<p>' + p + '</p>'; }).join("") + '</div>');
 
-    // 04 4주 미리보기
-    html += sec("04", "4주 미리보기", '<div class="routine">' + c.routine.map(function (w, i) {
-      var locked = i > 0;
-      return '<div class="wk' + (locked ? " locked" : "") + '"><span class="w">' + w.week + '</span>' +
-        '<div><div class="wt">' + w.title + '</div><div class="wx">' + w.text + '</div></div>' +
-        (locked ? '<span class="lock">PDF</span>' : "") + '</div>';
+    // 04 4주 루틴 (전체 공개)
+    html += sec("04", "4주 루틴", '<div class="routine">' + c.routine.map(function (w) {
+      return '<div class="wk"><span class="w">' + w.week + '</span>' +
+        '<div><div class="wt">' + w.title + '</div><div class="wx">' + w.text + '</div></div></div>';
     }).join("") + '</div>' +
-      '<div class="routine-foot"><span>2주차부터 <b>PDF</b>에 있습니다</span><button class="mini-link" id="peek-pdf">샘플 보기 ›</button></div>');
+      '<div class="routine-foot"><span>1주차부터 4주차까지 <b>전부 열어 뒀습니다</b></span><button class="mini-link" id="peek-pdf">PDF로 보기 ›</button></div>');
 
     // 05 식단 포인트
     html += sec("05", "식단 포인트", '<ul class="diet">' + c.diet.map(function (d) { return '<li>' + d + '</li>'; }).join("") + '</ul>');
@@ -291,19 +288,16 @@
       return '<button class="check" data-i="' + i + '"><span class="bx">✓</span><span>' + s + '</span></button>';
     }).join("") + '</div>');
 
-    // 07 PDF
-    var toc = c.pdf.toc.slice(0, 3);
-    html += sec("07", "4주 루틴 PDF", '<div class="pdfcard">' +
-      '<div class="pc-eye">4주 루틴 · PDF</div>' +
+    // 07 가이드 PDF (무료)
+    html += sec("07", "가이드 PDF", '<div class="pdfcard">' +
+      '<div class="pc-eye">무료 · 14쪽</div>' +
       '<div class="pc-title">' + c.pdf.title + '</div>' +
-      '<div class="pc-meta">샘플 14쪽 · 정식 ' + c.pdf.pages + '쪽 · ' + tr.title + (c.variant ? " · " + (c.variant === "female" ? "여자편" : "남자편") : "") + '</div>' +
+      '<div class="pc-meta">4주 루틴표 · 아침 단백질 메뉴 · 체크리스트</div>' +
       '<div class="thumbs" id="thumbs">' +
-        [1, 2, 3].map(function (n) { return '<button data-page="' + n + '"><img src="guides/preview/p' + n + '.jpg" alt="PDF ' + n + '쪽 미리보기"></button>'; }).join("") +
+        [1, 2, 3].map(function (n) { return '<button data-page="' + n + '"><img src="guides/preview/p' + n + '.jpg" alt="가이드 ' + n + '쪽 미리보기"></button>'; }).join("") +
       '</div>' +
-      '<ul class="pc-toc">' + toc.map(function (t) { return '<li><span>' + t.chapter + '</span><span>' + t.pages + 'p</span></li>'; }).join("") + '</ul>' +
-      '<div class="pc-buy"><div class="pc-price"><b>' + won(price.sale) + '원</b><s>' + won(price.list) + '원</s></div>' +
-      '<button class="btn btn-cream" id="pdf-open">샘플 PDF 열기</button></div>' +
-      '<div class="pc-note">샘플은 ‘일자등 3년차’ 편 14쪽으로 만들었습니다. 이 유형은 같은 구성의 정식 ' + c.pdf.pages + '쪽입니다. 결제 연결은 검수 뒤에 붙입니다.</div>' +
+      '<div class="pc-buy"><button class="btn btn-cream" id="pdf-open">가이드 PDF 열기</button></div>' +
+      '<div class="pc-note">위에 정리한 4주 루틴을 한 장씩 넘겨 보게 묶어 둔 PDF입니다. ‘일자등 3년차’ 편으로 만든 예시라 다른 유형은 화면의 4주 루틴을 그대로 보시면 됩니다.</div>' +
       '</div>');
 
     // 08 슬롯
@@ -320,6 +314,16 @@
     html += '<div class="r-actions"><button class="btn btn-primary" id="r-save">결과 카드 저장</button>' +
       '<button class="btn btn-ghost" id="r-copy" style="flex:.75">링크 복사</button></div>' +
       '<button class="retake" id="r-retake">다른 트랙으로 다시 해보기 ›</button>';
+
+    // 09 더 보기 (블로그·인스타)
+    html += sec("09", "더 보기", '<div class="follow">' +
+      '<a class="fl" href="https://blog.naver.com/ddalgi565" target="_blank" rel="noopener">' +
+      '<span class="fi">B</span><div><div class="ft">블로그 · 슬로우아카이브</div>' +
+      '<div class="fd">체형·운동 루틴과 식단 기록을 모아 둔 곳</div></div><span class="fa">›</span></a>' +
+      '<a class="fl" href="https://www.instagram.com/exjung_i/" target="_blank" rel="noopener">' +
+      '<span class="fi">IG</span><div><div class="ft">인스타그램 @exjung_i</div>' +
+      '<div class="fd">짧은 운동 팁과 매일의 기록</div></div><span class="fa">›</span></a>' +
+      '</div>');
 
     $("#result").innerHTML = html;
 
@@ -346,7 +350,7 @@
     return '<div class="sec"><div class="sec-h"><span class="no">' + no + '</span><span class="tt">' + title + '</span><span class="rule"></span></div>' + body + '</div>';
   }
 
-  function openPdf() { window.open(Q.price.file, "_blank", "noopener"); }
+  function openPdf() { window.open(Q.guide.file, "_blank", "noopener"); }
 
   function copyLink() {
     var url = location.href;

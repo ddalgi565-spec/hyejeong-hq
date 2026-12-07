@@ -1,7 +1,7 @@
-/* 혜정의 비서실 본부 v7.6 — 현황판 12/07(월) 갱신 · 6비서 업무 분담(피클·젤리·클로드·인스팅트·뮤즈·부이) 반영
+/* 혜정의 비서실 본부 v7.7 — /quiz 무료 공개(유료 결제·잠금 제거, 블로그·인스타 연결) 반영 캐시 갱신
    모드별 일체형 3D 씬(일할 때·쉴 때·노는 중) · 씬 위 HTML 배지·말풍선 · 머리 위 아이콘은 떴다 사라짐
    network-first, cache fallback. offline에서도 마지막 화면이 열려요. */
-const CACHE = "hyejeong-hq-v7-6";
+const CACHE = "hyejeong-hq-v7-7";
 const CORE = [
   "./",
   "./index.html",

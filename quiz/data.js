@@ -1,10 +1,9 @@
 /* 내 몸 사용설명서 — 문항·유형 데이터 (quiz-data v3) */
 window.QUIZ = {
  "service": "내 몸 사용설명서",
- "price": {
-  "sale": 14900,
-  "list": 19900,
-  "pages": 40,
+ "guide": {
+  "pages": 14,
+  "free": true,
   "file": "guides/body-diet-guide-sample.pdf"
  },
  "tracks": [

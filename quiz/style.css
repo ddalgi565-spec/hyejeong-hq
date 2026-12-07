@@ -206,9 +206,6 @@ main{flex:1 1 auto; display:block; padding-bottom:40px}
 .wk .w{flex:none; width:34px; font-size:11px; font-weight:700; color:var(--wood-d); letter-spacing:-.01em; padding-top:2px}
 .wk .wt{font-size:13.5px; font-weight:600; letter-spacing:-.02em}
 .wk .wx{font-size:12.5px; color:var(--sub); line-height:1.6; margin-top:3px; word-break:keep-all}
-.wk.locked .wt,.wk.locked .wx{filter:blur(3.4px); opacity:.62; user-select:none}
-.wk.locked .w{color:#C0B3A4}
-.wk .lock{position:absolute; right:14px; top:14px; font-size:9.5px; font-weight:700; letter-spacing:.06em; color:#9A8F84; background:#F5EDE1; border:1px solid #EADFCE; padding:3px 6px; border-radius:5px}
 .routine-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; font-size:11.5px; color:var(--sub)}
 .routine-foot b{color:var(--wood-d); font-weight:600}
 
@@ -250,6 +247,15 @@ main{flex:1 1 auto; display:block; padding-bottom:40px}
 .pc-price s{font-size:10.5px; color:#8F8175; font-weight:400}
 .pc-buy .btn{flex:1; min-height:48px; font-size:13.5px}
 .pc-note{font-size:10.5px; color:#9C8D7E; margin-top:12px; position:relative; z-index:1}
+
+/* ---------- follow (블로그·인스타) ---------- */
+.follow{display:flex; flex-direction:column; gap:9px}
+.fl{display:flex; align-items:center; gap:12px; padding:14px 15px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 2px 8px rgba(92,72,52,.035); transition:background .15s ease}
+.fl:active{background:#FBF5EC}
+.fl .fi{flex:none; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:var(--wood-d); background:#F3EADF; border:1px solid #E9DCCB}
+.fl .ft{font-size:13.5px; font-weight:600; letter-spacing:-.02em}
+.fl .fd{font-size:11.5px; color:var(--sub); line-height:1.5; margin-top:2px; word-break:keep-all}
+.fl .fa{margin-left:auto; flex:none; color:#C6B6A5; font-size:15px}
 
 /* ---------- affiliate ---------- */
 .slots{display:flex; flex-direction:column; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--card)}
