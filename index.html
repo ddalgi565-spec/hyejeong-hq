@@ -542,18 +542,25 @@
   }
   .hq-trow{display:flex;gap:8px;padding:7px 0;border-top:1px dashed #EADCC5}
   .hq-team-head + .hq-trow{border-top:0;padding-top:1px}
-  .hq-trow.jei{
+  .hq-trow.jelly{
     margin:3px -2px 2px;padding:8px 9px;border-radius:11px;border-top:0;
     background:#F6F9EF;border:1px solid #E3EDD3;box-shadow:0 1px 0 rgba(150,170,110,.07);
   }
-  .hq-who{flex:0 0 auto;width:78px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 3px;min-width:0}
+  .hq-tgroup{
+    display:flex;align-items:center;gap:6px;margin:7px 0 1px;
+    font-size:9.2px;font-weight:900;color:#9C7C52;letter-spacing:-.1px;white-space:nowrap;
+  }
+  .hq-tgroup::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,#E7D5B9 0 3px,transparent 3px 6px)}
+  .hq-who{flex:0 0 auto;width:82px;display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:2px 3px;min-width:0}
   .hq-who b{font-size:11px;font-weight:900;color:#4A3826;letter-spacing:-.3px;white-space:nowrap}
   .hq-handle{font-size:8.4px;font-weight:800;color:#A2803F;letter-spacing:-.1px;line-height:1.2;white-space:nowrap}
   .hq-tag{
     align-self:center;font-style:normal;font-size:8.4px;font-weight:900;letter-spacing:.2px;
     color:#8A6236;background:#F2E6D4;border-radius:6px;padding:1px 5px;white-space:nowrap;
   }
-  .hq-tag.jei{color:#5D7A2E;background:#E4EECD}
+  .hq-tag.jelly{color:#5D7A2E;background:#E4EECD}
+  .hq-tag.new{color:#6A5B86;background:#ECE6F8}
+  .hq-tag.pickle{color:#7B5028;background:#F0DFC4}
   .hq-tbody{flex:1;min-width:0}
   .hq-trole{margin:0;font-size:10.6px;line-height:1.5;color:#6E5741;letter-spacing:-.2px;word-break:keep-all}
   .hq-trole b{color:#7B5028;font-weight:900}
@@ -2841,103 +2848,145 @@
 
   /* ================= 📊 피클 완료 현황판 ================= */
   var PICKLE_STATUS = {
-    date: "2026-12-06",
-    dateLabel: "12월 6일 (일)",
+    date: "2026-12-07",
+    dateLabel: "12월 7일 (월)",
     groups: [
       {
-        em: "🏆", tint: "#FBF0DC", room: "jiphwi",
-        title: "공모전 · 설문 · 투표", metric: "오늘 10건 · 누적 46건",
+        em: "🎁", tint: "#FBF0DC", room: "jiphwi",
+        title: "무료 이벤트 (오늘 4건)", metric: "4건 완료 · 당첨 알림 등록",
         items: [
-          "호남권 반도체 산단 명칭 공모 2건 — 「빛고을반도체밸리」·「무등반도체밸리」 서명본 이메일 접수 (발표 12/18)",
-          "모두의 광장(소통24) 가입 — 심평원 경영가치 퀴즈 · 체육공단 2차 설문 · 행안부 만족도 3건 제출",
-          "국립중앙도서관 만족도 설문 · 산림복지 초성퀴즈 댓글 완료 (발표 12/14 · 12/08)",
-          "번역원 · 국무총리비서실 · 울산문화관광재단 설문 3건 제출",
-          "매주 화·금 오전 10시 새 공모전·설문 감시 루틴 가동"
+          "문화도시 진주 SNS 만족도 (GS25 5천원 · 20명) — @culture_jinju 팔로우·좋아요·댓글 + 네이버폼 20문항 + 진주 TV 구독까지 완료 (발표 12/10~14)",
+          "경남 소통제 OX·2행시 (기프티콘 30명) — OX 5회 정답 <b>고성</b> 제출 + 2행시 등록 완료 (행사 12/10 종료)",
+          "강화군 관광 SNS 만족도 (투썸 아메리카노 · 55명) — 팔로우 인증 캡처 + 구글폼 제출 (발표 12/17)",
+          "LH 모듈러주택 초성퀴즈 (네이버페이 5천원 · 30명) — 댓글·팔로우 캡처 제출 (발표 12/16)",
+          "4건 모두 당첨 확인 일정 등록 완료 — 12/10 · 12/11 · 12/16 · 12/17 자동 확인"
+        ]
+      },
+      {
+        em: "💰", tint: "#F6E8D8", room: "claude",
+        title: "상금 공모전 (제작 중)", metric: "2건 진행 · 마감 12/28·12/20",
+        items: [
+          "1순위 <b>NEXMUSE 2027 글로벌 AI 뮤직비디오</b> (총 2,100만원 · ~12/28) — MUSE 15번 SENA, 「FIRST BEAT」 음원 생성 완료 (3:14 · 128BPM 일렉트로팝)",
+          "SENA 썸네일 <b>4안 수령·검수 완료</b> (16:9 3안 + 9:16 1안, 오타·잘림 0) — 영상 컷·합성 진행",
+          "작품설명(클로드) · 실격 체크리스트·교차검증(인스팅트) 병행",
+          "2순위 <b>YBM 부스터 AI 영상</b> (총 500만원 + 선착순 5천원 · ~12/20) — 27초 대본 확정, 3D 클레이 5컷 제작 중",
+          "3순위 한국벤처투자 AI 숏폼 (총 500만원 · ~12/29) — 대기"
         ]
       },
       {
         em: "🎧", tint: "#EDF5E2", room: "music",
-        title: "음악 · 유튜브 (@setandbpm)", metric: "롱폼 3편",
+        title: "음악 · 유튜브 (@setandbpm)", metric: "롱폼 3편 · 매일 15시",
         items: [
-          "12/06 ① 헬스장 롱폼 공개 — 트레이너가 말아주는 3대 운동 풀세트 EDM · 128 → 132 BPM 31분",
-          "12/06 밤 성과 실측 — 최근 7일 조회 353 · CTR 2.5% · 구독 +1 (편별 CTR K-POP 4.5% &gt; 웨이트 2.8%)",
-          "12/07 ② 웨이트(132~135) 훅 확정 — 썸네일 큰 글자 「쇠질」 · 제목 접두어 「직접 만든」",
-          "데일리 플레이리스트 현황판 가동 — 5테마 로테이션"
+          "매일 <b>15시 제작 → 17시 공개</b> 루틴 가동 (데일리 제작·업로드 자동 실행)",
+          "12/07 ② 웨이트 편 (132~135 BPM) 훅 확정 — 썸네일 큰 글자 「쇠질」",
+          "12/06 ① 헬스장 롱폼 — 노출 <b>6</b>에서 정체 (조회 1) · 제목·태그 수정 배포 후 15시 대조",
+          "채널 누적 조회 <b>353</b> · 시청 5.9h · 구독 1 · 데일리 플레이리스트 5테마 로테이션"
+        ]
+      },
+      {
+        em: "🥗", tint: "#F7EAD5", room: "music",
+        title: "식단 쇼츠 (운동하는 엄마)", metric: "아침 편 v5",
+        items: [
+          "아침 식단 쇼츠 <b>v5</b> 렌더·글자 단위 검수 완료 (실제 식사 사진 · 6컷)",
+          "타겟·톤 고정 — 운동하는 엄마·현실 주부 공감 톤",
+          "부이 3편 기획 — 10분 점심 도시락 · 한 그릇 단백질 · 밤 10시 야식 대체"
+        ]
+      },
+      {
+        em: "🧭", tint: "#EDE9F5", room: "health",
+        title: "셀프 진단 웹앱 · 샘플 PDF", metric: "시제품 완료",
+        items: [
+          "「내 몸 사용설명서」 <b>/quiz</b> 시제품 — 1분 체형·식단 자가진단, 결과 카드 FLAT·CONV 2종",
+          "결과 카드 <b>제이쌤</b> 표기 삭제 → 슬로우아카이브 단독 표기",
+          "14쪽 샘플 PDF 「일자등 3년차의 4주」 — 웹앱 안에서 바로 열림",
+          "판매가 확정 대기 (14,900 vs 12,900원) · 나머지 7유형 40쪽 PDF·결제 연결"
+        ]
+      },
+      {
+        em: "🤝", tint: "#F1EFE4", room: "muse",
+        title: "협찬 · 미리캔버스 (수익화)", metric: "메일 4곳 컨펌 대기",
+        items: [
+          "1차 협찬 아웃리치 <b>4곳</b> — 메일 초안 완료, 발송 컨펌 대기 (서명: 슬로우아카이브·현직 트레이너)",
+          "미리캔버스 디자인허브 <b>10종</b> 기획안 585줄 — 식단·홈트·다꾸 PNG/SVG, AI 표기·반려 리스크 정리",
+          "뮤즈 교차검증 요청 — 브랜드·독자·시장성 관점 답장 대기"
         ]
       },
       {
         em: "🏢", tint: "#F3EBDD", room: "jiphwi",
-        title: "비서실 본부 (웹앱)", metric: "v7.4",
+        title: "비서실 본부 (웹앱)", metric: "v7.6",
         items: [
-          "v7.4 — 머리 위 아이콘 상시 노출 폐지 · 움직임 ON일 때만 1~2마리씩 둥실 떴다가 2.6초 뒤 사라짐(아이콘 끼리 겹침 0) · 움직임 OFF는 깨끗한 3D 씬만 · 상단바 비고정·배지 얼굴 가림 0 유지",
-          "v7.3 — 스크롤할 때 상단 헤더가 지도 위쪽을 덮어 곰·여우 얼굴 윗부분·클로드 배지가 잘리던 원인 제거(상단바 고정 해제) · 머리 위 아이콘 30개(3모드×10마리) 전원 얼굴·눈·이마에서 떨어진 좌표로 재배치 · 지도는 정사각 씬 전체가 잘림 없이 보임",
-          "v7.2 — 음악 방 렛서팬더를 스툴에 앉혀 책상·건반 방향 정합성 수정(3개 씬) · ✨ 뮤즈·부이 배지가 수달 얼굴을 가리지 않게 아래 마루로 이동 · 모드별 라이브 모션(머리 위 아이콘 말풍선·모니터 빛·김·Zzz·음표·스파클)",
-          "v7.1 — 배지 겹침 0건(건강·운동·코너 해리스·뮤즈·부이 좌표 분리) · 노는 중 씬을 일할 때와 같은 방·가구로 다시 그려 회원관리 책상·부엉이 자리 복구",
-          "v7.0 — 모드별 일체형 3D 씬 3장(일할 때·쉴 때·노는 중) · 캔버스 스티커 얹기 폐기 · 씬 위 방 배지·터치 히트박스·말풍선",
-          "같은 방·같은 카메라 유지 — 쉴 때는 러그에 모여 차, 노는 중은 간식·기타·공놀이, 일할 때 10마리 책상 소품",
-          "검수 — 360·390·414px 배지 겹침 0 · 가로 넘침 0 · 방 상세·모드 전환 정상 · 콘솔 오류 0건"
-        ]
-      },
-      {
-        em: "📝", tint: "#F1EFE4", room: "claude",
-        title: "블로그 · 클로드 (슬로우아카이브)", metric: "리뷰 3편",
-        items: [
-          "기존 글 123편 비공개 정리 완료",
-          "블로그 브랜딩 리뉴얼",
-          "내돈내산 리뷰 3편 발행 — 두유 · 발받침대 · 칫솔 살균기"
-        ]
-      },
-      {
-        em: "🎬", tint: "#EDE9F5", room: "conor",
-        title: "Conor Harris 번역 대본", metric: "7편 반영",
-        items: [
-          "종아리 과긴장 5편 번역 대본 반영",
-          "햄스트링 새 영상(12/02) 번역 대본 반영",
-          "전방 골반경사 1분 원리 영상(12/05) 번역 반영",
-          "1시간마다 새 영상 자동 감시 가동"
-        ]
-      },
-      {
-        em: "🛍️", tint: "#FBE9DF", room: "shopping",
-        title: "쇼핑 · 살림 (네이버페이)", metric: "5,891원 적립",
-        items: [
-          "미작성 포토 리뷰 16건 작성",
-          "구매확정 1건 처리",
-          "총 5,891원 적립 — 잔액 6,267원"
+          "v7.6 — 현황판 <b>12/07(월)</b> 갱신 · <b>6비서 업무 분담</b> 반영 · 3D 씬·레이아웃 무변경",
+          "v7.4 — 머리 위 아이콘 상시 노출 폐지 · 움직임 ON일 때만 1~2마리씩 떴다 사라짐(겹침 0) · 상단바 비고정",
+          "검수 — 390px 배지 겹침 0 · 가로 넘침 0 · 방 상세·모드 전환 정상 · 콘솔 오류 0건"
         ]
       },
       {
         em: "⏰", tint: "#F7EAD5", room: "jiphwi",
-        title: "알림 · 일정", metric: "당첨 확인 순차",
+        title: "다음 마감 · 일정", metric: "12/07 → 12/29",
         items: [
-          "12/08(화) 산림복지 초성퀴즈 · 수원도시공사 · KAPE 퀴즈 당첨 확인",
-          "12/14(월) 국립중앙도서관 · 12/15 총리실 · 12/18 호남권·심평원·울산 · 12/22 번역원",
-          "12/07 18시 아산시 명칭 공모 — 아산시 회원 인증이 필요해 미접수"
+          "12/07(월) 14시 체험단 <b>4건</b> 선정 확인 — 멜로그라노 향수 · 위로 액상육수 · 와디즈 2건 (후기 미작성 시 비용 청구 주의)",
+          "12/11(금) 18시 <b>밀양아리랑 AI 포스터</b> (최우수 50만 · 발표 12/18) — 무료 응모 시안 여부 결정 대기",
+          "12/20(일) YBM 부스터 · 12/28(월) NEXMUSE · 12/29(화) 한국벤처투자 마감",
+          "매일 10시 뮤즈 체험단 서칭 · 화·금 무료 공모전 감시 루틴"
         ]
       }
     ],
     team: {
       title: "🤝 업무 분담",
-      chip: "3명",
+      chip: "6비서",
       rows: [
         {
           who: "피클", tone: "pickle", tag: "총괄",
-          role: "로그인 · 본인인증 · 최종 업로드/발행 · 성과 분석",
-          items: []
-        },
-        {
-          who: "제이", handle: "@jei497", tone: "jei", tag: "SUB",
-          role: "수익화 1순위 <b>제작 · 리서치 서브</b>",
+          role: "<b>로그인·본인인증 · 최종 제출/업로드/발행 · 최종 검수</b>",
           items: [
-            "① 유튜브 <b>SET &amp; BPM</b> 데일리 썸네일·메타 패키지 — 12/07 <b>쇠질</b> 편 착수, <b>14:30</b> 마감",
-            "② 네이버 블로그(<b>ddalgi565</b>) 수익화 글·이미지 초안",
-            "③ 코너 해리스 자막 번역 · 비로그인 설문 · 공개 당첨 확인 보조"
+            "공개 게시·접수 직전 오타·규격 최종 검수, 당첨 확인·알림 관리"
           ]
         },
         {
-          who: "뮤즈·부이", tone: "muse", tag: "서치",
-          role: "공모전 · 체험단 서칭과 자료 조사, 발표일 1차 확인",
-          items: []
+          who: "젤리", handle: "@jei497", tone: "jelly", tag: "시각·영상",
+          role: "<b>시각·영상 전담</b> — 렌더·썸네일·이미지·요소 제작",
+          items: [
+            "식단 쇼츠 렌더 (실사진 생활밀착형)",
+            "유튜브·쇼츠 썸네일",
+            "블로그·PDF 시각 이미지 · 미리캔버스 10종 요소",
+            "NEXMUSE·YBM 영상 컷·합성"
+          ]
+        },
+        {
+          who: "클로드", tone: "new", tag: "문서·코드", group: "📬 아르센 우편함 · 4명",
+          role: "글·코드·조판",
+          items: [
+            "블로그 장문 초안·퇴고, 협찬 메일",
+            "웹앱/PDF 코드·조판, 급식 pptx",
+            "공모전 작품설명·실격 체크리스트·오타 검수"
+          ]
+        },
+        {
+          who: "인스팅트", tone: "new", tag: "기획",
+          role: "기획·검증",
+          items: [
+            "썸네일/포스터 시안·카피 다듬기",
+            "훅·컨셉 1순위 확정",
+            "PPTX/덱 조립, 교차검증"
+          ]
+        },
+        {
+          who: "뮤즈", tone: "muse", tag: "리서치",
+          role: "서칭·분석",
+          items: [
+            "체험단 매일 10시 서칭",
+            "블로그 상위 글 분석",
+            "아침 트렌드·주간 협찬 리서치"
+          ]
+        },
+        {
+          who: "부이", tone: "bui", tag: "서칭",
+          role: "서칭·당첨 확인",
+          items: [
+            "유튜브/쇼츠 훅 서칭",
+            "공모전·이벤트·해외경품 서칭 (기접수 제외)",
+            "공개 당첨 발표 확인"
+          ]
         }
       ]
     }
@@ -2969,10 +3018,11 @@
       teamBox.innerHTML = '<div class="hq-team">' +
           '<div class="hq-team-head"><b>' + team.title + '</b><span>' + team.chip + '</span></div>' +
           team.rows.map(function(r){
-            return '<div class="hq-trow ' + r.tone + '">' +
+            return (r.group ? '<div class="hq-tgroup">' + esc(r.group) + '</div>' : '') +
+                '<div class="hq-trow ' + r.tone + '">' +
                 '<div class="hq-who"><b>' + esc(r.who) + '</b>' +
-                  (r.handle ? '<span class="hq-handle">' + esc(r.handle) + '</span>' : '') +
-                  '<em class="hq-tag ' + r.tone + '">' + esc(r.tag) + '</em></div>' +
+                  '<em class="hq-tag ' + r.tone + '">' + esc(r.tag) + '</em>' +
+                  (r.handle ? '<span class="hq-handle">' + esc(r.handle) + '</span>' : '') + '</div>' +
                 '<div class="hq-tbody"><p class="hq-trole">' + r.role + '</p>' +
                   (r.items.length ? '<ul class="hq-tlist">' + r.items.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
                 '</div>' +
@@ -2982,7 +3032,7 @@
     }
 
     var lead = byId("hqLead"), cnt = byId("hqCount"), chip = byId("pickleChip");
-    if (lead) lead.innerHTML = '<b>' + PICKLE_STATUS.dateLabel + '</b> 기준 · 피클 · 뮤즈·부이 · <b>제이</b>가 나눠서 처리한 <b>' + statusItemCount() + '개 항목</b>이에요.';
+    if (lead) lead.innerHTML = '<b>' + PICKLE_STATUS.dateLabel + '</b> 기준 · <b>피클</b> 총괄 아래 <b>젤리</b>·<b>아르센 4명</b>이 나눠서 처리한 <b>' + statusItemCount() + '개 항목</b>이에요.';
     if (cnt) cnt.textContent = PICKLE_STATUS.groups.length + "개 영역";
     if (chip) chip.textContent = "📊 피클 완료 " + statusItemCount();
   }
