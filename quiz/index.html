@@ -2,153 +2,29 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FAF6F0">
-<title>내 몸 사용설명서 — 1분 체형·식단 셀프 체크</title>
-<meta name="description" content="8문항 1분. 운동·식단을 새로 배우는 게 아니라, 지금 내 몸이 어디서 먼저 무너지는지 확인합니다. 현직 트레이너가 수업에서 쓰는 기준 그대로.">
-<meta property="og:title" content="내 몸 사용설명서 — 1분 체형·식단 셀프 체크">
-<meta property="og:description" content="8문항 1분. 내 몸이 뭘 먼저 고쳐야 하는지 나옵니다.">
-<meta property="og:type" content="website">
-<meta name="format-detection" content="telephone=no">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 몸 사용설명서 — 새 주소로 옮겼습니다</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ddalgi565-spec.github.io/bodycheck/">
+<meta http-equiv="refresh" content="0; url=https://ddalgi565-spec.github.io/bodycheck/">
+<script>location.replace("https://ddalgi565-spec.github.io/bodycheck/");</script>
+<style>
+  html,body{margin:0;height:100%}
+  body{display:flex;align-items:center;justify-content:center;background:#FAF6F0;color:#3E3A33;
+       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+       text-align:center;line-height:1.7;padding:24px}
+  .w{max-width:320px}
+  .w i{display:inline-block;width:28px;height:2px;background:#8B8578;vertical-align:middle;margin-right:8px}
+  .w p{font-size:15px;color:#6E685C;margin:14px 0 22px}
+  .w a{display:inline-block;padding:14px 22px;border-radius:999px;background:#3E3A33;color:#FAF6F0;
+       text-decoration:none;font-size:14px;font-weight:600}
+</style>
 </head>
 <body>
-<div class="app">
-  <header class="top" id="top">
-    <div class="wm"><i></i>내 몸 사용설명서</div>
-    <div class="who">현직 트레이너 · <b>1분 체크</b></div>
-  </header>
-
-  <main>
-    <!-- ============ 01. INTRO ============ -->
-    <section class="view" id="v-intro">
-      <div class="hero">
-        <img class="hero-img" src="img/hero-wood.jpg" alt="">
-        <div class="hero-in">
-          <div class="brandline">
-            <span>SELF CHECK · 체형 · 식단 · 근성장</span>
-            <span>VOL. 01</span>
-          </div>
-          <p class="eyebrow">8 QUESTIONS · 1 MINUTE</p>
-          <h1 class="h1">1분이면,<br>내 몸이 <em>뭘 먼저</em><br>고쳐야 하는지 나옵니다.</h1>
-        </div>
-      </div>
-
-      <div style="padding:0 20px">
-        <p class="lead">운동·식단을 새로 배우는 게 아니라, 지금 내 몸이 어디서 먼저 무너지는지 확인하는 체크입니다. 수업에서 회원에게 쓰는 기준 그대로 봅니다.</p>
-
-        <div class="intro-cta">
-          <button class="btn btn-primary" id="start">1분 체크 시작하기</button>
-        </div>
-        <div class="intro-meta"><span>8문항 · 약 1분</span><span>가입 없음</span><span>결과 저장 안 함</span></div>
-
-        <div class="block">
-          <div class="block-h"><span class="eyebrow">이런 결과가 나옵니다</span><span class="line"></span></div>
-          <div class="peek" aria-hidden="true">
-            <span class="pk-badge">허리로 버티는 형</span>
-            <div class="pk-name">일자등 3년차</div>
-            <div class="pk-idx"><span class="lb">지수</span><b>80</b><span class="pc">%</span></div>
-            <p class="pk-quote">허리가 아픈 게 아니라, 등 뒤 갈비뼈가 안 열려서 허리가 대신 일하고 있어요.</p>
-            <div class="pk-foot"><span>1분 처방 3개 · 4주 미리보기</span><span>현직 트레이너</span></div>
-          </div>
-        </div>
-
-        <div class="block" style="margin-bottom:26px">
-          <div class="block-h"><span class="eyebrow">세 갈래로 봅니다</span><span class="line"></span></div>
-          <div class="tracklist" id="tl"></div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ 02. TRACK ============ -->
-    <section class="view" id="v-tracks" hidden>
-      <div style="padding:0 20px">
-        <p class="eyebrow">STEP 1 · 지금 볼 것</p>
-        <h2 class="h2" style="margin-top:8px">어디부터 볼까요</h2>
-        <p class="small" style="margin-top:8px">지금 가장 신경 쓰이는 쪽을 고르세요. 결과에 따라 4주 루틴이 달라집니다.</p>
-        <div class="tracks" id="tracks"></div>
-        <button class="btn btn-ghost" id="back-intro" style="margin-top:16px">처음으로</button>
-      </div>
-    </section>
-
-    <!-- ============ 03. VARIANT (근성장) ============ -->
-    <section class="view" id="v-variant" hidden>
-      <div style="padding:0 20px">
-        <button class="back" id="back-tracks" style="font-size:12.5px;color:var(--sub);padding:4px 0 10px">← 트랙 다시 고르기</button>
-        <p class="eyebrow">STEP 1.5 · 근성장</p>
-        <h2 class="h2" style="margin-top:8px" id="vp-title">근성장은 여자편·남자편으로 나옵니다</h2>
-        <p class="small" style="margin-top:10px" id="vp-desc"></p>
-        <div class="vlist" id="variants"></div>
-        <p class="tiny" id="vp-note" style="margin-top:14px"></p>
-      </div>
-    </section>
-
-    <!-- ============ 04. QUIZ ============ -->
-    <section class="view" id="v-quiz" hidden>
-      <div class="qtop">
-        <button class="back" id="q-back" aria-label="이전 문항">←</button>
-        <span class="qm" id="q-track">다이어트·체형</span>
-        <span class="qc"><b id="q-now">1</b> / 8</span>
-      </div>
-      <div class="bar"><i id="q-bar"></i></div>
-      <div class="qbody" id="q-body">
-        <p class="area" id="q-area">몸 상태</p>
-        <h2 id="q-title"></h2>
-        <p class="hint" id="q-hint"></p>
-        <div class="opts" id="q-opts"></div>
-      </div>
-    </section>
-
-    <!-- ============ 05. LOADING ============ -->
-    <section class="view" id="v-loading" hidden>
-      <div class="load-ring"></div>
-      <p class="load-txt" id="load-txt">체형 문항 정리하는 중</p>
-      <p class="load-sub">8문항을 4주 루틴으로 바꾸고 있어요</p>
-    </section>
-
-    <!-- ============ 06. RESULT ============ -->
-    <section class="view" id="v-result" hidden>
-      <div id="result"></div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <p>이 결과는 생활 습관을 돌아보기 위한 참고 자료입니다. 의학적 진단이나 치료를 대신하지 않습니다. 통증·저림이 계속되면 전문의와 상담하세요.</p>
-    <div class="row">
-      <span>© 2026 내 몸 사용설명서 · 현직 트레이너</span>
-      <span>우드 이미지 <a href="https://budgetpixel.com/images/light-oak-wood-grain-texture-140f3909" target="_blank" rel="noopener nofollow">CC BY 4.0</a></span>
-    </div>
-  </footer>
-</div>
-
-<!-- sticky result bar -->
-<div class="sticky" id="sticky">
-  <div class="in">
-    <button class="btn btn-primary" id="st-save">결과 카드 저장</button>
-    <button class="btn btn-ghost" id="st-retake">다른 트랙</button>
+  <div class="w">
+    <div><i></i><b>내 몸 사용설명서</b></div>
+    <p>1분 체형·식단 셀프 체크는<br>새 주소로 옮겼습니다.</p>
+    <a href="https://ddalgi565-spec.github.io/bodycheck/">체크 화면 열기</a>
   </div>
-</div>
-
-<!-- share sheet -->
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="결과 카드 저장">
-  <div class="bd" data-close></div>
-  <div class="pn">
-    <div class="hd"><b>결과 카드</b><button data-close>닫기</button></div>
-    <div class="tabs">
-      <button class="on" data-kind="feed">피드 1080×1350</button>
-      <button data-kind="story">스토리 1080×1920</button>
-    </div>
-    <div class="prev"><img id="prev-img" alt="결과 카드 미리보기"></div>
-    <div class="acts">
-      <button class="btn btn-primary" id="dl">이미지 저장</button>
-      <button class="btn btn-ghost" id="sh" style="flex:.8">공유</button>
-    </div>
-    <p class="fine">얼굴·사진 없이 타이포만 담깁니다. 저장한 이미지는 자유롭게 올려도 됩니다.</p>
-  </div>
-</div>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
 </body>
 </html>
