@@ -1937,6 +1937,9 @@
     { k: "upload",   em: "⬆️", t: "업로드 + 설명·태그", s: "설명 첫 2줄에 곡 리스트 · 쇼츠 연계" }
   ];
   var UPLOAD_SEED = [
+    { d: "2026-12-10", theme: "kpop", kind: "롱폼", title: "트레이너가 틀어주는 K-POP 클럽 리믹스｜논스톱 헬스·런닝머신 운동할 때 듣는 노래 30분", url: "https://youtu.be/TM-VytTzimU" },
+    { d: "2026-12-10", theme: "kpop", kind: "쇼츠", title: "K-POP 운동 노래 30초 티저 · 헬스장 케이팝 논스톱 리믹스", url: "https://www.youtube.com/shorts/8fS97i0XGJA" },
+    { d: "2026-12-10", theme: "kpop", kind: "쇼츠", title: "헬스장 케이팝 이거 하나면 끝 15초 · 132 BPM 드롭", url: "https://www.youtube.com/shorts/Y6O0Tpkp0Q8" },
     { d: "2026-12-07", theme: "wgt", kind: "롱폼", title: "트레이너가 직접 만든 쇠질 EDM｜이어폰 끼는 순간 운동 모드 ON, 운동할 때 듣는 노래 32분", url: "https://youtu.be/zeI_9nXx0HQ" },
     { d: "2026-12-07", theme: "wgt", kind: "쇼츠", title: "쇠질 EDM 30초 티저 · 132 → 135 BPM", url: "https://www.youtube.com/shorts/ZqDUFp2xb04" },
     { d: "2026-12-06", theme: "gym", kind: "롱폼", title: "트레이너가 말아주는 3대 운동 풀세트 EDM｜운동할 때 듣는 노래, 스쿼트·벤치·데드 31분", url: "https://youtu.be/Q4JNSEpO414" },
@@ -2028,6 +2031,20 @@
         else m.uploads.push({ id: uid(), d: p.d, theme: p.theme, kind: p.kind, title: p.title, url: p.url });
       });
       m.atag = ADD_TAG;
+    }
+    // 2026-12-10 ④ K-POP 클럽 리믹스 롱폼 + 쇼츠 2편 — 이미 기록이 있는 브라우저에도 한 번 더해요
+    var ADD_TAG_1210 = "2026-12-10-kpop.v1";
+    if (m.atag1210 !== ADD_TAG_1210){
+      ["https://youtu.be/TM-VytTzimU", "https://www.youtube.com/shorts/8fS97i0XGJA", "https://www.youtube.com/shorts/Y6O0Tpkp0Q8"].forEach(function(url){
+        var p = null;
+        UPLOAD_SEED.forEach(function(s){ if (s.url === url) p = s; });
+        if (!p) return;
+        var hit = null;
+        m.uploads.forEach(function(u){ if (u && u.url === p.url) hit = u; });
+        if (hit) hit.title = p.title;
+        else m.uploads.push({ id: uid(), d: p.d, theme: p.theme, kind: p.kind, title: p.title, url: p.url });
+      });
+      m.atag1210 = ADD_TAG_1210;
     }
     return m;
   }
